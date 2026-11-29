@@ -17,6 +17,7 @@
   "type": "module",
   "scripts": {
     "build": "tsx --tsconfig ./tsconfig.json ./src/index.ts",
+    "dev": "tsx --tsconfig ./tsconfig.json ./src/index.ts --watch",
     "clean": "rimraf node_modules"
   },
   "dependencies": {
@@ -24,6 +25,7 @@
   },
   "devDependencies": {
     "@cubicsui/tsconfig": "workspace:^",
+    "@parcel/watcher": "^2.6.0",
     "@types/node": "^26.6.2",
     "glob": "^13.0.6",
     "gray-matter": "^4.0.3",
