@@ -5,10 +5,13 @@
 }
 
 .color1 {
-  stop-color: var(--color-on-background);
+  stop-color: var(--color-surface);
 }
 .color2 {
   stop-color: var(--color-primary);
+}
+.color3 {
+  stop-color: var(--color-on-background);
 }
 .clipPath {
   transition:

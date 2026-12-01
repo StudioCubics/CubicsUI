@@ -35,7 +35,7 @@ export function TableOfContentsMarker(
               <stop className={styles.color1} offset="0%" />
               <stop className={styles.color2} offset="25%" />
               <stop className={styles.color2} offset="75%" />
-              <stop className={styles.color1} offset="100%" />
+              <stop className={styles.color3} offset="100%" />
             </linearGradient>
             <clipPath id={tocMarkerClip}>
               <rect
