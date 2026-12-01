@@ -1,7 +1,6 @@
 import path from "node:path";
 import ts from "typescript";
 import type { Context, MDXTagTransformer } from "../../types.js";
-import { isExported } from "../../utils/isExported.js";
 
 interface PropEntry {
   name: string;
@@ -11,7 +10,27 @@ interface PropEntry {
   default: string;
   deprecated?: string;
 }
+/** Reads the leading JSDoc of a node as plain text, excluding @tags */
+function getLeadingJsDoc(node: ts.Node, sourceFile: ts.SourceFile): string {
+  const ranges =
+    ts.getLeadingCommentRanges(sourceFile.text, node.getFullStart()) ?? [];
+  const range = ranges
+    .filter((r) => sourceFile.text.startsWith("/**", r.pos))
+    .pop();
+  if (!range) return "";
 
+  const lines = sourceFile.text
+    .slice(range.pos, range.end)
+    .replace(/^\/\*\*|\*\/$/g, "")
+    .split("\n")
+    .map((l) => l.replace(/^\s*\*?\s?/, "").trim());
+
+  const tagIndex = lines.findIndex((l) => l.startsWith("@"));
+  return (tagIndex === -1 ? lines : lines.slice(0, tagIndex))
+    .join(" ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
 /**
  * Extracts JSDoc tags from a symbol into a flat Record<tagName, tagText>.
  */
@@ -26,6 +45,10 @@ function extractJsDocTags(symbol: ts.Symbol): Record<string, string> {
 }
 interface ResolvedTypeProps {
   mainDescription: string;
+  /** "interface" renders as a table, "type" renders as a code block */
+  kind: "interface" | "type";
+  /** Source text of the declaration, only set for kind "type" */
+  code: string;
   result: PropEntry[];
 }
 /**
@@ -43,22 +66,36 @@ export function resolveTypeProps(
 
   // Walk top-level exports to find the named type/interface
   let targetSymbol: ts.Symbol | undefined;
+  let targetNode: ts.InterfaceDeclaration | ts.TypeAliasDeclaration | undefined;
 
   ts.forEachChild(sourceFile, (node) => {
     if (
       (ts.isInterfaceDeclaration(node) || ts.isTypeAliasDeclaration(node)) &&
       ts.isIdentifier(node.name) &&
-      node.name.text === typeName &&
-      isExported(node)
+      node.name.text === typeName
+      // isExported(node)
     ) {
       targetSymbol = checker.getSymbolAtLocation(node.name);
+      targetNode = node;
     }
   });
 
-  if (!targetSymbol) return null;
-  const mainDescription = ts
-    .displayPartsToString(targetSymbol.getDocumentationComment(checker))
-    .trim();
+  if (!targetSymbol || !targetNode) return null;
+  const mainDescription =
+    ts
+      .displayPartsToString(targetSymbol.getDocumentationComment(checker))
+      .trim() || getLeadingJsDoc(targetNode, sourceFile);
+
+  // Only interfaces become a table, everything else is shown as source
+  if (ts.isTypeAliasDeclaration(targetNode)) {
+    return {
+      mainDescription,
+      kind: "type",
+      code: targetNode.getText().replace(/^export\s+/, ""),
+      result: [],
+    };
+  }
+
   const type = checker.getDeclaredTypeOfSymbol(targetSymbol);
   const props = type.getProperties();
 
@@ -114,6 +151,8 @@ export function resolveTypeProps(
 
   return {
     mainDescription,
+    kind: "interface",
+    code: "",
     result,
   };
 }
@@ -125,9 +164,11 @@ function buildPropsTable(
   context: Context,
 ): string {
   try {
-    const { mainDescription, result } =
+    const { mainDescription, result, kind, code } =
       resolveTypeProps(typesPath, typeName, context) ?? {};
-
+    if (kind === "type" && code) {
+      return [mainDescription, "```ts", code, "```"].join("\n");
+    }
     if (!result || result.length === 0) return "";
 
     const rows = result.map((p) => {
@@ -138,13 +179,9 @@ function buildPropsTable(
 
     return [
       mainDescription,
-      "\n",
-      `<section id="${typeName.toLowerCase()}">`,
-      "\n",
       "| Prop | Type | Default | Description |",
       "|------|------|---------|-------------|",
       ...rows,
-      "</section>",
     ].join("\n");
   } catch (e) {
     console.error("❌ buildPropsTable error:", e);
@@ -152,19 +189,19 @@ function buildPropsTable(
   }
 }
 /**
- * Transforms <auto-type-table/> to a proper mdx table by taking type info
+ * Transforms <auto-type-def/> to a proper mdx table,codeblock or card by taking type info
  * from the file specified in attrs.path based on the attrs.name
  */
-export const autoTypeTableTransformer: MDXTagTransformer = (
+export const autoTypeDefTransformer: MDXTagTransformer = (
   attrs,
   mdxPath,
   context,
 ) => {
-  const relativePath = attrs.path;
-  const typeName = attrs.name;
+  const relativePath = attrs.path as string;
+  const typeName = attrs.name as string;
 
   if (!relativePath || !typeName) {
-    console.warn(`<auto-type-table/> Missing required attrs in ${mdxPath}`);
+    console.warn(`<auto-type-def/> Missing required attrs in ${mdxPath}`);
     return "";
   }
 

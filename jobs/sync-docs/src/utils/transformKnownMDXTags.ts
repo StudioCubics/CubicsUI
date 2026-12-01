@@ -1,6 +1,7 @@
+import { attrCodec } from "@cubicsui/utils";
 import { KNOWN_TAGS } from "../constants/knownTags.js";
 import type { Context } from "../types.js";
-import { parseAttributes } from "./parseAttributes.js";
+import { getMDXCommentRanges } from "./getMDXCommentRanges.js";
 
 export function transformKnownMDXTags(
   mdxContent: string,
@@ -12,15 +13,27 @@ export function transformKnownMDXTags(
   for (const tag of KNOWN_TAGS) {
     /**
      * Matches:
-     * <auto-type-table ... />
+     * <auto-type-def ... />
      */
     const regex = new RegExp(`<${tag.name}\\s+([^>]*?)\\s*\\/?>`, "g");
 
-    result = result.replace(regex, (_, attrString: string) => {
-      const attrs = parseAttributes(attrString);
+    // Recompute per tag, because earlier replacements shift the offsets
+    const commentRanges = getMDXCommentRanges(result);
 
-      return tag.transformer(attrs, mdxPath, context);
-    });
+    result = result.replace(
+      regex,
+      (match: string, attrString: string, offset: number) => {
+        // Leave tags inside comments untouched
+        const inComment = commentRanges.some(
+          ([start, end]) => offset >= start && offset < end,
+        );
+        if (inComment) return match;
+
+        const attrs = attrCodec.parse(attrString);
+
+        return tag.transformer(attrs, mdxPath, context);
+      },
+    );
   }
 
   return result;

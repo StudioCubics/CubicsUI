@@ -4,7 +4,7 @@ import type { Context } from "../types.js";
 export function getCategoryFromPath(
   filePath: string,
   context: Context,
-): string | undefined {
+): string {
   const rel = path.relative(context.pkgDetails.pkgSrcPath, filePath);
   const cat = rel.split(path.sep)[0];
   if (!cat || path.extname(cat)) {

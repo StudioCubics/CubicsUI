@@ -6,6 +6,7 @@ import type { Context } from "../types.js";
 import { getPackageDetails } from "./getPackageDetails.js";
 
 export function createContext(pkg: string): Context {
+  const pkgScope = "@cubicsui";
   const pkgDir = path.resolve(repoRoot, "packages");
   const pkgDetails = getPackageDetails(pkg, pkgDir);
   const docBasePath = "docs";
@@ -28,5 +29,14 @@ export function createContext(pkg: string): Context {
   });
 
   const checker = program.getTypeChecker();
-  return { pkg, pkgDir, pkgDetails, docBasePath, docBaseUrl, program, checker };
+  return {
+    pkgScope,
+    pkg,
+    pkgDir,
+    pkgDetails,
+    docBasePath,
+    docBaseUrl,
+    program,
+    checker,
+  };
 }

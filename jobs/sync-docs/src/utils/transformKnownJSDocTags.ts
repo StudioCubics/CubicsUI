@@ -1,3 +1,4 @@
+import { jsdocTagRegex } from "../constants/global.js";
 import { KNOWN_JSDOC_TAGS } from "../constants/knownTags.js";
 import type { Context } from "../types.js";
 
@@ -12,8 +13,18 @@ export function transformKnownJSDocTags(
       // Collapse newline immediately before a {@tag} so table rows stay on one line
       .replace(/\n(\{@\w+\s+[^}]+\})/g, " $1")
       .replace(
-        /\{@(\w+)\s+([^}]+)\}/g,
-        (original, tagName: string, target: string) => {
+        jsdocTagRegex,
+        (
+          original,
+          inlineTag: string | undefined,
+          inlineTarget: string | undefined,
+          bareTag: string | undefined,
+          bareTarget: string | undefined,
+        ) => {
+          const tagName = inlineTag ?? bareTag;
+          const target = inlineTarget ?? bareTarget;
+          if (!tagName || !target) return original;
+
           const knownTag = KNOWN_JSDOC_TAGS.find((t) => t.name === tagName);
           if (!knownTag) return original;
 

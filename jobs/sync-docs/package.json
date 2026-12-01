@@ -20,10 +20,9 @@
     "dev": "tsx --tsconfig ./tsconfig.json ./src/index.ts --watch",
     "clean": "rimraf node_modules"
   },
-  "dependencies": {
-    "@cubicsui/utils": "workspace:^"
-  },
   "devDependencies": {
+    "@cubicsui/utils": "workspace:^",
+    "@cubicsui/utils-node": "workspace:^",
     "@cubicsui/tsconfig": "workspace:^",
     "@parcel/watcher": "^2.6.0",
     "@types/node": "^26.6.2",

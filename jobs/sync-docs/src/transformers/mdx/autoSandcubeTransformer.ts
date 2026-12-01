@@ -1,10 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import {
-  cn,
+  attrCodec,
   EXTENSION_TO_LANGUAGE_IDENTIFIER,
   indentLines,
-  toJsxAttrs,
 } from "@cubicsui/utils";
 import type { MDXTagTransformer } from "../../types.js";
 
@@ -139,12 +138,12 @@ export const autoSandcubeTransformer: MDXTagTransformer = (
 ) => {
   if (!attrs.src || !attrs.title) {
     console.warn(
-      `<auto-sandcube/> Missing required attrs in ${mdxPath}: ${cn(attrs.src, attrs.title)}`,
+      `<auto-sandcube/> Missing required attrs in ${mdxPath}: ${[!attrs.src && "src", !attrs.title && "title"].join()}`,
     );
     return "";
   }
   const { src, title, baseDir } = attrs;
-  const absoluteSrcPath = path.resolve(path.dirname(mdxPath), src);
+  const absoluteSrcPath = path.resolve(path.dirname(mdxPath), src as string);
   if (
     !fs.existsSync(absoluteSrcPath) ||
     !fs.statSync(absoluteSrcPath).isDirectory()
@@ -163,10 +162,13 @@ export const autoSandcubeTransformer: MDXTagTransformer = (
 
     const { meta, content: cleanContent } = readFrontMatter(content);
     const indentedContent = indentLines(cleanContent, "      ");
-    const SCFileProps = toJsxAttrs({
-      path: `/${relativeFilePath}`,
-      ...meta,
-    });
+    const SCFileProps = attrCodec.stringify(
+      {
+        path: `/${relativeFilePath}`,
+        ...meta,
+      },
+      { syntax: "jsx" },
+    );
     return `    <SandcubeFile ${SCFileProps}>
       \`\`\`${language}
 ${indentedContent}
@@ -174,14 +176,17 @@ ${indentedContent}
     </SandcubeFile>`;
   }
 
-  const children = listFilesRecursive(absoluteSrcPath, baseDir)
+  const children = listFilesRecursive(absoluteSrcPath, baseDir as string)
     .filter((p) => p !== "config.json")
     .map((p) => formatter(absoluteSrcPath, p))
     .join("\n");
 
-  const SCProps = toJsxAttrs({
-    title,
-  });
+  const SCProps = attrCodec.stringify(
+    {
+      title,
+    },
+    { syntax: "jsx" },
+  );
 
   return `<Sandcube ${SCProps}>
 ${children}

@@ -33,6 +33,8 @@ export type ComponentMetaNode = ComponentMetaItem | ComponentMetaCollapsible;
  * and output path configuration used across MDX processing steps.
  */
 export interface Context {
+  /** Scope of the packages being processed (e.g. "@cubicsui") */
+  pkgScope: string;
   /** Package name being processed (e.g. "components") */
   pkg: string;
 
@@ -70,7 +72,7 @@ export type JSDocTagTransformer = (
  * Transforms MDX tag to what you want
  */
 export type MDXTagTransformer = (
-  attrs: Record<string, string>,
+  attrs: Record<string, string | number | boolean>,
   mdxPath: string,
   context: Context,
 ) => string;
