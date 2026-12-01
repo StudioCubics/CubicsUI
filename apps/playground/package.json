@@ -25,8 +25,8 @@
     "@cubicsui/tsconfig": "workspace:^",
     "@cubicsui/types": "workspace:^",
     "@types/node": "^20",
-    "@types/react": "19.3.3",
-    "@types/react-dom": "19.3.0",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
     "babel-plugin-react-compiler": "1.0.0",
     "typescript": "^5"
   }

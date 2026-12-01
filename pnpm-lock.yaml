@@ -4,6 +4,10 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+overrides:
+  '@types/react': 19.3.3
+  '@types/react-dom': 19.3.0
+
 importers:
 
   .:
@@ -202,11 +206,11 @@ importers:
         specifier: workspace:^
         version: link:../types
       '@types/react':
-        specifier: ^19
-        version: 19.2.18
+        specifier: 19.3.3
+        version: 19.3.3
       '@types/react-dom':
-        specifier: ^19
-        version: 19.2.4(@types/react@19.2.18)
+        specifier: 19.3.0
+        version: 19.3.0(@types/react@19.3.3)
       glob:
         specifier: ^13.0.6
         version: 13.0.6
@@ -245,11 +249,11 @@ importers:
         specifier: 24.10.1
         version: 24.10.1
       '@types/react':
-        specifier: ^19
-        version: 19.2.18
+        specifier: 19.3.3
+        version: 19.3.3
       '@types/react-dom':
-        specifier: ^19
-        version: 19.2.4(@types/react@19.2.18)
+        specifier: 19.3.0
+        version: 19.3.0(@types/react@19.3.3)
       globals:
         specifier: ^17.4.0
         version: 17.8.0
@@ -285,11 +289,11 @@ importers:
         specifier: 24.10.1
         version: 24.10.1
       '@types/react':
-        specifier: ^19
-        version: 19.2.18
+        specifier: 19.3.3
+        version: 19.3.3
       '@types/react-dom':
-        specifier: ^19
-        version: 19.2.4(@types/react@19.2.18)
+        specifier: 19.3.0
+        version: 19.3.0(@types/react@19.3.3)
       glob:
         specifier: ^13.0.6
         version: 13.0.6
@@ -334,7 +338,7 @@ importers:
         version: 16.3.5(@types/node@24.10.1)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       next-mdx-remote-client:
         specifier: ^2.1.12
-        version: 2.1.12(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(unified@11.0.5)
+        version: 2.1.12(@types/react@19.3.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(unified@11.0.5)
       raw-loader:
         specifier: ^4.0.2
         version: 4.0.2(webpack@5.111.1(postcss@8.5.26))
@@ -382,11 +386,11 @@ importers:
         specifier: 24.10.1
         version: 24.10.1
       '@types/react':
-        specifier: ^19
-        version: 19.2.18
+        specifier: 19.3.3
+        version: 19.3.3
       '@types/react-dom':
-        specifier: ^19
-        version: 19.2.4(@types/react@19.2.18)
+        specifier: 19.3.0
+        version: 19.3.0(@types/react@19.3.3)
       glob:
         specifier: ^13.0.6
         version: 13.0.6
@@ -413,11 +417,11 @@ importers:
         specifier: workspace:^
         version: link:../../configs/tsconfig
       '@types/react':
-        specifier: ^19
-        version: 19.2.18
+        specifier: 19.3.3
+        version: 19.3.3
       '@types/react-dom':
-        specifier: ^19
-        version: 19.2.4(@types/react@19.2.18)
+        specifier: 19.3.0
+        version: 19.3.0(@types/react@19.3.3)
       typescript:
         specifier: ^5
         version: 5.9.3
@@ -441,8 +445,8 @@ importers:
         specifier: workspace:^
         version: link:../types
       '@types/react':
-        specifier: ^19
-        version: 19.2.18
+        specifier: 19.3.3
+        version: 19.3.3
       tsdown:
         specifier: ^0.21.9
         version: 0.21.10(@tsdown/css@0.21.10)(typescript@5.9.3)
@@ -1174,7 +1178,7 @@ packages:
   '@mdx-js/react@3.1.1':
     resolution: {integrity: sha512-f++rKLQgUVYDAtECQ6fn/is15GkEH9+nZPM3MS0RcxVqoTfawHvDlSCH7JbMhAM6uJ32v3eXLvLmLvjGu7PTQw==}
     peerDependencies:
-      '@types/react': '>=16'
+      '@types/react': 19.3.3
       react: '>=16'
 
   '@monaco-editor/loader@1.7.0':
@@ -1611,18 +1615,10 @@ packages:
   '@types/node@26.6.2':
     resolution: {integrity: sha512-X1P21scMv4zGKLYqjdGjaKa7COa0RKVYYZZN/NfvLQ1JegxFhdhpZG/Lyn8AXx6CDUavKAd11v6BvfpkDByK8g==}
 
-  '@types/react-dom@19.2.4':
-    resolution: {integrity: sha512-Bsc+QHgp+P/F02XDzNCY9jnZNCUuLki36KT7VKrTXXLdHf+vHMNZnW1rVu5DNW/rCK+fya3DATySbLM4yhtKUw==}
-    peerDependencies:
-      '@types/react': ^19.2.0
-
   '@types/react-dom@19.3.0':
     resolution: {integrity: sha512-ZI7bU42mZXXKHn/qNLEw2IrbiINU7X5+vfgdixBHkCNpYWXjKgfQ/P+uyGb5CjOLB9UcnTeg3rylQtV2hym44Q==}
     peerDependencies:
-      '@types/react': ^19.3.0
-
-  '@types/react@19.2.18':
-    resolution: {integrity: sha512-AnzbBERsrLKtk2XSfTbYRLjQPdy116Sty4q+T+Bp3IC4l6jNBvreVPAHmpq9qhXQM7CXZPjLVmGMw9sy+hxQ3w==}
+      '@types/react': 19.3.3
 
   '@types/react@19.3.3':
     resolution: {integrity: sha512-K8uWpJc4teiuOPdiP1umjeA9rGMgVPiXuoL66fcS1QlwBT1WMqY8PORmub9FadopIs+RCW6siYEs7Lpq+vDlog==}
@@ -4263,10 +4259,10 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@mdx-js/react@3.1.1(@types/react@19.2.18)(react@19.2.8)':
+  '@mdx-js/react@3.1.1(@types/react@19.3.3)(react@19.2.8)':
     dependencies:
       '@types/mdx': 2.0.14
-      '@types/react': 19.2.18
+      '@types/react': 19.3.3
       react: 19.2.8
 
   '@monaco-editor/loader@1.7.0':
@@ -4566,17 +4562,9 @@ snapshots:
     dependencies:
       undici-types: 8.9.0
 
-  '@types/react-dom@19.2.4(@types/react@19.2.18)':
-    dependencies:
-      '@types/react': 19.2.18
-
   '@types/react-dom@19.3.0(@types/react@19.3.3)':
     dependencies:
       '@types/react': 19.3.3
-
-  '@types/react@19.2.18':
-    dependencies:
-      csstype: 3.2.3
 
   '@types/react@19.3.3':
     dependencies:
@@ -6086,11 +6074,11 @@ snapshots:
 
   nanoid@3.3.18: {}
 
-  next-mdx-remote-client@2.1.12(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(unified@11.0.5):
+  next-mdx-remote-client@2.1.12(@types/react@19.3.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(unified@11.0.5):
     dependencies:
       '@babel/code-frame': 7.29.7
       '@mdx-js/mdx': 3.1.1
-      '@mdx-js/react': 3.1.1(@types/react@19.2.18)(react@19.2.8)
+      '@mdx-js/react': 3.1.1(@types/react@19.3.3)(react@19.2.8)
       '@types/mdx': 2.0.14
       react: 19.2.8
       react-dom: 19.2.8(react@19.2.8)
