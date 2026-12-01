@@ -562,3 +562,8 @@ code {
 ::-webkit-scrollbar-thumb:window-inactive {
   background: transparent;
 }
+::highlight(text-highlight),
+::selection {
+  background-color: var(--color-primary-container);
+  color: var(--color-on-primary-container);
+}
