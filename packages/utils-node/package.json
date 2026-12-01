@@ -44,7 +44,7 @@
     "@cubicsui/tsconfig": "workspace:^",
     "@cubicsui/types": "workspace:^",
     "@types/node": "^26.6.2",
-    "typescript": "^5",
-    "tsdown": "^0.21.9"
+    "typescript": "^7",
+    "tsdown": "^0.23.7"
   }
 }

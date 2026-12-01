@@ -15,5 +15,6 @@
     "mdx": "markdown",
     "utils-node": "utils",
     "utils-react": "utils"
-  }
+  },
+  "js/ts.experimental.useTsgo": true
 }
