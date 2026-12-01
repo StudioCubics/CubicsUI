@@ -60,10 +60,8 @@ export default function Page() {
       <h2>Variants</h2>
       <section>
         <div className="column">
-          <h3>
-            contained {"("}Default{")"}
-          </h3>
-          <CardSample variant="contained" fixedWidth="min(100%, 300px)" />
+          <h3>Default</h3>
+          <CardSample fixedWidth="min(100%, 300px)" />
         </div>
         <div className="column">
           <h3>outlined</h3>
@@ -225,8 +223,8 @@ export default function Page() {
       </h2>
       <section>
         <div className="column">
-          <h3>contained</h3>
-          <Card variant="contained" removeBg fixedWidth="220px">
+          <h3>default</h3>
+          <Card removeBg fixedWidth="220px">
             Solid surface no bg, no border.
           </Card>
         </div>

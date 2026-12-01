@@ -1,5 +1,6 @@
 import { Button, PageLayout, type PageLayoutProps } from "@cubicsui/components";
 import { CubicsUIFavicon } from "@cubicsui/icons";
+import type { DistributiveOmit } from "@cubicsui/types";
 import { Fragment } from "react/jsx-runtime";
 
 export const lorem = `Lorem ipsum dolor sit amet consectetur, adipisicing elit. Placeat,
@@ -7,7 +8,9 @@ deserunt facere cumque error ducimus eum repellat aspernatur saepe rerum
 nam. Cupiditate, possimus. Adipisci architecto repellendus veniam
 eligendi. Porro, deserunt!`;
 
-export function SamplePageLayout(props: Omit<PageLayoutProps, "children">) {
+export function SamplePageLayout(
+  props: DistributiveOmit<PageLayoutProps, "children">,
+) {
   return (
     <PageLayout
       title={
