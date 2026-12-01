@@ -27,7 +27,7 @@ export function ListItemTypeItem<H extends string = string>(
     ...rest
   } = props;
   const { LinkComponent, selectedWhen, size, color } = useList();
-  const isClickable = !!href || !!onClick;
+  const isClickable = !!href || !!onClick || !disabled;
   const Component = (
     href ? (_LinkComponent ?? LinkComponent) : "div"
   ) as ElementType;

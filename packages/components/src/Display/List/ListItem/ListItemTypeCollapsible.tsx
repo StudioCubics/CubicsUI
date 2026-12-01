@@ -46,6 +46,7 @@ export function ListItemTypeCollapsible<H extends string = string>(
   const Component = (
     href ? (_LinkComponent ?? LinkComponent) : "div"
   ) as ElementType;
+  const isClickable = !!href || !!onClick || !disabled;
   const ListComponent: "ol" | "ul" = ordered ? "ol" : "ul";
   const active = _selected || selectedWhen?.(props);
   const collapsed = getCollapsed(id, defaultCollapsed);
@@ -64,7 +65,7 @@ export function ListItemTypeCollapsible<H extends string = string>(
   function handleSurfaceClick(
     e: MouseEvent<HTMLAnchorElement> | MouseEvent<HTMLDivElement>,
   ) {
-    if (disabled) return;
+    if (!isClickable) return;
     if (href || onClick) {
       onClick?.(e);
     } else {
@@ -90,6 +91,7 @@ export function ListItemTypeCollapsible<H extends string = string>(
           slotProps.surface?.className,
           styles.surface,
           disabled && styles.disabled,
+          isClickable && styles.isClickable,
         )}
         data-active={active}
         onClick={handleSurfaceClick}
