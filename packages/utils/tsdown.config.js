@@ -6,4 +6,5 @@ export default defineConfig({
   clean: false,
   sourcemap: true,
   dts: true,
+  unbundle: true,
 });
