@@ -16,17 +16,17 @@
     "@cubicsui/hooks": "workspace:^",
     "@cubicsui/icons": "workspace:^",
     "@cubicsui/utils": "workspace:^",
-    "next": "16.3.5",
-    "react": "19.2.8",
-    "react-dom": "19.2.8"
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@cubicsui/biome": "workspace:^",
     "@cubicsui/tsconfig": "workspace:^",
     "@cubicsui/types": "workspace:^",
     "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
     "babel-plugin-react-compiler": "1.0.0",
     "typescript": "^5"
   }
