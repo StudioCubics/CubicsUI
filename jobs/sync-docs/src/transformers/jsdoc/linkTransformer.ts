@@ -2,7 +2,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { toCamelCase } from "@cubicsui/utils";
 import { findUp } from "@cubicsui/utils-node";
-import ts from "typescript";
+import { ts } from "ts-morph";
+
 import type { Context, JSDocTagTransformer } from "../../types.js";
 import { isExported } from "../../utils/isExported.js";
 
@@ -66,7 +67,9 @@ export function resolveSymbolToDocsUrl(
   symbolName: string,
   context: Context,
 ): string | null {
-  const { program, checker } = context;
+  const { tsProject } = context;
+  const program = tsProject.getProgram().compilerObject;
+  const checker = program.getTypeChecker();
   for (const sourceFile of program.getSourceFiles()) {
     // Skip TS lib files but NOT workspace packages resolved through node_modules
     if (

@@ -1,4 +1,4 @@
-import type ts from "typescript";
+import type { Project } from "ts-morph";
 
 /** A leaf sidebar entry for a single component's doc page */
 export interface ComponentMetaItem {
@@ -53,11 +53,14 @@ export interface Context {
    */
   docBasePath: string;
 
-  /** TypeScript program instance used for type resolution */
-  program: ts.Program;
-
-  /** TypeScript type checker used for symbol/type inspection */
-  checker: ts.TypeChecker;
+  // TODO change this when typescript v7 releases js api
+  /**
+   * ts-morph Project for the package, created once and refreshed in place by the watcher.
+   * Use `tsProject.getProgram()` / `tsProject.getTypeChecker()` at the point of use,
+   * since the underlying program is recreated after source file changes.
+   *
+   */
+  tsProject: Project;
 }
 /**
  * Transforms JSDoc tags to what you want

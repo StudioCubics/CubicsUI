@@ -1,5 +1,6 @@
 import path from "node:path";
-import ts from "typescript";
+import { ts } from "ts-morph";
+
 import type { Context, MDXTagTransformer } from "../../types.js";
 
 interface PropEntry {
@@ -60,7 +61,9 @@ export function resolveTypeProps(
   typeName: string,
   context: Context,
 ): ResolvedTypeProps | null {
-  const { program, checker } = context;
+  const { tsProject } = context;
+  const program = tsProject.getProgram().compilerObject;
+  const checker = program.getTypeChecker();
   const sourceFile = program.getSourceFile(typesPath);
   if (!sourceFile) return null;
 

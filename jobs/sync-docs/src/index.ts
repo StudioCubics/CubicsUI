@@ -24,9 +24,9 @@ async function syncPackage(context: Context) {
 async function startWatcher(contexts: Map<string, Context>) {
   const subscriptions: watcher.AsyncSubscription[] = [];
 
-  for (const [pkg, initialContext] of contexts) {
-    let currentContext = initialContext;
-    const srcPath = currentContext.pkgDetails.pkgSrcPath;
+  for (const [pkg, context] of contexts) {
+    const srcPath = context.pkgDetails.pkgSrcPath;
+    const { tsProject } = context;
 
     const sub = await watcher.subscribe(
       srcPath,
@@ -36,13 +36,22 @@ async function startWatcher(contexts: Map<string, Context>) {
           return;
         }
 
-        // If a .ts/.tsx file changed, refresh the TS TypeChecker so autoTypeTable stays accurate
-        const tsChanged = events.some(
-          (e) => e.path.endsWith(".ts") || e.path.endsWith(".tsx"),
-        );
-        if (tsChanged) {
-          currentContext = createContext(pkg);
-          contexts.set(pkg, currentContext);
+        // If a .ts/.tsx file changed, refresh only that file in the existing Project so autoTypeTable stays accurate
+        for (const event of events) {
+          if (!event.path.endsWith(".ts") && !event.path.endsWith(".tsx")) {
+            continue;
+          }
+
+          if (event.type === "delete") {
+            tsProject.getSourceFile(event.path)?.forget();
+          } else {
+            const sf = tsProject.getSourceFile(event.path);
+            if (sf) {
+              sf.refreshFromFileSystemSync(); // re-read only the changed file
+            } else {
+              tsProject.addSourceFileAtPath(event.path); // new file
+            }
+          }
         }
 
         // Process only changed .mdx files
@@ -51,7 +60,7 @@ async function startWatcher(contexts: Map<string, Context>) {
             console.log(
               `[${pkg}] ${event.type.toUpperCase()} -> ${path.basename(event.path)}`,
             );
-            routeMDXFile(event.type, event.path, currentContext);
+            routeMDXFile(event.type, event.path, context);
           }
         }
       },

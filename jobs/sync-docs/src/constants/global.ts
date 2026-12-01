@@ -1,5 +1,6 @@
-import path from "path";
-import { fileURLToPath } from "url";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import type { CompilerOptions } from "ts-morph";
 
 export const filename = fileURLToPath(import.meta.url);
 export const dirname = path.dirname(filename);
@@ -18,3 +19,10 @@ will be replaced whenever sync-docs job runs.
 // Matches either `{@tag target label}` (groups 1-2) or bare `@tag target label` to end of line (groups 3-4)
 export const jsdocTagRegex =
   /\{@(\w+)\s+([^}]+)\}|(?<![\w{])@(\w+)[ \t]+([^\n{}]+)/g;
+
+export const defaultTsCompilerConfig: CompilerOptions = {
+  skipLibCheck: true,
+  noEmit: true,
+  skipDefaultLibCheck: true,
+  noLib: true,
+};
