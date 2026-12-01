@@ -10,7 +10,7 @@ import type {
 } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import styles from "./Ripple.module.css";
-import type { Ripple, UseRippleProps, UseRippleReturns } from "./Ripple.types";
+import type { Ripple, UseRippleProps, UseRippleReturn } from "./Ripple.types";
 
 /**
  * Use to add ripples to any components triggered by any event
@@ -18,7 +18,7 @@ import type { Ripple, UseRippleProps, UseRippleReturns } from "./Ripple.types";
 export function useRipple<C extends HTMLElement>(
   props: UseRippleProps = {},
   containerRef?: RefObject<HTMLElement | null>,
-): UseRippleReturns<C> {
+): UseRippleReturn<C> {
   const { duration = 750, color = "currentColor", disabled = false } = props;
 
   const [ripples, setRipples] = useState<Ripple[]>([]);

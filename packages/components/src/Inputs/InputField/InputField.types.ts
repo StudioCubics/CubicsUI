@@ -1,7 +1,7 @@
 import type { ComponentProps, ReactNode } from "react";
 import type {
   UseRippleProps,
-  UseRippleReturns,
+  UseRippleReturn,
 } from "../../Misc/Ripple/Ripple.types";
 import type { TextOrListProps } from "../../Typography/TextOrList/TextOrList.types";
 
@@ -58,7 +58,7 @@ export type InputFieldOwnProps = {
   /** The input element that will be wrapped by `inputWrapper` */
   children: (props: {
     /** Bind with onTouchstart and onClick to trigger ripple on inputSurface */
-    createRipple: UseRippleReturns<HTMLElement>["createRipple"];
+    createRipple: UseRippleReturn<HTMLElement>["createRipple"];
   }) => ReactNode;
 
   /**
