@@ -21,5 +21,6 @@ export type MonacoEditorProps = {
     tabs?: TabsProps;
     tabsBar?: TabsBarProps;
     tab?: TabProps;
+    monacoWrapper?: EditorProps["wrapperProps"];
   };
 } & EditorProps;

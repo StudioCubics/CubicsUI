@@ -6,6 +6,7 @@ import {
 } from "@cubicsui/utils";
 import { Children, isValidElement } from "react";
 import { MonacoEditor } from "../../Inputs/MonacoEditor/MonacoEditor";
+import { MonacoEditorFallback } from "../../Inputs/MonacoEditor/MonacoEditorFallback";
 import styles from "./CodeBlock.module.css";
 import type { CodeBlockProps } from "./CodeBlock.types";
 import {
@@ -43,7 +44,7 @@ export function CodeBlock(props: CodeBlockProps) {
       <CodeBlockPkgManager id={id} icon={iconNode} title={title} code={code} />
     );
   }
-
+  const isSingleLine = !code.includes("\n");
   return (
     <CodeBlockFrame icon={iconNode} title={title} code={code}>
       <MonacoEditor
@@ -51,8 +52,11 @@ export function CodeBlock(props: CodeBlockProps) {
         defaultValue={code}
         height={getCodeHeight(code)}
         className={styles.editor}
-        loading={<pre>{code}</pre>}
-        options={monacoCodeblockOptions}
+        loading={<MonacoEditorFallback>{code}</MonacoEditorFallback>}
+        options={{
+          ...monacoCodeblockOptions,
+          lineNumbers: isSingleLine ? "off" : "on",
+        }}
       />
     </CodeBlockFrame>
   );

@@ -4,23 +4,24 @@
 
   /* Headings: large space above, so sections separate clearly */
   & > :where(h1) {
-    margin-top: calc(var(--size) * 4); /* 64px */
+    margin-block: calc(var(--size) * 4); /* 64px */
   }
   & > :where(h2) {
-    margin-top: calc(var(--size) * 3); /* 48px */
+    margin-block: calc(var(--size) * 3); /* 48px */
   }
   & > :where(h3) {
-    margin-top: calc(var(--size) * 2); /* 32px */
+    margin-block: calc(var(--size) * 2); /* 32px */
   }
   & > :where(h4, h5, h6) {
-    margin-top: calc(var(--size) * 1.5); /* 24px */
+    margin-block: calc(var(--size) * 1.5); /* 24px */
   }
   & > :where(p) {
     line-height: var(--lh-relaxed);
+    color: var(--color-on-surface);
   }
-  /* Whatever follows a heading sits close to it (must come after the heading rules) */
-  & > :where(h1, h2, h3, h4, h5, h6) + :where(*) {
-    margin-top: calc(var(--size) * 0.75); /* 12px */
+  /* Whatever follows a heading that isnt h1 or h2 sits close to it (must come after the heading rules) */
+  & > :where(h3, h4, h5, h6) + :where(*) {
+    margin-block: calc(var(--size) * 0.75); /* 12px */
   }
 
   & > :where(hr) {
@@ -29,10 +30,10 @@
 
   /* Lists: spacing between items only */
   & :where(li + li) {
-    margin-top: calc(var(--size) * 0.5); /* 8px */
+    margin-block: calc(var(--size) * 0.5); /* 8px */
   }
   & :where(li > ul, li > ol) {
-    margin-top: calc(var(--size) * 0.5);
+    margin-block: calc(var(--size) * 0.5);
   }
 
   & :where(ul, ol) {
@@ -41,10 +42,10 @@
 
   /* Lists: spacing between items only, nested lists inherit the same rhythm */
   & :where(li + li) {
-    margin-top: calc(var(--size) * 0.75);
+    margin-block: calc(var(--size) * 0.75);
   }
   & :where(li > ul, li > ol) {
-    margin-top: calc(var(--size) * 0.75);
+    margin-block: calc(var(--size) * 0.75);
   }
 
   & > :where(blockquote) {
@@ -77,8 +78,8 @@
     border-radius: var(--br);
   }
 
-  & :where(:global(.code)) {
-    margin-top: calc(var(--size) * 1.25);
+  & :where(:global(.codeblock)) {
+    margin-block: calc(var(--size) * 2);
   }
 
   /* Must stay last: the page never starts with a gap */

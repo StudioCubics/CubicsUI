@@ -23,6 +23,7 @@ export const stripMarkdown = (s: string) =>
     .replace(/\n{3,}/g, "\n\n") // allow at most one blank line
     .trim();
 
+// TODO this shit is terrible get rid of it and store text fragment instead
 /** Splits an MDX body into one chunk per heading, ids match rehype-slug */
 export function chunkBody(body: string) {
   const slugger = new GithubSlugger(); // same slugger rehype-slug uses

@@ -51,6 +51,9 @@ export function MonacoEditor(props: MonacoEditorProps) {
         onMount={handleEditorOnMount}
         beforeMount={handleEditorBeforeMount}
         height={height}
+        wrapperProps={{
+          className: cn(slotProps.monacoWrapper?.className, styles.wrapper),
+        }}
         className={cn(
           className,
           styles.root,

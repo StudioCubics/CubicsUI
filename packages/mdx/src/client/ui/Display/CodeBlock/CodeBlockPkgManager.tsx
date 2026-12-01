@@ -7,6 +7,7 @@ import {
 } from "@cubicsui/utils";
 import { type ReactNode, useMemo, useState } from "react";
 import { MonacoEditor } from "../../Inputs/MonacoEditor/MonacoEditor";
+import { MonacoEditorFallback } from "../../Inputs/MonacoEditor/MonacoEditorFallback";
 import { getCodeHeight, monacoCodeblockOptions } from "./CodeBlock.utils";
 import { CodeBlockFrame } from "./CodeBlockFrame";
 
@@ -32,6 +33,7 @@ export function CodeBlockPkgManager(props: PkgManagerCodeBlockProps) {
         language="shell"
         defaultValue={activeCode}
         height={getCodeHeight(activeCode)}
+        loading={<MonacoEditorFallback>{activeCode}</MonacoEditorFallback>}
         tabsMgr={{
           activeFile: active,
           visibleFiles: [...PACKAGE_MANAGERS],
