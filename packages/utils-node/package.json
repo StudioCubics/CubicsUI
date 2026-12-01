@@ -1,0 +1,50 @@
+{
+  "name": "@cubicsui/utils-node",
+  "private": true,
+  "version": "0.0.0",
+  "keywords": [
+    "@cubicsui",
+    "@studiocubics",
+    "cubics",
+    "studio",
+    "utils",
+    "node"
+  ],
+  "author": {
+    "name": "Studio Cubics",
+    "email": "studiocubics7@gmail.com",
+    "url": "https://studio-cubics.vercel.app"
+  },
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint": "biome lint",
+    "format": "biome format --write",
+    "check": "biome check --write",
+    "clean": "rimraf dist node_modules"
+  },
+  "dependencies": {
+    "@cubicsui/utils": "workspace:^"
+  },
+  "devDependencies": {
+    "@cubicsui/biome": "workspace:^",
+    "@cubicsui/tsconfig": "workspace:^",
+    "@cubicsui/types": "workspace:^",
+    "@types/node": "^26.6.2",
+    "typescript": "^5",
+    "tsdown": "^0.21.9"
+  }
+}

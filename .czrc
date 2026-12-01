@@ -9,6 +9,7 @@
         "mdx",
         "types",
         "utils",
+        "utils-node",
         "docs",
         "playground",
         "sync-docs",
