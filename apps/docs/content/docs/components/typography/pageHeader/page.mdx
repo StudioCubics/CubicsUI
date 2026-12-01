@@ -1,0 +1,56 @@
+---
+title: PageHeader
+category: Typography
+id: pageHeader
+packageVersion: 0.0.0
+toc: true
+breadcrumbs: true
+description: >-
+  A Header component that can be used for a page or anything that might need a
+  header.
+---
+
+{/* 
+-----------------------------IMPORTANT:-----------------------------
+This was automatically generated, dont modify any code here, as this
+will be replaced whenever sync-docs job runs.
+*/}
+
+
+
+## API
+
+### Props
+
+These are the only tags allowed by the PageHeader
+```ts
+type AllowedTags = "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
+```
+
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| **children** | `never` | `—` | — |
+| **title** | `ReactNode` | `—` | Anything that can be placed inside a heading tag |
+| **as** | `AllowedTags` | `"h1"` | The tag of the title |
+| **desc** | `ReactNode` | `—` | A description for the Page rendered inside a `<p/>` |
+| **actions** | `ReactNode` | `—` | Action components that will be rendered to the top-right of the header in a `<div/>` |
+| **slotProps** | `PageHeaderSlotProps` | `—` | Slotprops of the Page header component  [PageHeaderSlotProps](/docs/components/typography/pageHeader#pageheaderslotprops) |
+
+### SlotProps
+
+The slots are of this shapes
+```
+root
+  |title <h1/>
+  |   |{title}
+  |desc <p/>
+  |   |{desc}
+  |action <div/>
+  |   |{action}
+```
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| **title** | `ComponentProps` | `—` | The  [AllowedTag](#allowedtag) wrapping the title |
+| **actions** | `ComponentProps` | `—` | — |
+| **desc** | `ComponentProps` | `—` | — |

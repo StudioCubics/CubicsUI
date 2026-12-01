@@ -1,0 +1,48 @@
+---
+title: Kbd
+category: Display
+id: kbd
+packageVersion: 0.0.0
+toc: true
+breadcrumbs: true
+description: >-
+  A kbd component with a realistic version modeled after a logitech keyboard i
+  once had
+---
+
+{/* 
+-----------------------------IMPORTANT:-----------------------------
+This was automatically generated, dont modify any code here, as this
+will be replaced whenever sync-docs job runs.
+*/}
+
+
+
+## API
+
+### Props
+  [KeyboardEventKeyValue](/docs/utils/types/dist/keyboardEventKey/keyboardEventKey.d.mts#keyboardeventkeyvalue)  weqewqesd a
+```ts
+type KbdKey = KeyboardEventKeyValue | (string & {}) | KbdKeyProps;
+```
+
+```ts
+type KbdKeyArray = KbdKey[];
+```
+
+```ts
+type KbdKeyNestedArray = KbdKey[][];
+```
+
+```ts
+type KbdKeys = KeyboardInput<KbdKey>;
+```
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| **keys** | `KbdKeys` | `—` | The keys to render based on  [KeyboardEventKeyValue](/docs/utils/types/dist/keyboardEventKey/keyboardEventKey.d.mts#keyboardeventkeyvalue) |
+| **size** | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `—` | The size of the font and overall spacing |
+| **color** | `"primary" \| "secondary" \| "tertiary" \| "error" \| "warn" \| "success"` | `—` | Color theme of the Kbd. |
+| **realistic** | `boolean` | `—` | Renders a realistic keyboard key designed after one of my favourite logitech keyboard |
+| **fitContent** | `boolean` | `—` | When true the key grows to fit its text, otherwise the text shrinks to fit the key |
+| **grouped** | `boolean` | `—` | Renders each key combination inside a single kbd element. |

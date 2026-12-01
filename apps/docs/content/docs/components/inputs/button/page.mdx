@@ -14,123 +14,6 @@ This was automatically generated, dont modify any code here, as this
 will be replaced whenever sync-docs job runs.
 */}
 
-## 🚀 MDX Comprehensive Test Page
-
-This file tests **Markdown elements**, **lists**, **hyperlinks**, and **React components** altogether.
-
----
-
-### Document Structure & Typography
-
-#### Inline Text Styles
-* **Bold text** using `**`
-* *Italic text* using `*`
-* ~~Strikethrough~~ using `~~`
-* `Inline code blocks` for API signatures
-
-#### Blockquotes
-> "MDX blends the readability of Markdown with the expressiveness of JSX." - *The MDX Team*
-
----
-
-### Testing Links and Media
-
-#### Standard Hyperlinks
-* Read the official [MDX Documentation](https://mdxjs.com) to learn more.
-* Visit [GitHub](https://github.com) to explore the open-source repository.
-
-#### Autolinks & Email
-* URL: https://mdxjs.com
-* Email: test@example.com
-
-#### Markdown Images
-![MDX Logo](https://mdxjs.com)
-
----
-
-### Testing Lists (Nested & Ordered)
-
-#### Unordered Lists (Bullet Points)
-- **Frontend Frameworks**
-  - Next.js (React)
-    1. App Router
-    2. Pages Router
-  - Nuxt.js (Vue)
-  - SvelteKit (Svelte)
-- **Build Tools**
-  - Vite
-  - Turbopack
-
-#### Ordered Lists (Sequential Steps)
-1. **Install** the dependencies using npm or yarn.
-2. **Configure** the MDX plugin in your bundler settings.
-3. **Run** the local development server.
-4. **Deploy** your production build to the cloud.
-
----
-
-### Code Blocks and Syntax Highlighting
-
-```npm
-npm i @cubicsui/components
-```
-
-```typescript
-interface User {
-  id: string;
-  name: string;
-  role: 'admin' | 'user';
-}
-
-function getUserInfo(user: User): string {
-  return `User ${user.name} has the role of ${user.role}.`;
-}
-```
-
----
-
-### Table Test
-
-| Feature | Markdown | JSX Components |
-| :--- | :---: | :---: |
-| Native Support | ✅ | ✅ |
-| Dynamic State | ❌ | ✅ |
-| Custom Styles | ⚠️ | ✅ |
-
-### Callout Test
-
-> [!NOTE]  
-> Highlights information that users should take into account, even when skimming.
-
-> [!TIP]  
-> Optional information to help a user be more successful.
-
-> [!IMPORTANT]  
-> Crucial information necessary for users to succeed.
-
-> [!WARNING]  
-> Critical content demanding immediate user attention due to potential risks.
-
-> [!CAUTION]  
-> Negative potential consequences of an action.
-> `Inline code`
-> ```tsx
-> const tsx = true;
-> ```
-
-
-> [!WARNING] Warning with a custom title  
-> Critical content demanding immediate user attention due to potential risks.
-
-<Callout title="this is explicit" icon="X" subtitle="You can pass subtitle" >
-  Explicit callout content made like this
-  ```tsx
-    <Callout title="this is explicit" icon="X" subtitle="You can pass subtitle" >
-    ....
-    </Callout>
-  ```
-</Callout>
-
 
 ## Variants
 
@@ -162,12 +45,12 @@ There are multiple colors for you to chose from the main default color should be
       import { Button, type ButtonProps } from "@cubicsui/components";
       export default function App() {
         const variants: ButtonProps["variant"][] = [
-          undefined,
+          undefined, // This is the default
           "outlined",
           "contained",
         ];
         const colors: ButtonProps["color"][] = [
-          undefined,
+          undefined, // This is the default
           "primary",
           "secondary",
           "tertiary",
@@ -179,7 +62,7 @@ There are multiple colors for you to chose from the main default color should be
           <div>
             {variants.map((v) => (
               <div key={v ?? "default"}>
-                {v ?? "default"}
+                <h5>{v ?? "default"}</h5>
                 {colors.map((c) => (
                   <Button key={c ?? "default"} variant={v} color={c}>
                     {c ?? "default"}
@@ -195,17 +78,117 @@ There are multiple colors for you to chose from the main default color should be
     </SandcubeFile>
 </Sandcube>
 
+## Sizes
+
+The button comes in five sizes: `xs`, `sm`, `md`, `lg` and `xl`. The size scales the font size, border radius and padding together, so the button always stays proportional. `md` is the default and should be used in most cases.
+<Sandcube title="Button Sizes">
+    <SandcubeFile path="/App.tsx">
+      ```tsx
+      import { Button, type ButtonProps } from "@cubicsui/components";
+      export default function App() {
+        const variants: ButtonProps["variant"][] = [
+          undefined, // This is the default
+          "outlined",
+          "contained",
+        ];
+        return (
+          <div>
+            {variants.map((v) => (
+              <div key={v ?? "default"}>
+                <h5>{v ?? "default"}</h5>
+                <Button variant={v} size="xs">
+                  Extra small
+                </Button>
+                <Button variant={v} size="sm">
+                  Small
+                </Button>
+                <Button variant={v} size="md">
+                  Medium
+                </Button>
+                <Button variant={v} size="lg">
+                  Large
+                </Button>
+                <Button variant={v} size="xl">
+                  Extra Large
+                </Button>
+              </div>
+            ))}
+          </div>
+        );
+      }
+
+      ```
+    </SandcubeFile>
+</Sandcube>
+
+## Icons
+
+Use `startIcon` and `endIcon` to render an icon before or after the label. Each icon is wrapped in a span which can be customized through `slotProps.startIcon` and `slotProps.endIcon`.
+You can also set the `icon` prop to render a square icon only button. Make sure to pass a square icon, otherwise the button's size will be affected. Since there is no visible label, always provide an `aria-label` for accessibility.
+<Sandcube title="Button Icons">
+    <SandcubeFile path="/App.tsx">
+      ```tsx
+      import { Button, type ButtonProps } from "@cubicsui/components";
+      export default function App() {
+        return (
+          <div>
+            <h5>Start Icon</h5>
+            <Button startIcon={"🌈"}>Button with StartIcon</Button>
+            <h5>End Icon</h5>
+            <Button endIcon={"🌙"}>Button with EndIcon</Button>
+            <h5>Both</h5>
+            <Button startIcon={"🌈"} endIcon={"🌙"}>
+              Button with both icons
+            </Button>
+            <h5>Button as an icon button</h5>
+            <Button icon>🌈</Button>
+          </div>
+        );
+      }
+
+      ```
+    </SandcubeFile>
+</Sandcube>
+
+
+
+{/* ## Alignment
+
+By default the content is centered. Use the `align` prop to justify it to the `left` or `right`. This is mostly useful together with `fullWidth`, where the button is wider than its content.
+<auto-sandcube src="./examples/align" title="Button Alignment" />
+
+## Full Width
+
+Use `fullWidth` to expand the button to 100% of its container's width, useful in forms, cards and mobile layouts.
+<auto-sandcube src="./examples/full-width" title="Full Width Button" />
+
+## Disabled
+
+Use `disabled` to prevent interaction. The button gets reduced opacity and a `not-allowed` cursor, and hover styles are not applied. The `disabled` prop is also what lets a polymorphic button, like a Next.js `<Link/>`, look disabled even though the native attribute doesn't apply to it.
+<auto-sandcube src="./examples/disabled" title="Disabled Button" />
+
+## Polymorphic
+
+By default the button renders a `<button>`. Use the `as` prop to render any other element or component, like an anchor or a router link, while keeping all the button styles and behavior.
+<auto-sandcube src="./examples/polymorphic" title="Polymorphic Button" />
+
+## Ripple
+
+Every button has a ripple effect on click. It can be configured through `slotProps.ripple`, see the `useRipple` hook for the available options.
+<auto-sandcube src="./examples/ripple" title="Button Ripple" /> */}
+
+## Accessibility
+
+- Renders a native `<button>` by default, which gives keyboard focus and `Enter`/`Space` activation for free.
+- When using `as` to render a non-button element, make sure it keeps the right semantics (e.g. use `as="a"` with an `href` for navigation, not for actions).
+- Icon only buttons must have an `aria-label`.
+- In high contrast mode (`data-contrast="true"`), the `outlined` variant uses the full text color for its border.
 
 ## API
 
 ### Props
 
 Props specific to the Button component.
-
-
-<section id="buttonbaseprops">
-
-
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | **startIcon** | `ReactNode` | `—` | Renders an icon at the beginning of the button. |
@@ -218,20 +201,13 @@ Props specific to the Button component.
 | **size** | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"` | Button size. |
 | **disabled** | `boolean` | `false` | Adds disabled styles to the button. Added this to make `<Link/>` have disabled style in Next.js. |
 | **color** | `"primary" \| "secondary" \| "tertiary" \| "error" \| "warn" \| "success"` | `—` | Color theme of the button. |
-| **slotProps** | `ButtonSlotProps` | `—` | Slot props for customizing internal elements.  [ButtonSlotProps](docs/components/inputs/button#buttonslotprops) |
-</section>
+| **slotProps** | `ButtonSlotProps` | `—` | Slot props for customizing internal elements.  [ButtonSlotProps](/docs/components/inputs/button#buttonslotprops) |
 
 ### SlotProps
 
 The slot props for the button
-
-
-<section id="buttonslotprops">
-
-
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| **ripple** | `UseRippleProps` | `—` | Props for the useRipple component  [UseRippleProps](docs/components/misc/ripple#userippleprops) |
+| **ripple** | `UseRippleProps` | `—` | Props for the useRipple component  [UseRippleProps](/docs/components/misc/ripple#userippleprops) |
 | **startIcon** | `ComponentProps` | `—` | Wrapper span for the start icon. |
 | **endIcon** | `ComponentProps` | `—` | Wrapper span for the end icon. |
-</section>

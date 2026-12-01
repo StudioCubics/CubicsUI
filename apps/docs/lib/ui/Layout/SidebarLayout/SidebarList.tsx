@@ -44,13 +44,12 @@ export function SidebarList({ tree }: { tree: ListItemProps<Route>[] }) {
                 id: k,
               };
             })}
-            onClose={(v) => {
-              if (v !== curr) router.push(`/${v}` as Route);
+            onClose={(k) => {
+              if (k !== curr) router.push(`/docs/${k}` as Route);
             }}
           />
           <List
             id="MAIN"
-            size="lg"
             renderGlider
             LinkComponent={Link}
             selectedWhen={(i) => {

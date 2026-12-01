@@ -16,7 +16,7 @@ export function CubicsUILogo(props: Partial<LogoProps>) {
       {...rest}
       style={{
         ...style,
-        width: !sidebarOpen ? "70%" : "60%",
+        width: "70%",
         maxHeight: misc.headerHeight,
       }}
       suppressHydrationWarning

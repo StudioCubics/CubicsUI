@@ -3,9 +3,7 @@ title: Ripple
 category: Misc
 id: ripple
 packageVersion: 0.0.0
-description: >-
-  Creates ripples on whatever parent is set to position:relative during
-  whichever event is bound to it
+description: Creates ripples on pressed and touched surfaces
 toc: true
 ---
 
@@ -16,28 +14,52 @@ will be replaced whenever sync-docs job runs.
 */}
 
 
+## Usage
 
+You can use the ripple on any surface that should convey a pressed or touched state to the user.
+<Sandcube title="Usage">
+    <SandcubeFile path="/App.tsx">
+      ```tsx
+      "use client";
 
+      import { Card, useRipple } from "@cubicsui/components";
 
+      export default function App() {
+        const { createRipple, rippleElements } = useRipple();
+        return (
+          <Card
+            centered
+            fixedWidth="20ch"
+            fixedHeight="20ch"
+            style={{ position: "relative", userSelect: "none" }}
+            onClick={(e) => createRipple(e)}
+            onTouchStart={(e) => createRipple(e)}
+          >
+            Click or touch to see ripple
+            {rippleElements}
+          </Card>
+        );
+      }
 
-<section id="userippleprops">
+      ```
+    </SandcubeFile>
+</Sandcube>
 
+## API
+### Props
+#### UseRippleProps
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | **duration** | `number` | `750` | duration of the ripple in miliseconds |
 | **color** | `CSSProperties["color"]` | `"currentColor"` | color of the ripple |
 | **disabled** | `boolean` | `false` | disabled ripple effect |
-</section>
 
+#### UseRippleReturn
 
-
-
-<section id="useripplereturns">
-
-
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| **createRipple** | `( event: TouchEvent \| MouseEvent \| ChangeEvent \| FocusEvent, ) => void` | `—` | — |
-| **rippleElements** | `ReactElement[]` | `—` | — |
-</section>
+```ts
+type UseRippleReturn<C extends HTMLElement> = {
+  createRipple: (event: TouchEvent<C> | MouseEvent<C>) => void;
+  rippleElements: ReactElement[];
+};
+```

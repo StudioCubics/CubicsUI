@@ -9,6 +9,7 @@ export type KbdKeyProps = {
 
 export type KbdKeyList = Partial<Record<KeyboardEventKeyValue, KbdKeyProps>>;
 
+/** {@link KeyboardEventKeyValue}  weqewqesd a */
 export type KbdKey = KeyboardEventKeyValue | (string & {}) | KbdKeyProps;
 export type KbdKeyArray = KbdKey[];
 export type KbdKeyNestedArray = KbdKey[][];
