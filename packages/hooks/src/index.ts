@@ -23,3 +23,4 @@ export * from "./usePointerPosition/usePointerPosition";
 export * from "./useScreenSize/useScreenSize";
 export * from "./useScrollIntoView/useScrollIntoView";
 export * from "./useScrollLongText/useScrollLongText";
+export * from "./useTextHighlight/useTextHighlight";

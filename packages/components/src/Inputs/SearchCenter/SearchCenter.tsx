@@ -1,5 +1,6 @@
 "use client";
 
+import { useTextHighlight } from "@cubicsui/hooks";
 import { SearchIcon, SpinnerIcon } from "@cubicsui/icons";
 import { cn } from "@cubicsui/utils";
 import {
@@ -24,6 +25,7 @@ import styles from "./SearchCenter.module.css";
 import type { SearchCenterProps } from "./SearchCenter.types";
 import { useSearchCenter } from "./useSearchCenter";
 
+// TODO add highlighting matching text in searchhit
 export function SearchCenter<
   T extends object = object,
   H extends string = string,
@@ -90,6 +92,9 @@ export function SearchCenter<
       ?.querySelector<HTMLElement>('[data-active="true"]')
       ?.scrollIntoView({ block: "center", behavior: "smooth" });
   }, [activeIndex]);
+
+  useTextHighlight(listRef, query);
+
   return (
     <>
       <Pressable onClick={handleDialogOpen}>{trigger}</Pressable>
