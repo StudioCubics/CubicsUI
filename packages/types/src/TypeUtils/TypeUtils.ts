@@ -66,3 +66,25 @@ export type NonEmptyArray<T> = [T, ...T[]];
  * @template T - The object type to flatten
  */
 export type Prettify<T> = { [K in keyof T]: T[K] } & {};
+
+/**
+The built-in `Omit<T, K>` is not distributive: it collapses a union into a single
+ * object type, destroying discriminated unions and correlated props
+ * (e.g. `{ a: true; b: string } | { a?: false; b?: undefined }` becomes
+ * `{ a?: boolean; b?: string }`).
+ * @template T - The type (usually a union) to omit keys from
+ * @template K - The keys to omit from each member of `T`
+ * @example
+ * type Props =
+ *   | { persist: true; id: string; title: string }
+ *   | { persist?: false; id?: undefined; title: string };
+ *
+ * // Keeps both branches, only `title` is removed
+ * type WithoutTitle = DistributiveOmit<Props, "title">;
+ *
+ * // Plain Omit collapses the union: { persist?: boolean; id?: string }
+ * type Broken = Omit<Props, "title">;
+ */
+export type DistributiveOmit<T, K extends PropertyKey> = T extends unknown
+  ? Omit<T, K>
+  : never;
