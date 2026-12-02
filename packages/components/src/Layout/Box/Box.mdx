@@ -24,7 +24,10 @@ description: "A Box component with spacing properties as props"
 
 ## Usage
 
-Props are applied as inline styles. Numbers that match a declared gap step become `var(--gap-n)`, any other number becomes `px`.
+Props are applied as inline styles. 
+
+> [!NOTE]
+> Numbers that match a declared gap step become `var(--gap-n)` for spacing props like margin padding and gap and their aliases, any other number becomes `px`. 
 
 <auto-sandcube src="./examples/usage" title="Usage"/>
 
@@ -52,7 +55,61 @@ Negative numbers that match a gap step are negated.
 
 Use `gap`, `gx` and `gy` when the box is a flex or grid container.
 
+> [!NOTE]
+> Numbers that match a declared gap step become `var(--gap-n)` for spacing props like margin padding and gap and their aliases, any other number becomes `px`. 
+
 <auto-sandcube src="./examples/gap" title="Gap"/>
+
+
+## Tokens
+
+Some props accept a token name instead of a CSS value. The name is converted to the matching CSS variable. Any other value passes through as written.
+
+| Props                              | Token names                                          | Output                      |
+| ---------------------------------- | ---------------------------------------------------- | --------------------------- |
+| `color`, `background` / `bg`       | Any key of `ColorTokens`, e.g. `primaryContainer`    | `var(--color-primary-container)` |
+| `borderRadius` / `br` and corners  | `xs`, `sm`, `md`, `lg`, `xl`, `pill`                 | `var(--br-md)`              |
+| `fontSize` / `fs`                  | Static (`xs` to `xl9`) and responsive (`body`, `h1`, `hero`, ...) | `var(--fs-h1)` |
+| `fontFamily` / `ff`                | `h`, `p`, `c`                                        | `var(--font-h)`             |
+
+
+## Color and background
+
+`color` sets the text color and `background` (alias `bg`) sets the background. Both accept a color token name or any CSS value.
+
+A token is only mapped when it is the whole value. `bg="surface"` becomes `var(--color-surface)`, but `bg="surface url(...)"` is passed through unchanged.
+
+<auto-sandcube src="./examples/colors" title="Color and background"/>
+
+## Border radius
+
+`borderRadius` (alias `br`) sets all corners. `borderRadiusTopLeft` (`brtl`), `borderRadiusTopRight` (`brtr`), `borderRadiusBottomRight` (`brbr`) and `borderRadiusBottomLeft` (`brbl`) set a single corner.
+
+- A token name becomes `var(--br-name)`.
+- A number becomes `px`. Radius values do not use gap steps.
+- Strings are split per value, so tokens, numbers and CSS values can be mixed: `br="md 0"`, `br="md / 50%"`.
+
+<auto-sandcube src="./examples/borderRadius" title="Border radius"/>
+
+## Size
+
+`width` (`w`), `minWidth` (`minw`), `maxWidth` (`maxw`), `height` (`h`), `minHeight` (`minh`) and `maxHeight` (`maxh`).
+
+- A number becomes `px`.
+- Strings pass through: `50%`, `auto`, `fit-content`, `calc(...)`.
+- `maxWidth` and `maxHeight` accept `none` instead of `auto`.
+
+<auto-sandcube src="./examples/size" title="Size"/>
+
+## Font
+
+`fontSize` (`fs`), `fontFamily` (`ff`) and `fontWeight` (`fw`).
+
+- **`fontSize`:** a token name becomes `var(--fs-name)`, a number becomes `px`, other values pass through (`1.25rem`, `large`, `clamp(...)`).
+- **`fontFamily`:** `h`, `p` and `c` become `var(--font-name)`. Other values pass through (`"Inter, sans-serif"`).
+- **`fontWeight`:** no tokens. Keywords (`bold`) and numbers (`600`) are applied as written.
+
+<auto-sandcube src="./examples/font" title="Font"/>
 
 ## Polymorphic
 
@@ -81,7 +138,7 @@ Use `as` to change the rendered element. Element props are typed accordingly.
 
 ## API
 ### Props
-#### BoxBaseProps
-<auto-type-def path="./Box.types.ts" name="BoxBaseProps"/>
 #### BoxProps
 <auto-type-def path="./Box.types.ts" name="BoxProps"/>
+#### BoxBaseProps
+<auto-type-def path="./Box.types.ts" name="BoxBaseProps"/>

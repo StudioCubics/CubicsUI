@@ -3,10 +3,15 @@ import type {
   CssBorderCornerRadiusValue,
   CssBorderRadiusValue,
   CssColor,
+  CssFontFamilyValue,
+  CssFontSizeValue,
+  CssFontWeightValue,
   CssGapValue,
   CssMarginSpace,
   CssMarginValue,
+  CssMaxSizeValue,
   CssPaddingValue,
+  CssSizeValue,
   CssSpace,
   CssWideKeyword,
   PolymorphicComponentProps,
@@ -15,8 +20,60 @@ import type { ElementType } from "react";
 import type {
   BorderRadiusTokens,
   ColorTokens,
+  FontFamilyTokens,
+  FontSizeResponsiveTokens,
+  FontSizeStaticTokens,
 } from "../../Globals/GlobalCssVars/GlobalCssVars.types";
+/** Props that control the size of the box */
+export type SizeStyleProps = {
+  /** Minimum width, numbers are `px` `min-width` */
+  minWidth?: CssSizeValue;
+  /** Width, numbers are `px` `width` */
+  width?: CssSizeValue;
+  /** Maximum width, numbers are `px` `max-width` */
+  maxWidth?: CssMaxSizeValue;
+  /** Minimum height, numbers are `px` `min-height` */
+  minHeight?: CssSizeValue;
+  /** Height, numbers are `px` `height` */
+  height?: CssSizeValue;
+  /** Maximum height, numbers are `px` `max-height` */
+  maxHeight?: CssMaxSizeValue;
 
+  /** Alias for `minWidth` */
+  minw?: CssSizeValue;
+  /** Alias for `width` */
+  w?: CssSizeValue;
+  /** Alias for `maxWidth` */
+  maxw?: CssMaxSizeValue;
+  /** Alias for `minHeight` */
+  minh?: CssSizeValue;
+  /** Alias for `height` */
+  h?: CssSizeValue;
+  /** Alias for `maxHeight` */
+  maxh?: CssMaxSizeValue;
+};
+
+/** Props that control the font of the box */
+export type FontStyleProps = {
+  /** Font size, a font size token name or any CSS value, numbers are `px` `font-size` */
+  fontSize?:
+    | keyof FontSizeStaticTokens
+    | keyof FontSizeResponsiveTokens
+    | CssFontSizeValue;
+  /** Font family, a font family token name or any CSS value `font-family` */
+  fontFamily?: keyof FontFamilyTokens | CssFontFamilyValue;
+  /** Font weight `font-weight` */
+  fontWeight?: CssFontWeightValue;
+  /** Alias for `fontSize` */
+  fs?:
+    | keyof FontSizeStaticTokens
+    | keyof FontSizeResponsiveTokens
+    | CssFontSizeValue;
+  /** Alias for `fontFamily` */
+  ff?: keyof FontFamilyTokens | CssFontFamilyValue;
+  /** Alias for `fontWeight` */
+  fw?: CssFontWeightValue;
+};
 /** Props that control the background of the box*/
 export type BackgroundStyleProps = {
   /** Background of the box, a color token name or any CSS value `background` */
@@ -144,12 +201,14 @@ export type PaddingStyleProps = {
 
 export interface BoxBaseProps
   extends
-    MarginStyleProps,
-    PaddingStyleProps,
-    GapStyleProps,
+    SizeStyleProps,
+    FontStyleProps,
     BackgroundStyleProps,
     ColorStyleProps,
-    BorderRadiiStyleProps {}
+    BorderRadiiStyleProps,
+    GapStyleProps,
+    MarginStyleProps,
+    PaddingStyleProps {}
 
 /** Props of `Box`, merged with the props of the element set by `as`, defaults to a `<div/>` */
 export type BoxProps<C extends ElementType = "div"> = PolymorphicComponentProps<

@@ -81,6 +81,7 @@ export interface FontSizeStaticTokens {
   /** Fixed font size (8rem) */
   xl9: CssLength;
 }
+export type FontSizeTokens = FontSizeResponsiveTokens & FontSizeStaticTokens;
 export interface LineHeightTokens {
   /** Line height of 1 */
   none: number;

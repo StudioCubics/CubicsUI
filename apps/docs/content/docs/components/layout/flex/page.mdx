@@ -203,18 +203,55 @@ Use `as` to change the rendered element. Element props are typed accordingly.
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | **inline** | `boolean` | `—` | Uses `display: inline-flex` instead of `display: flex` when set to true. |
-| **justify** | `CSSProperties["justifyContent"]` | `—` | Main axis alignment (`justify-content`) |
-| **alignContent** | `CSSProperties["alignContent"]` | `—` | Cross axis alignment of wrapped lines (`align-content`) |
-| **alignSelf** | `CSSProperties["alignSelf"]` | `—` | Cross axis alignment of this item, overrides the parent's `align` (`align-self`) |
-| **align** | `CSSProperties["alignItems"]` | `—` | Cross axis alignment (`align-items`) |
-| **order** | `CSSProperties["order"]` | `—` | Visual order of the item among its siblings (`order`) |
-| **flex** | `CSSProperties["flex"]` | `—` | Shorthand for `grow`, `shrink` and `basis` (`flex`) |
-| **basis** | `CSSProperties["flexBasis"]` | `—` | Initial size of the item before growing or shrinking (`flex-basis`) |
-| **shrink** | `CSSProperties["flexShrink"]` | `—` | How much the item shrinks when space is limited (`flex-shrink`) |
-| **grow** | `CSSProperties["flexGrow"]` | `—` | How much the item grows to fill free space (`flex-grow`) |
-| **flow** | `CSSProperties["flexFlow"]` | `—` | Shorthand for `diection` and `wrap` (flex-flow) |
-| **direction** | `CSSProperties["flexDirection"]` | `—` | Direction the items will flow (`flex-direction`) |
-| **wrap** | `CSSProperties["flexWrap"]` | `—` | How the items will wrap when there is no space (`flex-wrap`) |
+| **justify** | `CSSProperties["justifyContent"]` | `—` | Main axis alignment `justify-content` |
+| **alignContent** | `CSSProperties["alignContent"]` | `—` | Cross axis alignment of wrapped lines `align-content` |
+| **alignSelf** | `CSSProperties["alignSelf"]` | `—` | Cross axis alignment of this item, overrides the parent's `align` `align-self` |
+| **align** | `CSSProperties["alignItems"]` | `—` | Cross axis alignment `align-items` |
+| **order** | `CSSProperties["order"]` | `—` | Visual order of the item among its siblings `order` |
+| **flex** | `CSSProperties["flex"]` | `—` | Shorthand for `grow`, `shrink` and `basis` `flex` |
+| **basis** | `CSSProperties["flexBasis"]` | `—` | Initial size of the item before growing or shrinking `flex-basis` |
+| **shrink** | `CSSProperties["flexShrink"]` | `—` | How much the item shrinks when space is limited `flex-shrink` |
+| **grow** | `CSSProperties["flexGrow"]` | `—` | How much the item grows to fill free space `flex-grow` |
+| **flow** | `CSSProperties["flexFlow"]` | `—` | Shorthand for `diection` and `wrap` flex-flow |
+| **direction** | `CSSProperties["flexDirection"]` | `—` | Direction the items will flow `flex-direction` |
+| **wrap** | `CSSProperties["flexWrap"]` | `—` | How the items will wrap when there is no space `flex-wrap` |
+| **minWidth** | `CssSizeValue` | `—` | Minimum width, numbers are `px` `min-width` |
+| **width** | `CssSizeValue` | `—` | Width, numbers are `px` `width` |
+| **maxWidth** | `CssMaxSizeValue` | `—` | Maximum width, numbers are `px` `max-width` |
+| **minHeight** | `CssSizeValue` | `—` | Minimum height, numbers are `px` `min-height` |
+| **height** | `CssSizeValue` | `—` | Height, numbers are `px` `height` |
+| **maxHeight** | `CssMaxSizeValue` | `—` | Maximum height, numbers are `px` `max-height` |
+| **minw** | `CssSizeValue` | `—` | Alias for `minWidth` |
+| **w** | `CssSizeValue` | `—` | Alias for `width` |
+| **maxw** | `CssMaxSizeValue` | `—` | Alias for `maxWidth` |
+| **minh** | `CssSizeValue` | `—` | Alias for `minHeight` |
+| **h** | `CssSizeValue` | `—` | Alias for `height` |
+| **maxh** | `CssMaxSizeValue` | `—` | Alias for `maxHeight` |
+| **fontSize** | `\| keyof FontSizeStaticTokens \| keyof FontSizeResponsiveTokens \| CssFontSizeValue` | `—` | Font size, a font size token name or any CSS value, numbers are `px` `font-size` |
+| **fontFamily** | `keyof FontFamilyTokens \| CssFontFamilyValue` | `—` | Font family, a font family token name or any CSS value `font-family` |
+| **fontWeight** | `CssFontWeightValue` | `—` | Font weight `font-weight` |
+| **fs** | `\| keyof FontSizeStaticTokens \| keyof FontSizeResponsiveTokens \| CssFontSizeValue` | `—` | Alias for `fontSize` |
+| **ff** | `keyof FontFamilyTokens \| CssFontFamilyValue` | `—` | Alias for `fontFamily` |
+| **fw** | `CssFontWeightValue` | `—` | Alias for `fontWeight` |
+| **background** | `keyof ColorTokens \| CssBackgroundValue` | `—` | Background of the box, a color token name or any CSS value `background` |
+| **bg** | `keyof ColorTokens \| CssBackgroundValue` | `—` | Alias for `background` |
+| **color** | `keyof ColorTokens \| CssColor` | `—` | Text color, a color token name or any CSS color `color` |
+| **borderRadius** | `keyof BorderRadiusTokens \| CssBorderRadiusValue` | `—` | Border radii for all the corners `border-radius` |
+| **borderRadiusTopLeft** | `keyof BorderRadiusTokens \| CssBorderCornerRadiusValue` | `—` | Border radii for top-left corners `border-radius-top-left` |
+| **borderRadiusTopRight** | `keyof BorderRadiusTokens \| CssBorderCornerRadiusValue` | `—` | Border radii for top-right corners `border-radius-top-right` |
+| **borderRadiusBottomRight** | `\| keyof BorderRadiusTokens \| CssBorderCornerRadiusValue` | `—` | Border radii for bottom-right corners `border-radius-bottom-right` |
+| **borderRadiusBottomLeft** | `\| keyof BorderRadiusTokens \| CssBorderCornerRadiusValue` | `—` | Border radii for bottom-left corners `border-radius-bottom-left` |
+| **br** | `keyof BorderRadiusTokens \| CssBorderRadiusValue` | `—` | Alias for `borderRadius` |
+| **brtl** | `keyof BorderRadiusTokens \| CssBorderCornerRadiusValue` | `—` | Alias for `borderRadiusTopLeft` |
+| **brtr** | `keyof BorderRadiusTokens \| CssBorderCornerRadiusValue` | `—` | Alias for `borderRadiusTopRight` |
+| **brbr** | `keyof BorderRadiusTokens \| CssBorderCornerRadiusValue` | `—` | Alias for `borderRadiusBottomRight` |
+| **brbl** | `keyof BorderRadiusTokens \| CssBorderCornerRadiusValue` | `—` | Alias for `borderRadiusBottomLeft` |
+| **gap** | `CssGapValue` | `—` | Space between rows and columns, one or two values `gap` |
+| **rowGap** | `CssSpace` | `—` | Space between rows `row-gap` |
+| **columnGap** | `CssSpace` | `—` | Space between columns `column-gap` |
+| **g** | `CssGapValue` | `—` | Alias for `gap` |
+| **gy** | `CssSpace` | `—` | Alias for `columnGap`, the vertical gap |
+| **gx** | `CssSpace` | `—` | Alias for `rowGap`, the horizontal gap |
 | **margin** | `CssMarginValue` | `—` | Space outside all four sides, one to four values `margin` |
 | **marginBlock** | `CssMarginValue` | `—` | Space outside the block axis, top and bottom `margin-block` |
 | **marginInline** | `CssMarginValue` | `—` | Space outside the inline axis, left and right `margin-inline` |
@@ -243,22 +280,3 @@ Use `as` to change the rendered element. Element props are typed accordingly.
 | **pl** | `CssSpace \| CssWideKeyword` | `—` | Alias for `paddingLeft` |
 | **pb** | `CssSpace \| CssWideKeyword` | `—` | Alias for `paddingBottom` |
 | **pr** | `CssSpace \| CssWideKeyword` | `—` | Alias for `paddingRight` |
-| **gap** | `CssGapValue` | `—` | Space between rows and columns, one or two values `gap` |
-| **rowGap** | `CssSpace` | `—` | Space between rows `row-gap` |
-| **columnGap** | `CssSpace` | `—` | Space between columns `column-gap` |
-| **g** | `CssGapValue` | `—` | Alias for `gap` |
-| **gy** | `CssSpace` | `—` | Alias for `columnGap`, the vertical gap |
-| **gx** | `CssSpace` | `—` | Alias for `rowGap`, the horizontal gap |
-| **background** | `keyof ColorTokens \| CssBackgroundValue` | `—` | Background of the box, a color token name or any CSS value `background` |
-| **bg** | `keyof ColorTokens \| CssBackgroundValue` | `—` | Alias for `background` |
-| **color** | `keyof ColorTokens \| CssColor` | `—` | Text color, a color token name or any CSS color `color` |
-| **borderRadius** | `keyof BorderRadiusTokens \| CssBorderRadiusValue` | `—` | Border radii for all the corners, token names allowed `border-radius` |
-| **borderRadiusTopLeft** | `keyof BorderRadiusTokens \| CssBorderCornerRadiusValue` | `—` | — |
-| **borderRadiusTopRight** | `keyof BorderRadiusTokens \| CssBorderCornerRadiusValue` | `—` | — |
-| **borderRadiusBottomRight** | `\| keyof BorderRadiusTokens \| CssBorderCornerRadiusValue` | `—` | — |
-| **borderRadiusBottomLeft** | `\| keyof BorderRadiusTokens \| CssBorderCornerRadiusValue` | `—` | — |
-| **br** | `keyof BorderRadiusTokens \| CssBorderRadiusValue` | `—` | Alias for `borderRadius` |
-| **brtl** | `keyof BorderRadiusTokens \| CssBorderCornerRadiusValue` | `—` | — |
-| **brtr** | `keyof BorderRadiusTokens \| CssBorderCornerRadiusValue` | `—` | — |
-| **brbr** | `keyof BorderRadiusTokens \| CssBorderCornerRadiusValue` | `—` | — |
-| **brbl** | `keyof BorderRadiusTokens \| CssBorderCornerRadiusValue` | `—` | — |

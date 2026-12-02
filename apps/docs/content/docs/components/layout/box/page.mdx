@@ -35,7 +35,10 @@ will be replaced whenever sync-docs job runs.
 
 ## Usage
 
-Props are applied as inline styles. Numbers that match a declared gap step become `var(--gap-n)`, any other number becomes `px`.
+Props are applied as inline styles. 
+
+> [!NOTE]
+> Numbers that match a declared gap step become `var(--gap-n)` for spacing props like margin padding and gap and their aliases, any other number becomes `px`. 
 
 <Sandcube title="Usage">
     <SandcubeFile path="/App.tsx">
@@ -150,6 +153,9 @@ Negative numbers that match a gap step are negated.
 
 Use `gap`, `gx` and `gy` when the box is a flex or grid container.
 
+> [!NOTE]
+> Numbers that match a declared gap step become `var(--gap-n)` for spacing props like margin padding and gap and their aliases, any other number becomes `px`. 
+
 <Sandcube title="Gap">
     <SandcubeFile path="/App.tsx">
       ```tsx
@@ -189,6 +195,158 @@ Use `gap`, `gx` and `gy` when the box is a flex or grid container.
     </SandcubeFile>
 </Sandcube>
 
+
+## Tokens
+
+Some props accept a token name instead of a CSS value. The name is converted to the matching CSS variable. Any other value passes through as written.
+
+| Props                              | Token names                                          | Output                      |
+| ---------------------------------- | ---------------------------------------------------- | --------------------------- |
+| `color`, `background` / `bg`       | Any key of `ColorTokens`, e.g. `primaryContainer`    | `var(--color-primary-container)` |
+| `borderRadius` / `br` and corners  | `xs`, `sm`, `md`, `lg`, `xl`, `pill`                 | `var(--br-md)`              |
+| `fontSize` / `fs`                  | Static (`xs` to `xl9`) and responsive (`body`, `h1`, `hero`, ...) | `var(--fs-h1)` |
+| `fontFamily` / `ff`                | `h`, `p`, `c`                                        | `var(--font-h)`             |
+
+
+## Color and background
+
+`color` sets the text color and `background` (alias `bg`) sets the background. Both accept a color token name or any CSS value.
+
+A token is only mapped when it is the whole value. `bg="surface"` becomes `var(--color-surface)`, but `bg="surface url(...)"` is passed through unchanged.
+
+<Sandcube title="Color and background">
+    <SandcubeFile path="/App.tsx">
+      ```tsx
+      import { Box } from "@cubicsui/components";
+
+      export default function App() {
+        return (
+          <Box p={4}>
+            <Box bg="primaryContainer" color="onPrimaryContainer" p={2}>
+              Color tokens
+            </Box>
+            <Box bg="#ffeedd" color="rebeccapurple" p={2} mt={2}>
+              Plain CSS values
+            </Box>
+            <Box bg="linear-gradient(red, blue)" color="white" p={2} mt={2}>
+              Gradient
+            </Box>
+          </Box>
+        );
+      }
+
+      ```
+    </SandcubeFile>
+</Sandcube>
+
+## Border radius
+
+`borderRadius` (alias `br`) sets all corners. `borderRadiusTopLeft` (`brtl`), `borderRadiusTopRight` (`brtr`), `borderRadiusBottomRight` (`brbr`) and `borderRadiusBottomLeft` (`brbl`) set a single corner.
+
+- A token name becomes `var(--br-name)`.
+- A number becomes `px`. Radius values do not use gap steps.
+- Strings are split per value, so tokens, numbers and CSS values can be mixed: `br="md 0"`, `br="md / 50%"`.
+
+<Sandcube title="Border radius">
+    <SandcubeFile path="/App.tsx">
+      ```tsx
+      import { Box } from "@cubicsui/components";
+
+      export default function App() {
+        return (
+          <Box p={4} style={{ display: "flex", flexWrap: "wrap" }} g={4}>
+            <Box bg="primary" p={4} br="md">
+              Token
+            </Box>
+            <Box bg="primary" p={4} br={20}>
+              Number (20px)
+            </Box>
+            <Box bg="primary" p={4} br="md 0">
+              Mixed values
+            </Box>
+            <Box bg="primary" p={4} brtl="xl" brbr="xl">
+              Single corners
+            </Box>
+            <Box bg="primary" p={4} br="pill">
+              Pill
+            </Box>
+          </Box>
+        );
+      }
+
+      ```
+    </SandcubeFile>
+</Sandcube>
+
+## Size
+
+`width` (`w`), `minWidth` (`minw`), `maxWidth` (`maxw`), `height` (`h`), `minHeight` (`minh`) and `maxHeight` (`maxh`).
+
+- A number becomes `px`.
+- Strings pass through: `50%`, `auto`, `fit-content`, `calc(...)`.
+- `maxWidth` and `maxHeight` accept `none` instead of `auto`.
+
+<Sandcube title="Size">
+    <SandcubeFile path="/App.tsx">
+      ```tsx
+      import { Box } from "@cubicsui/components";
+
+      export default function App() {
+        return (
+          <Box p={4}>
+            <Box bg="primary" w={200} h={50} p={2}>
+              200 x 50
+            </Box>
+            <Box bg="secondary" w="50%" minh={50} p={2} mt={2}>
+              50% wide
+            </Box>
+            <Box bg="tertiary" w="fit-content" maxw={300} p={2} mt={2}>
+              Fits the content, 300px max
+            </Box>
+          </Box>
+        );
+      }
+
+      ```
+    </SandcubeFile>
+</Sandcube>
+
+## Font
+
+`fontSize` (`fs`), `fontFamily` (`ff`) and `fontWeight` (`fw`).
+
+- **`fontSize`:** a token name becomes `var(--fs-name)`, a number becomes `px`, other values pass through (`1.25rem`, `large`, `clamp(...)`).
+- **`fontFamily`:** `h`, `p` and `c` become `var(--font-name)`. Other values pass through (`"Inter, sans-serif"`).
+- **`fontWeight`:** no tokens. Keywords (`bold`) and numbers (`600`) are applied as written.
+
+<Sandcube title="Font">
+    <SandcubeFile path="/App.tsx">
+      ```tsx
+      import { Box } from "@cubicsui/components";
+
+      export default function App() {
+        return (
+          <Box p={4}>
+            <Box fs="h1" ff="h" fw="bold">
+              Heading token
+            </Box>
+            <Box fs="body" ff="p">
+              Body token
+            </Box>
+            <Box fs={20} fw={600}>
+              20px, weight 600
+            </Box>
+            <Box fs="1.25rem" ff="c" fw="bold">
+              Code font, 1.25rem
+            </Box>
+          </Box>
+        );
+      }
+
+      ```
+    </SandcubeFile>
+</Sandcube>
+
 ## Polymorphic
 
 Use `as` to change the rendered element. Element props are typed accordingly.
@@ -216,10 +374,55 @@ Use `as` to change the rendered element. Element props are typed accordingly.
 
 ## API
 ### Props
+#### BoxProps
+Props of `Box`, merged with the props of the element set by `as`, defaults to a `<div/>`
+```ts
+type BoxProps<C extends ElementType = "div"> = PolymorphicComponentProps<
+  C,
+  BoxBaseProps
+>;
+```
 #### BoxBaseProps
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
+| **minWidth** | `CssSizeValue` | `—` | Minimum width, numbers are `px` `min-width` |
+| **width** | `CssSizeValue` | `—` | Width, numbers are `px` `width` |
+| **maxWidth** | `CssMaxSizeValue` | `—` | Maximum width, numbers are `px` `max-width` |
+| **minHeight** | `CssSizeValue` | `—` | Minimum height, numbers are `px` `min-height` |
+| **height** | `CssSizeValue` | `—` | Height, numbers are `px` `height` |
+| **maxHeight** | `CssMaxSizeValue` | `—` | Maximum height, numbers are `px` `max-height` |
+| **minw** | `CssSizeValue` | `—` | Alias for `minWidth` |
+| **w** | `CssSizeValue` | `—` | Alias for `width` |
+| **maxw** | `CssMaxSizeValue` | `—` | Alias for `maxWidth` |
+| **minh** | `CssSizeValue` | `—` | Alias for `minHeight` |
+| **h** | `CssSizeValue` | `—` | Alias for `height` |
+| **maxh** | `CssMaxSizeValue` | `—` | Alias for `maxHeight` |
+| **fontSize** | `\| keyof FontSizeStaticTokens \| keyof FontSizeResponsiveTokens \| CssFontSizeValue` | `—` | Font size, a font size token name or any CSS value, numbers are `px` `font-size` |
+| **fontFamily** | `keyof FontFamilyTokens \| CssFontFamilyValue` | `—` | Font family, a font family token name or any CSS value `font-family` |
+| **fontWeight** | `CssFontWeightValue` | `—` | Font weight `font-weight` |
+| **fs** | `\| keyof FontSizeStaticTokens \| keyof FontSizeResponsiveTokens \| CssFontSizeValue` | `—` | Alias for `fontSize` |
+| **ff** | `keyof FontFamilyTokens \| CssFontFamilyValue` | `—` | Alias for `fontFamily` |
+| **fw** | `CssFontWeightValue` | `—` | Alias for `fontWeight` |
+| **background** | `keyof ColorTokens \| CssBackgroundValue` | `—` | Background of the box, a color token name or any CSS value `background` |
+| **bg** | `keyof ColorTokens \| CssBackgroundValue` | `—` | Alias for `background` |
+| **color** | `keyof ColorTokens \| CssColor` | `—` | Text color, a color token name or any CSS color `color` |
+| **borderRadius** | `keyof BorderRadiusTokens \| CssBorderRadiusValue` | `—` | Border radii for all the corners `border-radius` |
+| **borderRadiusTopLeft** | `keyof BorderRadiusTokens \| CssBorderCornerRadiusValue` | `—` | Border radii for top-left corners `border-radius-top-left` |
+| **borderRadiusTopRight** | `keyof BorderRadiusTokens \| CssBorderCornerRadiusValue` | `—` | Border radii for top-right corners `border-radius-top-right` |
+| **borderRadiusBottomRight** | `\| keyof BorderRadiusTokens \| CssBorderCornerRadiusValue` | `—` | Border radii for bottom-right corners `border-radius-bottom-right` |
+| **borderRadiusBottomLeft** | `\| keyof BorderRadiusTokens \| CssBorderCornerRadiusValue` | `—` | Border radii for bottom-left corners `border-radius-bottom-left` |
+| **br** | `keyof BorderRadiusTokens \| CssBorderRadiusValue` | `—` | Alias for `borderRadius` |
+| **brtl** | `keyof BorderRadiusTokens \| CssBorderCornerRadiusValue` | `—` | Alias for `borderRadiusTopLeft` |
+| **brtr** | `keyof BorderRadiusTokens \| CssBorderCornerRadiusValue` | `—` | Alias for `borderRadiusTopRight` |
+| **brbr** | `keyof BorderRadiusTokens \| CssBorderCornerRadiusValue` | `—` | Alias for `borderRadiusBottomRight` |
+| **brbl** | `keyof BorderRadiusTokens \| CssBorderCornerRadiusValue` | `—` | Alias for `borderRadiusBottomLeft` |
+| **gap** | `CssGapValue` | `—` | Space between rows and columns, one or two values `gap` |
+| **rowGap** | `CssSpace` | `—` | Space between rows `row-gap` |
+| **columnGap** | `CssSpace` | `—` | Space between columns `column-gap` |
+| **g** | `CssGapValue` | `—` | Alias for `gap` |
+| **gy** | `CssSpace` | `—` | Alias for `columnGap`, the vertical gap |
+| **gx** | `CssSpace` | `—` | Alias for `rowGap`, the horizontal gap |
 | **margin** | `CssMarginValue` | `—` | Space outside all four sides, one to four values `margin` |
 | **marginBlock** | `CssMarginValue` | `—` | Space outside the block axis, top and bottom `margin-block` |
 | **marginInline** | `CssMarginValue` | `—` | Space outside the inline axis, left and right `margin-inline` |
@@ -248,30 +451,3 @@ Use `as` to change the rendered element. Element props are typed accordingly.
 | **pl** | `CssSpace \| CssWideKeyword` | `—` | Alias for `paddingLeft` |
 | **pb** | `CssSpace \| CssWideKeyword` | `—` | Alias for `paddingBottom` |
 | **pr** | `CssSpace \| CssWideKeyword` | `—` | Alias for `paddingRight` |
-| **gap** | `CssGapValue` | `—` | Space between rows and columns, one or two values `gap` |
-| **rowGap** | `CssSpace` | `—` | Space between rows `row-gap` |
-| **columnGap** | `CssSpace` | `—` | Space between columns `column-gap` |
-| **g** | `CssGapValue` | `—` | Alias for `gap` |
-| **gy** | `CssSpace` | `—` | Alias for `columnGap`, the vertical gap |
-| **gx** | `CssSpace` | `—` | Alias for `rowGap`, the horizontal gap |
-| **background** | `keyof ColorTokens \| CssBackgroundValue` | `—` | Background of the box, a color token name or any CSS value `background` |
-| **bg** | `keyof ColorTokens \| CssBackgroundValue` | `—` | Alias for `background` |
-| **color** | `keyof ColorTokens \| CssColor` | `—` | Text color, a color token name or any CSS color `color` |
-| **borderRadius** | `keyof BorderRadiusTokens \| CssBorderRadiusValue` | `—` | Border radii for all the corners `border-radius` |
-| **borderRadiusTopLeft** | `keyof BorderRadiusTokens \| CssBorderCornerRadiusValue` | `—` | Border radii for top-left corners `border-radius-top-left` |
-| **borderRadiusTopRight** | `keyof BorderRadiusTokens \| CssBorderCornerRadiusValue` | `—` | Border radii for top-right corners `border-radius-top-right` |
-| **borderRadiusBottomRight** | `\| keyof BorderRadiusTokens \| CssBorderCornerRadiusValue` | `—` | Border radii for bottom-right corners `border-radius-bottom-right` |
-| **borderRadiusBottomLeft** | `\| keyof BorderRadiusTokens \| CssBorderCornerRadiusValue` | `—` | Border radii for bottom-left corners `border-radius-bottom-left` |
-| **br** | `keyof BorderRadiusTokens \| CssBorderRadiusValue` | `—` | Alias for `borderRadius` |
-| **brtl** | `keyof BorderRadiusTokens \| CssBorderCornerRadiusValue` | `—` | Alias for `borderRadiusTopLeft` |
-| **brtr** | `keyof BorderRadiusTokens \| CssBorderCornerRadiusValue` | `—` | Alias for `borderRadiusTopRight` |
-| **brbr** | `keyof BorderRadiusTokens \| CssBorderCornerRadiusValue` | `—` | Alias for `borderRadiusBottomRight` |
-| **brbl** | `keyof BorderRadiusTokens \| CssBorderCornerRadiusValue` | `—` | Alias for `borderRadiusBottomLeft` |
-#### BoxProps
-Props of `Box`, merged with the props of the element set by `as`, defaults to a `<div/>`
-```ts
-type BoxProps<C extends ElementType = "div"> = PolymorphicComponentProps<
-  C,
-  BoxBaseProps
->;
-```

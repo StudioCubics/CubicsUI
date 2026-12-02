@@ -3,6 +3,10 @@ import { toKebabCase } from "@cubicsui/utils";
 import type {
   BorderRadiusTokens,
   ColorTokens,
+  FontFamilyTokens,
+  FontSizeResponsiveTokens,
+  FontSizeStaticTokens,
+  FontSizeTokens,
   GlobalCssVars,
   GlobalCssVarsGroup,
 } from "./GlobalCssVars.types";
@@ -75,6 +79,47 @@ export const BORDER_RADIUS_TOKEN_KEYS: readonly (keyof BorderRadiusTokens)[] = [
   "lg",
   "xl",
   "pill",
+];
+export const FONT_SIZE_STATIC_TOKEN_KEYS: readonly (keyof FontSizeStaticTokens)[] =
+  [
+    "xs",
+    "sm",
+    "md",
+    "lg",
+    "xl",
+    "xl2",
+    "xl3",
+    "xl4",
+    "xl5",
+    "xl6",
+    "xl7",
+    "xl8",
+    "xl9",
+  ];
+export const FONT_SIZE_RESPONSIVE_TOKEN_KEYS: readonly (keyof FontSizeResponsiveTokens)[] =
+  [
+    "caption",
+    "code",
+    "body2",
+    "body",
+    "subtitle",
+    "h6",
+    "h5",
+    "h4",
+    "h3",
+    "h2",
+    "h1",
+    "display",
+    "hero",
+  ];
+export const FONT_SIZE_TOKEN_KEYS: readonly (keyof FontSizeTokens)[] = [
+  ...FONT_SIZE_RESPONSIVE_TOKEN_KEYS,
+  ...FONT_SIZE_STATIC_TOKEN_KEYS,
+];
+export const FONT_FAMILY_TOKEN_KEYS: readonly (keyof FontFamilyTokens)[] = [
+  "h",
+  "p",
+  "c",
 ];
 /** Maps each GlobalStyles group to its CSS variable prefix */
 export const GROUPS: GlobalCssVarsGroup = {
