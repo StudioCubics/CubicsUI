@@ -1,0 +1,6 @@
+.root {
+  display: flex;
+}
+.root.inline {
+  display: inline-flex;
+}

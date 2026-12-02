@@ -1,0 +1,191 @@
+---
+toc: true
+breadcrumbs: true
+description: "A Flexbox component with flexbox properties as props"
+---
+
+> [!WARNING]
+> Use `Flex` for simple, one-off layouts only. Every style prop is applied through the `style` attribute, so each instance adds inline styles to the DOM. Avoid it inside `.map()` or other repeated elements; use a CSS class for those instead.
+>
+> ```tsx
+> const items = ["foo", "bar", ...];
+> {items.map((item) => (
+>   <Flex key={item} direction={"row"} align={"center"}>
+>     {item}
+>   </Flex>
+> ))}
+> ``` 
+> turns to 
+> ```html 
+> <div style="flex-direction: row; align-items: center">foo</div>
+> <div style="flex-direction: row; align-items: center">bar</div>
+> <div style="flex-direction: row; align-items: center">...</div>
+> ```
+
+## Usage
+
+`Flex` renders a `display: flex` container. Props are applied as inline styles.
+
+```tsx
+import { Flex } from "@cubicsui/components";
+
+<Flex gap={4}>
+  <span>One</span>
+  <span>Two</span>
+</Flex>;
+```
+
+## Direction and wrap
+
+Use `direction` and `wrap`, or `flow` as the shorthand for both.
+
+```tsx
+<Flex direction="column" gap={2}>
+  <span>One</span>
+  <span>Two</span>
+</Flex>
+
+<Flex wrap="wrap" gap={4}>
+  <span>One</span>
+  <span>Two</span>
+</Flex>
+
+{/* Same as direction="row" wrap="wrap" */}
+<Flex flow="row wrap">
+  <span>One</span>
+  <span>Two</span>
+</Flex>
+```
+
+## Alignment
+
+`justify` aligns on the main axis, `align` on the cross axis and `alignContent` aligns wrapped lines.
+
+```tsx
+<Flex justify="space-between" align="center">
+  <span>Left</span>
+  <span>Right</span>
+</Flex>
+
+<Flex wrap="wrap" alignContent="flex-start" style={{ height: 200 }}>
+  <span>One</span>
+  <span>Two</span>
+</Flex>
+```
+
+## Inline
+
+Use `inline` for `display: inline-flex`. The container only takes the width of its content and sits in the text flow instead of starting on a new line.
+
+```tsx
+<Flex inline align="center" gap={2}>
+  <Icon />
+  <span>Label</span>
+</Flex>
+```
+
+### Inside text
+
+An inline `Flex` can sit in the middle of a sentence.
+
+```tsx
+<p>
+  Status:{" "}
+  <Flex inline align="center" gap={1}>
+    <Icon />
+    <strong>Online</strong>
+  </Flex>{" "}
+  since this morning.
+</p>
+```
+
+### Side by side
+
+Consecutive inline containers share a line, while block containers stack.
+
+```tsx
+{/* Both sit on the same line */}
+<Flex inline gap={2} mr={4}>
+  <span>A</span>
+  <span>B</span>
+</Flex>
+<Flex inline gap={2}>
+  <span>C</span>
+  <span>D</span>
+</Flex>
+
+{/* Each sits on its own line */}
+<Flex gap={2}>
+  <span>A</span>
+  <span>B</span>
+</Flex>
+<Flex gap={2}>
+  <span>C</span>
+  <span>D</span>
+</Flex>
+```
+
+### With direction and spacing
+
+All other props work the same as on a block `Flex`.
+
+```tsx
+<Flex inline direction="column" align="center" gap={1} p={2}>
+  <Icon />
+  <span>Caption</span>
+</Flex>
+```
+
+## Flex items
+
+`flex`, `grow`, `shrink`, `basis`, `order` and `alignSelf` control how a `Flex` behaves as a child of another flex container.
+
+```tsx
+<Flex gap={4}>
+  <Flex grow={1}>Fills the free space</Flex>
+  <Flex basis={200} shrink={0}>Fixed 200px</Flex>
+  <Flex alignSelf="flex-end" order={-1}>First, aligned to the end</Flex>
+</Flex>
+```
+
+## Spacing
+
+All `Box` spacing props and aliases are supported. Numbers that match a declared gap step become `var(--gap-n)`, any other number becomes `px`.
+
+```tsx
+<Flex p={4} mx="auto" g={2}>
+  Content
+</Flex>
+
+<Flex gx={8} gy={2} wrap="wrap">
+  Content
+</Flex>
+```
+
+## Polymorphic
+
+Use `as` to change the rendered element. Element props are typed accordingly.
+
+```tsx
+<Flex as="nav" align="center" gap={4}>
+  <a href="/home">Home</a>
+  <a href="/about">About</a>
+</Flex>
+```
+
+## Overriding styles
+
+`style` is applied last, so it overrides every prop.
+
+```tsx
+{/* justify-content is flex-end */}
+<Flex justify="center" style={{ justifyContent: "flex-end" }}>
+  Content
+</Flex>
+```
+
+## API
+
+### Props
+#### FlexBaseProps
+<auto-type-def path="./Flex.types.ts" name="FlexBaseProps"/>
