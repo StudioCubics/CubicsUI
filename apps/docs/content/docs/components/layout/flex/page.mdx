@@ -1,0 +1,264 @@
+---
+title: Flex
+category: Layout
+id: flex
+packageVersion: 0.0.0
+toc: true
+breadcrumbs: true
+description: A Flexbox component with flexbox properties as props
+---
+
+{/* 
+-----------------------------IMPORTANT:-----------------------------
+This was automatically generated, dont modify any code here, as this
+will be replaced whenever sync-docs job runs.
+*/}
+
+
+> [!WARNING]
+> Use `Flex` for simple, one-off layouts only. Every style prop is applied through the `style` attribute, so each instance adds inline styles to the DOM. Avoid it inside `.map()` or other repeated elements; use a CSS class for those instead.
+>
+> ```tsx
+> const items = ["foo", "bar", ...];
+> {items.map((item) => (
+>   <Flex key={item} direction={"row"} align={"center"}>
+>     {item}
+>   </Flex>
+> ))}
+> ``` 
+> turns to 
+> ```html 
+> <div style="flex-direction: row; align-items: center">foo</div>
+> <div style="flex-direction: row; align-items: center">bar</div>
+> <div style="flex-direction: row; align-items: center">...</div>
+> ```
+
+## Usage
+
+`Flex` renders a `display: flex` container. Props are applied as inline styles.
+
+```tsx
+import { Flex } from "@cubicsui/components";
+
+<Flex gap={4}>
+  <span>One</span>
+  <span>Two</span>
+</Flex>;
+```
+
+## Direction and wrap
+
+Use `direction` and `wrap`, or `flow` as the shorthand for both.
+
+```tsx
+<Flex direction="column" gap={2}>
+  <span>One</span>
+  <span>Two</span>
+</Flex>
+
+<Flex wrap="wrap" gap={4}>
+  <span>One</span>
+  <span>Two</span>
+</Flex>
+
+{/* Same as direction="row" wrap="wrap" */}
+<Flex flow="row wrap">
+  <span>One</span>
+  <span>Two</span>
+</Flex>
+```
+
+## Alignment
+
+`justify` aligns on the main axis, `align` on the cross axis and `alignContent` aligns wrapped lines.
+
+```tsx
+<Flex justify="space-between" align="center">
+  <span>Left</span>
+  <span>Right</span>
+</Flex>
+
+<Flex wrap="wrap" alignContent="flex-start" style={{ height: 200 }}>
+  <span>One</span>
+  <span>Two</span>
+</Flex>
+```
+
+## Inline
+
+Use `inline` for `display: inline-flex`. The container only takes the width of its content and sits in the text flow instead of starting on a new line.
+
+```tsx
+<Flex inline align="center" gap={2}>
+  <Icon />
+  <span>Label</span>
+</Flex>
+```
+
+### Inside text
+
+An inline `Flex` can sit in the middle of a sentence.
+
+```tsx
+<p>
+  Status:{" "}
+  <Flex inline align="center" gap={1}>
+    <Icon />
+    <strong>Online</strong>
+  </Flex>{" "}
+  since this morning.
+</p>
+```
+
+### Side by side
+
+Consecutive inline containers share a line, while block containers stack.
+
+```tsx
+{/* Both sit on the same line */}
+<Flex inline gap={2} mr={4}>
+  <span>A</span>
+  <span>B</span>
+</Flex>
+<Flex inline gap={2}>
+  <span>C</span>
+  <span>D</span>
+</Flex>
+
+{/* Each sits on its own line */}
+<Flex gap={2}>
+  <span>A</span>
+  <span>B</span>
+</Flex>
+<Flex gap={2}>
+  <span>C</span>
+  <span>D</span>
+</Flex>
+```
+
+### With direction and spacing
+
+All other props work the same as on a block `Flex`.
+
+```tsx
+<Flex inline direction="column" align="center" gap={1} p={2}>
+  <Icon />
+  <span>Caption</span>
+</Flex>
+```
+
+## Flex items
+
+`flex`, `grow`, `shrink`, `basis`, `order` and `alignSelf` control how a `Flex` behaves as a child of another flex container.
+
+```tsx
+<Flex gap={4}>
+  <Flex grow={1}>Fills the free space</Flex>
+  <Flex basis={200} shrink={0}>Fixed 200px</Flex>
+  <Flex alignSelf="flex-end" order={-1}>First, aligned to the end</Flex>
+</Flex>
+```
+
+## Spacing
+
+All `Box` spacing props and aliases are supported. Numbers that match a declared gap step become `var(--gap-n)`, any other number becomes `px`.
+
+```tsx
+<Flex p={4} mx="auto" g={2}>
+  Content
+</Flex>
+
+<Flex gx={8} gy={2} wrap="wrap">
+  Content
+</Flex>
+```
+
+## Polymorphic
+
+Use `as` to change the rendered element. Element props are typed accordingly.
+
+```tsx
+<Flex as="nav" align="center" gap={4}>
+  <a href="/home">Home</a>
+  <a href="/about">About</a>
+</Flex>
+```
+
+## Overriding styles
+
+`style` is applied last, so it overrides every prop.
+
+```tsx
+{/* justify-content is flex-end */}
+<Flex justify="center" style={{ justifyContent: "flex-end" }}>
+  Content
+</Flex>
+```
+
+## API
+
+### Props
+#### FlexBaseProps
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| **inline** | `boolean` | `—` | Uses `display: inline-flex` instead of `display: flex` when set to true. |
+| **justify** | `CSSProperties["justifyContent"]` | `—` | Main axis alignment (`justify-content`) |
+| **alignContent** | `CSSProperties["alignContent"]` | `—` | Cross axis alignment of wrapped lines (`align-content`) |
+| **alignSelf** | `CSSProperties["alignSelf"]` | `—` | Cross axis alignment of this item, overrides the parent's `align` (`align-self`) |
+| **align** | `CSSProperties["alignItems"]` | `—` | Cross axis alignment (`align-items`) |
+| **order** | `CSSProperties["order"]` | `—` | Visual order of the item among its siblings (`order`) |
+| **flex** | `CSSProperties["flex"]` | `—` | Shorthand for `grow`, `shrink` and `basis` (`flex`) |
+| **basis** | `CSSProperties["flexBasis"]` | `—` | Initial size of the item before growing or shrinking (`flex-basis`) |
+| **shrink** | `CSSProperties["flexShrink"]` | `—` | How much the item shrinks when space is limited (`flex-shrink`) |
+| **grow** | `CSSProperties["flexGrow"]` | `—` | How much the item grows to fill free space (`flex-grow`) |
+| **flow** | `CSSProperties["flexFlow"]` | `—` | Shorthand for `diection` and `wrap` (flex-flow) |
+| **direction** | `CSSProperties["flexDirection"]` | `—` | Direction the items will flow (`flex-direction`) |
+| **wrap** | `CSSProperties["flexWrap"]` | `—` | How the items will wrap when there is no space (`flex-wrap`) |
+| **margin** | `CssMarginValue` | `—` | Space outside all four sides, one to four values `margin` |
+| **marginBlock** | `CssMarginValue` | `—` | Space outside the block axis, top and bottom `margin-block` |
+| **marginInline** | `CssMarginValue` | `—` | Space outside the inline axis, left and right `margin-inline` |
+| **marginTop** | `CssMarginSpace \| CssWideKeyword` | `—` | Space outside the top edge `margin-top` |
+| **marginLeft** | `CssMarginSpace \| CssWideKeyword` | `—` | Space outside the left edge `margin-left` |
+| **marginBottom** | `CssMarginSpace \| CssWideKeyword` | `—` | Space outside the bottom edge `margin-bottom` |
+| **marginRight** | `CssMarginSpace \| CssWideKeyword` | `—` | Space outside the right edge `margin-right` |
+| **m** | `CssMarginValue` | `—` | Alias for `margin` |
+| **my** | `CssMarginValue` | `—` | Alias for `marginBlock`, the vertical margin |
+| **mx** | `CssMarginValue` | `—` | Alias for `marginInline`, the horizontal margin |
+| **mt** | `CssMarginSpace \| CssWideKeyword` | `—` | Alias for `marginTop` |
+| **ml** | `CssMarginSpace \| CssWideKeyword` | `—` | Alias for `marginLeft` |
+| **mb** | `CssMarginSpace \| CssWideKeyword` | `—` | Alias for `marginBottom` |
+| **mr** | `CssMarginSpace \| CssWideKeyword` | `—` | Alias for `marginRight` |
+| **padding** | `CssPaddingValue` | `—` | Space inside all four sides, one to four values `padding` |
+| **paddingBlock** | `CssPaddingValue` | `—` | Space inside the block axis, top and bottom `padding-block` |
+| **paddingInline** | `CssPaddingValue` | `—` | Space inside the inline axis, left and right `padding-inline` |
+| **paddingTop** | `CssSpace \| CssWideKeyword` | `—` | Space inside the top edge `padding-top` |
+| **paddingLeft** | `CssSpace \| CssWideKeyword` | `—` | Space inside the left edge `padding-left` |
+| **paddingBottom** | `CssSpace \| CssWideKeyword` | `—` | Space inside the bottom edge `padding-bottom` |
+| **paddingRight** | `CssSpace \| CssWideKeyword` | `—` | Space inside the right edge `padding-right` |
+| **p** | `CssPaddingValue` | `—` | Alias for `padding` |
+| **py** | `CssPaddingValue` | `—` | Alias for `paddingBlock`, the vertical padding |
+| **px** | `CssPaddingValue` | `—` | Alias for `paddingInline`, the horizontal padding |
+| **pt** | `CssSpace \| CssWideKeyword` | `—` | Alias for `paddingTop` |
+| **pl** | `CssSpace \| CssWideKeyword` | `—` | Alias for `paddingLeft` |
+| **pb** | `CssSpace \| CssWideKeyword` | `—` | Alias for `paddingBottom` |
+| **pr** | `CssSpace \| CssWideKeyword` | `—` | Alias for `paddingRight` |
+| **gap** | `CssGapValue` | `—` | Space between rows and columns, one or two values `gap` |
+| **rowGap** | `CssSpace` | `—` | Space between rows `row-gap` |
+| **columnGap** | `CssSpace` | `—` | Space between columns `column-gap` |
+| **g** | `CssGapValue` | `—` | Alias for `gap` |
+| **gy** | `CssSpace` | `—` | Alias for `columnGap`, the vertical gap |
+| **gx** | `CssSpace` | `—` | Alias for `rowGap`, the horizontal gap |
+| **background** | `keyof ColorTokens \| CssBackgroundValue` | `—` | Background of the box, a color token name or any CSS value `background` |
+| **bg** | `keyof ColorTokens \| CssBackgroundValue` | `—` | Alias for `background` |
+| **color** | `keyof ColorTokens \| CssColor` | `—` | Text color, a color token name or any CSS color `color` |
+| **borderRadius** | `keyof BorderRadiusTokens \| CssBorderRadiusValue` | `—` | Border radii for all the corners, token names allowed `border-radius` |
+| **borderRadiusTopLeft** | `keyof BorderRadiusTokens \| CssBorderCornerRadiusValue` | `—` | — |
+| **borderRadiusTopRight** | `keyof BorderRadiusTokens \| CssBorderCornerRadiusValue` | `—` | — |
+| **borderRadiusBottomRight** | `\| keyof BorderRadiusTokens \| CssBorderCornerRadiusValue` | `—` | — |
+| **borderRadiusBottomLeft** | `\| keyof BorderRadiusTokens \| CssBorderCornerRadiusValue` | `—` | — |
+| **br** | `keyof BorderRadiusTokens \| CssBorderRadiusValue` | `—` | Alias for `borderRadius` |
+| **brtl** | `keyof BorderRadiusTokens \| CssBorderCornerRadiusValue` | `—` | — |
+| **brtr** | `keyof BorderRadiusTokens \| CssBorderCornerRadiusValue` | `—` | — |
+| **brbr** | `keyof BorderRadiusTokens \| CssBorderCornerRadiusValue` | `—` | — |
+| **brbl** | `keyof BorderRadiusTokens \| CssBorderCornerRadiusValue` | `—` | — |

@@ -1,0 +1,277 @@
+---
+title: Box
+category: Layout
+id: box
+packageVersion: 0.0.0
+toc: true
+breadcrumbs: true
+description: A Box component with spacing properties as props
+---
+
+{/* 
+-----------------------------IMPORTANT:-----------------------------
+This was automatically generated, dont modify any code here, as this
+will be replaced whenever sync-docs job runs.
+*/}
+
+
+> [!WARNING]
+> Use `Box` for simple, one-off layouts only. Every style prop is applied through the `style` attribute, so each instance adds inline styles to the DOM. Avoid it inside `.map()` or other repeated elements; use a CSS class for those instead.
+>
+> ```tsx
+> const items = ["foo", "bar", ...];
+> {items.map((item) => (
+>   <Box key={item} m={4} p={2}>
+>     {item}
+>   </Box>
+> ))}
+> ``` 
+> turns to 
+> ```html 
+> <div style="margin: var(--gap-4); padding: var(--gap-2)">foo</div>
+> <div style="margin: var(--gap-4); padding: var(--gap-2)">bar</div>
+> <div style="margin: var(--gap-4); padding: var(--gap-2)">...</div>
+> ```
+
+## Usage
+
+Props are applied as inline styles. Numbers that match a declared gap step become `var(--gap-n)`, any other number becomes `px`.
+
+<Sandcube title="Usage">
+    <SandcubeFile path="/App.tsx">
+      ```tsx
+      import { Box } from "@cubicsui/components";
+
+      export default function App() {
+        return (
+          <Box bg={"primary"} p={4} m={2}>
+            Content
+          </Box>
+        );
+      }
+
+      ```
+    </SandcubeFile>
+</Sandcube>
+
+## Shorthands
+
+Every property has a full name and an alias. The full name wins if both are set.
+
+<Sandcube title="Shorthands">
+    <SandcubeFile path="/App.tsx">
+      ```tsx
+      import { Box } from "@cubicsui/components";
+
+      export default function App() {
+        return (
+          <Box p={4} m={2}>
+            {/* Same as padding: var(--gap-16) var(--gap-32) */}
+            <Box bg={"primary"} py={16} px={32}>
+              Content
+            </Box>
+
+            {/* Full name takes priority over the alias: padding is used */}
+            <Box bg={"secondary"} padding={4} p={8}>
+              Content
+            </Box>
+          </Box>
+        );
+      }
+
+      ```
+    </SandcubeFile>
+</Sandcube>
+
+## Multiple values
+
+Use strings for CSS shorthand values. Bare numbers inside a string are normalized, everything else passes through.
+
+<Sandcube title="Multiple Values">
+    <SandcubeFile path="/App.tsx">
+      ```tsx
+      import { Box } from "@cubicsui/components";
+
+      export default function App() {
+        return (
+          <Box p={4} m={2}>
+            <Box bg="primary" color="onPrimary" padding="4 8">
+              Content
+            </Box>
+            <Box bg="secondary" color="onSecondary" margin="0 auto">
+              Content
+            </Box>
+            <Box
+              bg="tertiary"
+              color="onTertiary"
+              padding="calc(var(--gap-2) + 4px) 8"
+            >
+              Content
+            </Box>
+          </Box>
+        );
+      }
+
+      ```
+    </SandcubeFile>
+</Sandcube>
+
+
+## Negative values
+
+Negative numbers that match a gap step are negated.
+
+<Sandcube title="Negative Values">
+    <SandcubeFile path="/App.tsx">
+      ```tsx
+      import { Box } from "@cubicsui/components";
+
+      export default function App() {
+        return (
+          <Box p={4} m={2}>
+            {/* margin-top: calc(-1 * var(--gap-4)) */}
+            <Box bg="primary" color="onPrimary" mt={-4}>
+              Content with negative margin top
+            </Box>
+            {/* padding-left: calc(-1 * var(--gap-4)) */}
+            <Box bg="secondary" color="onSecondary" pl={-4}>
+              Content with negative padding left, This is invalid
+            </Box>
+          </Box>
+        );
+      }
+
+      ```
+    </SandcubeFile>
+</Sandcube>
+
+
+## Gap
+
+Use `gap`, `gx` and `gy` when the box is a flex or grid container.
+
+<Sandcube title="Gap">
+    <SandcubeFile path="/App.tsx">
+      ```tsx
+      import { Box } from "@cubicsui/components";
+
+      export default function App() {
+        return (
+          <Box p={4} m={2}>
+            <Box bg="primaryContainer" p={2} style={{ display: "flex" }} g={4}>
+              <Box bg="primary" p={2}>
+                One
+              </Box>
+              <Box bg="primary" p={2}>
+                Two
+              </Box>
+            </Box>
+
+            <Box
+              bg="secondaryContainer"
+              p={2}
+              style={{ display: "grid" }}
+              gx={8}
+              gy={2}
+            >
+              <Box bg="secondary" p={2}>
+                One
+              </Box>
+              <Box bg="secondary" p={2}>
+                Two
+              </Box>
+            </Box>
+          </Box>
+        );
+      }
+
+      ```
+    </SandcubeFile>
+</Sandcube>
+
+## Polymorphic
+
+Use `as` to change the rendered element. Element props are typed accordingly.
+
+```tsx
+<Box as="section" p={4}>
+  Content
+</Box>
+
+<Box as="a" href="/home" px={2}>
+  Home
+</Box>
+```
+
+## Overriding styles
+
+`style` is applied last, so it overrides the spacing props.
+
+```tsx
+{/* padding is 24px */}
+<Box p={4} style={{ padding: 24 }}>
+  Content
+</Box>
+```
+
+## API
+### Props
+#### BoxBaseProps
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| **margin** | `CssMarginValue` | `—` | Space outside all four sides, one to four values `margin` |
+| **marginBlock** | `CssMarginValue` | `—` | Space outside the block axis, top and bottom `margin-block` |
+| **marginInline** | `CssMarginValue` | `—` | Space outside the inline axis, left and right `margin-inline` |
+| **marginTop** | `CssMarginSpace \| CssWideKeyword` | `—` | Space outside the top edge `margin-top` |
+| **marginLeft** | `CssMarginSpace \| CssWideKeyword` | `—` | Space outside the left edge `margin-left` |
+| **marginBottom** | `CssMarginSpace \| CssWideKeyword` | `—` | Space outside the bottom edge `margin-bottom` |
+| **marginRight** | `CssMarginSpace \| CssWideKeyword` | `—` | Space outside the right edge `margin-right` |
+| **m** | `CssMarginValue` | `—` | Alias for `margin` |
+| **my** | `CssMarginValue` | `—` | Alias for `marginBlock`, the vertical margin |
+| **mx** | `CssMarginValue` | `—` | Alias for `marginInline`, the horizontal margin |
+| **mt** | `CssMarginSpace \| CssWideKeyword` | `—` | Alias for `marginTop` |
+| **ml** | `CssMarginSpace \| CssWideKeyword` | `—` | Alias for `marginLeft` |
+| **mb** | `CssMarginSpace \| CssWideKeyword` | `—` | Alias for `marginBottom` |
+| **mr** | `CssMarginSpace \| CssWideKeyword` | `—` | Alias for `marginRight` |
+| **padding** | `CssPaddingValue` | `—` | Space inside all four sides, one to four values `padding` |
+| **paddingBlock** | `CssPaddingValue` | `—` | Space inside the block axis, top and bottom `padding-block` |
+| **paddingInline** | `CssPaddingValue` | `—` | Space inside the inline axis, left and right `padding-inline` |
+| **paddingTop** | `CssSpace \| CssWideKeyword` | `—` | Space inside the top edge `padding-top` |
+| **paddingLeft** | `CssSpace \| CssWideKeyword` | `—` | Space inside the left edge `padding-left` |
+| **paddingBottom** | `CssSpace \| CssWideKeyword` | `—` | Space inside the bottom edge `padding-bottom` |
+| **paddingRight** | `CssSpace \| CssWideKeyword` | `—` | Space inside the right edge `padding-right` |
+| **p** | `CssPaddingValue` | `—` | Alias for `padding` |
+| **py** | `CssPaddingValue` | `—` | Alias for `paddingBlock`, the vertical padding |
+| **px** | `CssPaddingValue` | `—` | Alias for `paddingInline`, the horizontal padding |
+| **pt** | `CssSpace \| CssWideKeyword` | `—` | Alias for `paddingTop` |
+| **pl** | `CssSpace \| CssWideKeyword` | `—` | Alias for `paddingLeft` |
+| **pb** | `CssSpace \| CssWideKeyword` | `—` | Alias for `paddingBottom` |
+| **pr** | `CssSpace \| CssWideKeyword` | `—` | Alias for `paddingRight` |
+| **gap** | `CssGapValue` | `—` | Space between rows and columns, one or two values `gap` |
+| **rowGap** | `CssSpace` | `—` | Space between rows `row-gap` |
+| **columnGap** | `CssSpace` | `—` | Space between columns `column-gap` |
+| **g** | `CssGapValue` | `—` | Alias for `gap` |
+| **gy** | `CssSpace` | `—` | Alias for `columnGap`, the vertical gap |
+| **gx** | `CssSpace` | `—` | Alias for `rowGap`, the horizontal gap |
+| **background** | `keyof ColorTokens \| CssBackgroundValue` | `—` | Background of the box, a color token name or any CSS value `background` |
+| **bg** | `keyof ColorTokens \| CssBackgroundValue` | `—` | Alias for `background` |
+| **color** | `keyof ColorTokens \| CssColor` | `—` | Text color, a color token name or any CSS color `color` |
+| **borderRadius** | `keyof BorderRadiusTokens \| CssBorderRadiusValue` | `—` | Border radii for all the corners `border-radius` |
+| **borderRadiusTopLeft** | `keyof BorderRadiusTokens \| CssBorderCornerRadiusValue` | `—` | Border radii for top-left corners `border-radius-top-left` |
+| **borderRadiusTopRight** | `keyof BorderRadiusTokens \| CssBorderCornerRadiusValue` | `—` | Border radii for top-right corners `border-radius-top-right` |
+| **borderRadiusBottomRight** | `\| keyof BorderRadiusTokens \| CssBorderCornerRadiusValue` | `—` | Border radii for bottom-right corners `border-radius-bottom-right` |
+| **borderRadiusBottomLeft** | `\| keyof BorderRadiusTokens \| CssBorderCornerRadiusValue` | `—` | Border radii for bottom-left corners `border-radius-bottom-left` |
+| **br** | `keyof BorderRadiusTokens \| CssBorderRadiusValue` | `—` | Alias for `borderRadius` |
+| **brtl** | `keyof BorderRadiusTokens \| CssBorderCornerRadiusValue` | `—` | Alias for `borderRadiusTopLeft` |
+| **brtr** | `keyof BorderRadiusTokens \| CssBorderCornerRadiusValue` | `—` | Alias for `borderRadiusTopRight` |
+| **brbr** | `keyof BorderRadiusTokens \| CssBorderCornerRadiusValue` | `—` | Alias for `borderRadiusBottomRight` |
+| **brbl** | `keyof BorderRadiusTokens \| CssBorderCornerRadiusValue` | `—` | Alias for `borderRadiusBottomLeft` |
+#### BoxProps
+Props of `Box`, merged with the props of the element set by `as`, defaults to a `<div/>`
+```ts
+type BoxProps<C extends ElementType = "div"> = PolymorphicComponentProps<
+  C,
+  BoxBaseProps
+>;
+```

@@ -50,6 +50,7 @@ export function SidebarList({ tree }: { tree: ListItemProps<Route>[] }) {
           />
           <List
             id="MAIN"
+            size="lg"
             renderGlider
             LinkComponent={Link}
             selectedWhen={(i) => {
