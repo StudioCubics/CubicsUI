@@ -1,0 +1,87 @@
+---
+toc: true
+breadcrumbs: true
+description: "A Box component with spacing properties as props"
+---
+
+> [!WARNING]
+> Use `Box` for simple, one-off layouts only. Every style prop is applied through the `style` attribute, so each instance adds inline styles to the DOM. Avoid it inside `.map()` or other repeated elements; use a CSS class for those instead.
+>
+> ```tsx
+> const items = ["foo", "bar", ...];
+> {items.map((item) => (
+>   <Box key={item} m={4} p={2}>
+>     {item}
+>   </Box>
+> ))}
+> ``` 
+> turns to 
+> ```html 
+> <div style="margin: var(--gap-4); padding: var(--gap-2)">foo</div>
+> <div style="margin: var(--gap-4); padding: var(--gap-2)">bar</div>
+> <div style="margin: var(--gap-4); padding: var(--gap-2)">...</div>
+> ```
+
+## Usage
+
+Props are applied as inline styles. Numbers that match a declared gap step become `var(--gap-n)`, any other number becomes `px`.
+
+<auto-sandcube src="./examples/usage" title="Usage"/>
+
+## Shorthands
+
+Every property has a full name and an alias. The full name wins if both are set.
+
+<auto-sandcube src="./examples/shorthands" title="Shorthands"/>
+
+## Multiple values
+
+Use strings for CSS shorthand values. Bare numbers inside a string are normalized, everything else passes through.
+
+<auto-sandcube src="./examples/multipleValues" title="Multiple Values"/>
+
+
+## Negative values
+
+Negative numbers that match a gap step are negated.
+
+<auto-sandcube src="./examples/negativeValues" title="Negative Values"/>
+
+
+## Gap
+
+Use `gap`, `gx` and `gy` when the box is a flex or grid container.
+
+<auto-sandcube src="./examples/gap" title="Gap"/>
+
+## Polymorphic
+
+Use `as` to change the rendered element. Element props are typed accordingly.
+
+```tsx
+<Box as="section" p={4}>
+  Content
+</Box>
+
+<Box as="a" href="/home" px={2}>
+  Home
+</Box>
+```
+
+## Overriding styles
+
+`style` is applied last, so it overrides the spacing props.
+
+```tsx
+{/* padding is 24px */}
+<Box p={4} style={{ padding: 24 }}>
+  Content
+</Box>
+```
+
+## API
+### Props
+#### BoxBaseProps
+<auto-type-def path="./Box.types.ts" name="BoxBaseProps"/>
+#### BoxProps
+<auto-type-def path="./Box.types.ts" name="BoxProps"/>

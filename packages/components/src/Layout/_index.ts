@@ -1,3 +1,6 @@
+export * from "./Box/Box";
+export * from "./Box/Box.types";
+
 export * from "./ContentFlow/ContentFlow";
 export * from "./ContentFlow/ContentFlow.types";
 
