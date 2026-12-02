@@ -17,7 +17,6 @@
   }
   & > :where(p) {
     line-height: var(--lh-relaxed);
-    color: var(--color-on-surface);
   }
   /* Whatever follows a heading that isnt h1 or h2 sits close to it (must come after the heading rules) */
   & > :where(h3, h4, h5, h6) + :where(*) {
@@ -57,10 +56,11 @@
   & :where(code) {
     letter-spacing: 0;
     background: var(--color-surface-highest);
+    padding: 0.01em 0.15em;
+    line-height: var(--lh-relaxed);
   }
 
   & :where(p code, li code) {
-    padding: 0.1em 0.35em;
     border-radius: var(--br);
   }
 
@@ -79,7 +79,7 @@
   }
 
   & :where(:global(.codeblock)) {
-    margin-block: calc(var(--size) * 2);
+    margin-block: calc(var(--size) * 4);
   }
 
   /* Must stay last: the page never starts with a gap */
