@@ -22,8 +22,10 @@ export default defineConfig({
       "@types/react",
       "@types/react-dom",
       /\.module\.css$/,
+      /^@cubicsui\//,
     ],
   },
+  suppressWarnings: [/module level directive "use client"/],
   copy: async () => {
     const cssFiles = await glob("src/**/*.module.css");
     return cssFiles.map((rawFrom) => {

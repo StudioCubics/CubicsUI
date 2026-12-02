@@ -17,6 +17,7 @@ export default defineConfig({
       /\.module\.css$/,
     ]
   },
+  suppressWarnings: [/module level directive "use client"/],
   copy: async () => {
     const cssFiles = await glob("src/**/*.module.css");
     return cssFiles.map((rawFrom) => {

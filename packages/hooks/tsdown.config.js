@@ -18,4 +18,5 @@ export default defineConfig({
       "@types/react-dom",
     ],
   },
+  suppressWarnings: [/module level directive "use client"/],
 });
