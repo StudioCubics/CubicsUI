@@ -1,29 +1,22 @@
 import type { CssColor, CssLength } from "@cubicsui/types";
+import { GAP_STEPS } from "./GlobalCssVars.utils";
 export interface BorderRadiusTokens {
+  /** Smallest border radius */
   xs: CssLength;
+  /** Larger than xs smaller than md */
   sm: CssLength;
+  /** Default border radius */
   md: CssLength;
+  /** Larger than md smaller than xl */
   lg: CssLength;
+  /** Largest border radius */
   xl: CssLength;
+  /** When the element has to be pill shaped */
   pill: CssLength;
 }
-export interface GapTokens {
-  1: CssLength;
-  2: CssLength;
-  3: CssLength;
-  4: CssLength;
-  5: CssLength;
-  6: CssLength;
-  7: CssLength;
-  8: CssLength;
-  10: CssLength;
-  12: CssLength;
-  14: CssLength;
-  16: CssLength;
-  20: CssLength;
-  24: CssLength;
-  32: CssLength;
-}
+
+export type GapTokens = Record<(typeof GAP_STEPS)[number], CssLength>;
+
 export interface FontFamilyTokens {
   /** Font family for headers */
   h?: string;
@@ -265,5 +258,10 @@ export interface UseGlobalStylesOptions {
 
 export type GlobalCssVarsGroup = Record<
   keyof GlobalCssVars,
-  { prefix: string; numeric?: boolean }
+  {
+    prefix: string;
+    numeric?: boolean;
+    /** Restricts the group to these keys, any other key resolves to `undefined` */
+    keys?: string[];
+  }
 >;

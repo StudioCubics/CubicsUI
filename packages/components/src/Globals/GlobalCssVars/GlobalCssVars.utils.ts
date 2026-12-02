@@ -1,10 +1,84 @@
 import type { DataAttributeName } from "@cubicsui/types";
 import { toKebabCase } from "@cubicsui/utils";
-import type { GlobalCssVars, GlobalCssVarsGroup } from "./GlobalCssVars.types";
+import type {
+  BorderRadiusTokens,
+  ColorTokens,
+  GlobalCssVars,
+  GlobalCssVarsGroup,
+} from "./GlobalCssVars.types";
 
+/** Gap steps declared in CSS, as multiples of the base `--gap` unit */
+export const GAP_STEPS = [
+  1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 14, 16, 20, 24, 32,
+] as const;
+
+/** Variables outside numeric groups that should still be parsed as numbers */
+const NUMERIC_VARS = new Set(["--gr"]);
+
+/** Attributes that change which theme variables apply */
+export const THEME_ATTRS: readonly DataAttributeName[] = [
+  "data-theme",
+  "data-contrast",
+  "data-locale",
+];
+export const COLOR_TOKEN_KEYS: readonly (keyof ColorTokens)[] = [
+  "primary",
+  "onPrimary",
+  "primaryContainer",
+  "onPrimaryContainer",
+  "secondary",
+  "onSecondary",
+  "secondaryContainer",
+  "onSecondaryContainer",
+  "tertiary",
+  "onTertiary",
+  "tertiaryContainer",
+  "onTertiaryContainer",
+  "error",
+  "onError",
+  "errorContainer",
+  "onErrorContainer",
+  "warn",
+  "onWarn",
+  "warnContainer",
+  "onWarnContainer",
+  "success",
+  "onSuccess",
+  "successContainer",
+  "onSuccessContainer",
+  "background",
+  "onBackground",
+  "onBackgroundLow",
+  "surface",
+  "onSurface",
+  "surfaceHigh",
+  "surfaceHighest",
+  "surfaceDim",
+  "surfaceBright",
+  "inputSurface",
+  "primaryAlpha",
+  "secondaryAlpha",
+  "tertiaryAlpha",
+  "errorAlpha",
+  "warnAlpha",
+  "successAlpha",
+  "outline",
+  "shadow",
+  "scrim",
+  "focus",
+] as const;
+
+export const BORDER_RADIUS_TOKEN_KEYS: readonly (keyof BorderRadiusTokens)[] = [
+  "xs",
+  "sm",
+  "md",
+  "lg",
+  "xl",
+  "pill",
+];
 /** Maps each GlobalStyles group to its CSS variable prefix */
 export const GROUPS: GlobalCssVarsGroup = {
-  gap: { prefix: "gap" },
+  gap: { prefix: "gap", keys: GAP_STEPS.map(String) },
   br: { prefix: "br" },
   font: { prefix: "font" },
   fs: { prefix: "fs" },
@@ -15,16 +89,6 @@ export const GROUPS: GlobalCssVarsGroup = {
   misc: { prefix: "" },
   color: { prefix: "color" },
 };
-
-/** Variables outside numeric groups that should still be parsed as numbers */
-const NUMERIC_VARS = new Set(["--gr"]);
-
-/** Attributes that change which theme variables apply */
-export const THEME_ATTRS: DataAttributeName[] = [
-  "data-theme",
-  "data-contrast",
-  "data-locale",
-];
 
 /** Resolves a CSS variable name from a group + key */
 const toVarName = (prefix: string, key: string) => {
@@ -44,12 +108,14 @@ const createGroup = (
   style: CSSStyleDeclaration | null,
   prefix: string,
   numeric = false,
+  keys?: string[],
 ) =>
   new Proxy(
     {},
     {
       get(_, key) {
         if (typeof key !== "string") return undefined;
+        if (keys && !keys.includes(key)) return undefined; // not a declared step
         const varName = toVarName(prefix, key);
         if (!style) return `var(${varName})`;
         const value = style.getPropertyValue(varName).trim();
@@ -63,11 +129,11 @@ const createGroup = (
 export const buildGlobalStyles = (
   style: CSSStyleDeclaration | null,
 ): GlobalCssVars => {
-  const entries = Object.entries(GROUPS).map(([group, { prefix, numeric }]) => [
-    group,
-    createGroup(style, prefix, numeric),
-  ]);
+  const entries = Object.entries(GROUPS).map(
+    ([group, { prefix, numeric, keys }]) => [
+      group,
+      createGroup(style, prefix, numeric, keys),
+    ],
+  );
   return Object.fromEntries(entries) as unknown as GlobalCssVars;
 };
-
-
