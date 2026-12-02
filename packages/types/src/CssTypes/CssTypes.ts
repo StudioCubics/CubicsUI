@@ -2,47 +2,58 @@
 export type CssVarName = `--${string}`;
 /** A `var()` reference to a CSS custom property, e.g. `var(--gap)` */
 export type CssVar = `var(${CssVarName})`;
+/** `calc()`: basic arithmetic */
 export type CssCalc = `calc(${string})`;
+
+/** Comparison functions: `min()`, `max()`, `clamp()` */
 export type CssMin = `min(${string})`;
 export type CssMax = `max(${string})`;
 export type CssClamp = `clamp(${string})`;
+export type CssComparisonFunction = CssMin | CssMax | CssClamp;
 
-/** A CSS time value in seconds or milliseconds, e.g. `200ms` */
-export type CssTime = `${"" | "+" | "-"}${number}${"s" | "ms"}`;
+/** Stepped value functions: `round()`, `mod()`, `rem()` */
+export type CssSteppedValueFunction =
+  | `round(${string})`
+  | `mod(${string})`
+  | `rem(${string})`;
+
+/** Trigonometric functions: `sin()`, `cos()`, `tan()`, `asin()`, `acos()`, `atan()`, `atan2()` */
+export type CssTrigonometricFunction =
+  `${"" | "a"}${"sin" | "cos" | "tan"}(${string})` | `atan2(${string})`;
+
+/** Exponential functions: `pow()`, `sqrt()`, `hypot()`, `log()`, `exp()` */
+export type CssExponentialFunction =
+  | `pow(${string})`
+  | `sqrt(${string})`
+  | `hypot(${string})`
+  | `log(${string})`
+  | `exp(${string})`;
+
+/** Sign related functions: `abs()`, `sign()` */
+export type CssSignFunction = `abs(${string})` | `sign(${string})`;
+
+/** Every CSS math function */
+export type CssMathFunction =
+  | CssCalc
+  | CssComparisonFunction
+  | CssSteppedValueFunction
+  | CssTrigonometricFunction
+  | CssExponentialFunction
+  | CssSignFunction;
+
+/** Substitution functions, resolved from outside the declaration: `var()`, `env()`, `attr()` */
+export type CssSubstitutionFunction =
+  | CssVar
+  | `env(${string})`
+  | `attr(${string})`;
+
+/** Any function that resolves to a value, math or substitution */
+export type CssFunctionValue = CssMathFunction | CssSubstitutionFunction;
 
 /** Absolute font size keyword, e.g. `small`, `x-large`, `medium` */
 export type CssAbsoluteSize =
   | `${"x-" | "xx-" | "xxx-" | ""}${"small" | "large"}`
   | "medium";
-
-/** A single spacing value: a number, a CSS length, a `var()` reference or a keyword */
-export type CssSpace =
-  | number
-  | `${number}`
-  | CssLength
-  | CssVar
-  | CssCalc
-  | CssMax
-  | CssMin
-  | CssClamp
-  | 0;
-
-/** Loose version of CssSpace, allows normal strings too */
-export type CssSpaceLoose =
-  | number
-  | string
-  | CssVar
-  | CssCalc
-  | CssMax
-  | CssMin
-  | CssClamp
-  | 0;
-
-/** Margin additionally accepts `auto` */
-export type CssMarginSpace = CssSpace | "auto";
-
-/** Loose margin value for 3 and 4 value shorthands, additionally accepts `auto` */
-export type CssMarginSpaceLoose = CssSpaceLoose | "auto";
 
 /** Keywords accepted by every CSS property */
 export type CssWideKeyword =
@@ -52,41 +63,6 @@ export type CssWideKeyword =
   | "revert-layer"
   | "unset";
 
-/** `gap`: one value, or two (`row column`) */
-export type CssGapValue =
-  | CssSpace
-  | "normal"
-  | `${CssSpace} ${CssSpace}`
-  | CssWideKeyword;
-
-/** `padding`: one to four values (`top right bottom left`) */
-export type CssPaddingValue =
-  | CssSpace
-  | `${CssSpace} ${CssSpace}`
-  | `${CssSpaceLoose} ${CssSpaceLoose} ${CssSpaceLoose}`
-  | `${CssSpaceLoose} ${CssSpaceLoose} ${CssSpaceLoose} ${CssSpaceLoose}`
-  | CssWideKeyword;
-/** `padding-block` / `padding-inline`: one or two values (`start end`), each may be `auto` */
-export type CssPaddingAxisValue =
-  | CssSpace
-  | `${CssSpace} ${CssSpace}`
-  | CssWideKeyword;
-/** `padding-top` / `-right` / `-bottom` / `-left`: a single value, may be `auto` */
-export type CssPaddingSideValue = CssSpace | CssWideKeyword;
-/** `margin`: one to four values (`top right bottom left`), each may be `auto` */
-export type CssMarginValue =
-  | CssMarginSpace
-  | `${CssMarginSpace} ${CssMarginSpace}`
-  | `${CssMarginSpaceLoose} ${CssMarginSpaceLoose} ${CssMarginSpaceLoose}`
-  | `${CssMarginSpaceLoose} ${CssMarginSpaceLoose} ${CssMarginSpaceLoose} ${CssMarginSpaceLoose}`
-  | CssWideKeyword;
-/** `margin-block` / `margin-inline`: one or two values (`start end`), each may be `auto` */
-export type CssMarginAxisValue =
-  | CssMarginSpace
-  | `${CssMarginSpace} ${CssMarginSpace}`
-  | CssWideKeyword;
-/** `margin-top` / `-right` / `-bottom` / `-left`: a single value, may be `auto` */
-export type CssMarginSideValue = CssMarginSpace | CssWideKeyword;
 /** Values accepted by `mix-blend-mode` and `background-blend-mode` */
 export type CssBlendMode =
   | "normal"
@@ -123,6 +99,7 @@ export type CssFontRelativeLengthUnits =
 
 /** Units relative to the root element's font (`rem`, `rch`, `rlh`, ...) */
 export type CssRootFontRelativeLengthUnits = `r${CssFontRelativeLengthUnits}`;
+
 
 /** Units relative to the viewport (`vh`, `vw`, `vmin`, ...) */
 export type CssViewportRelativeLengthUnits =
@@ -541,38 +518,3 @@ export type CssBackgroundComponent =
   | CssBgPosition
   | CssRepeatStyle
   | CssBgPositionSize;
-
-/**
- * `background`: one or more comma separated layers, each made of the components above in any order.
- * The first component is checked, the rest is loose, because every ordering of the components
- * cannot be expressed without exceeding TypeScript's template literal union limit.
- */
-export type CssBackgroundValue =
-  | CssBackgroundComponent
-  | `${CssBackgroundComponent} ${string}`
-  | `${string}, ${string}`
-  | CssWideKeyword;
-
-/**
- * `border-top-left-radius`, `border-top-right-radius`, `border-bottom-right-radius`,
- * `border-bottom-left-radius` and the logical `border-start-start-radius`, `border-start-end-radius`,
- * `border-end-start-radius`, `border-end-end-radius`:
- * one value (circle) or two values (`horizontal vertical`, ellipse)
- */
-export type CssBorderCornerRadiusValue =
-  | CssSpace
-  | `${CssSpace} ${CssSpace}`
-  | CssWideKeyword;
-
-/**
- * `border-radius`: one to four values (`top-left top-right bottom-right bottom-left`),
- * optionally followed by `/` and one to four vertical values, e.g. `10px 5% / 20px`
- */
-export type CssBorderRadiusValue =
-  | CssSpace
-  | `${CssSpace} ${CssSpace}`
-  | `${CssSpaceLoose} ${CssSpaceLoose} ${CssSpaceLoose}`
-  | `${CssSpaceLoose} ${CssSpaceLoose} ${CssSpaceLoose} ${CssSpaceLoose}`
-  | `${CssSpace} / ${CssSpace}`
-  | `${string} / ${string}`
-  | CssWideKeyword;
