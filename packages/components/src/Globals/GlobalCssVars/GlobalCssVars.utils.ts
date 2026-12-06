@@ -1,31 +1,23 @@
 import type { DataAttributeName } from "@cubicsui/types";
 import { toKebabCase } from "@cubicsui/utils";
 import type {
-  BorderRadiusTokens,
-  ColorTokens,
-  FontFamilyTokens,
-  FontSizeResponsiveTokens,
-  FontSizeStaticTokens,
-  FontSizeTokens,
+  BorderRadiusToken,
+  ColorToken,
+  FontFamilyToken,
+  FontSizeResponsiveToken,
+  FontSizeStaticToken,
+  FontSizeToken,
+  GapToken,
   GlobalCssVars,
   GlobalCssVarsGroup,
 } from "./GlobalCssVars.types";
 
 /** Gap steps declared in CSS, as multiples of the base `--gap` unit */
-export const GAP_STEPS = [
+export const GAP_STEPS: ReadonlySet<GapToken> = new Set([
   1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 14, 16, 20, 24, 32,
-] as const;
+]);
 
-/** Variables outside numeric groups that should still be parsed as numbers */
-const NUMERIC_VARS = new Set(["--gr"]);
-
-/** Attributes that change which theme variables apply */
-export const THEME_ATTRS: readonly DataAttributeName[] = [
-  "data-theme",
-  "data-contrast",
-  "data-locale",
-];
-export const COLOR_TOKEN_KEYS: readonly (keyof ColorTokens)[] = [
+export const COLOR_TOKEN_KEYS: ReadonlySet<ColorToken> = new Set([
   "primary",
   "onPrimary",
   "primaryContainer",
@@ -70,18 +62,14 @@ export const COLOR_TOKEN_KEYS: readonly (keyof ColorTokens)[] = [
   "shadow",
   "scrim",
   "focus",
-] as const;
+]);
 
-export const BORDER_RADIUS_TOKEN_KEYS: readonly (keyof BorderRadiusTokens)[] = [
-  "xs",
-  "sm",
-  "md",
-  "lg",
-  "xl",
-  "pill",
-];
-export const FONT_SIZE_STATIC_TOKEN_KEYS: readonly (keyof FontSizeStaticTokens)[] =
-  [
+export const BORDER_RADIUS_TOKEN_KEYS: ReadonlySet<BorderRadiusToken> = new Set(
+  ["xs", "sm", "md", "lg", "xl", "pill"],
+);
+
+export const FONT_SIZE_STATIC_TOKEN_KEYS: ReadonlySet<FontSizeStaticToken> =
+  new Set([
     "xs",
     "sm",
     "md",
@@ -95,9 +83,10 @@ export const FONT_SIZE_STATIC_TOKEN_KEYS: readonly (keyof FontSizeStaticTokens)[
     "xl7",
     "xl8",
     "xl9",
-  ];
-export const FONT_SIZE_RESPONSIVE_TOKEN_KEYS: readonly (keyof FontSizeResponsiveTokens)[] =
-  [
+  ]);
+
+export const FONT_SIZE_RESPONSIVE_TOKEN_KEYS: ReadonlySet<FontSizeResponsiveToken> =
+  new Set([
     "caption",
     "code",
     "body2",
@@ -111,19 +100,22 @@ export const FONT_SIZE_RESPONSIVE_TOKEN_KEYS: readonly (keyof FontSizeResponsive
     "h1",
     "display",
     "hero",
-  ];
-export const FONT_SIZE_TOKEN_KEYS: readonly (keyof FontSizeTokens)[] = [
+  ]);
+
+export const FONT_SIZE_TOKEN_KEYS: ReadonlySet<FontSizeToken> = new Set([
   ...FONT_SIZE_RESPONSIVE_TOKEN_KEYS,
   ...FONT_SIZE_STATIC_TOKEN_KEYS,
-];
-export const FONT_FAMILY_TOKEN_KEYS: readonly (keyof FontFamilyTokens)[] = [
+]);
+
+export const FONT_FAMILY_TOKEN_KEYS: ReadonlySet<FontFamilyToken> = new Set([
   "h",
   "p",
   "c",
-];
+]);
+
 /** Maps each GlobalStyles group to its CSS variable prefix */
 export const GROUPS: GlobalCssVarsGroup = {
-  gap: { prefix: "gap", keys: GAP_STEPS.map(String) },
+  gap: { prefix: "gap", keys: [...GAP_STEPS].map(String) },
   br: { prefix: "br" },
   font: { prefix: "font" },
   fs: { prefix: "fs" },
@@ -134,6 +126,16 @@ export const GROUPS: GlobalCssVarsGroup = {
   misc: { prefix: "" },
   color: { prefix: "color" },
 };
+
+/** Variables outside numeric groups that should still be parsed as numbers */
+const NUMERIC_VARS = new Set(["--gr"]);
+
+/** Attributes that change which theme variables apply */
+export const THEME_ATTRS: ReadonlySet<DataAttributeName> = new Set([
+  "data-theme",
+  "data-contrast",
+  "data-locale",
+]);
 
 /** Resolves a CSS variable name from a group + key */
 const toVarName = (prefix: string, key: string) => {

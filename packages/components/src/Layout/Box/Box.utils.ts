@@ -1,24 +1,5 @@
-import type {
-  CssBackgroundValue,
-  CssBorderCornerRadiusValue,
-  CssBorderRadiusValue,
-  CssColor,
-  CssFontFamilyValue,
-  CssFontSizeValue,
-  CssFontWeightValue,
-  CssGapValue,
-  CssMarginValue,
-  CssMaxSizeValue,
-  CssPaddingValue,
-  CssSizeValue,
-} from "@cubicsui/types";
 import { toKebabCase } from "@cubicsui/utils";
 import type { CSSProperties } from "react";
-import type {
-  FontFamilyTokens,
-  FontSizeResponsiveTokens,
-  FontSizeStaticTokens,
-} from "../../Globals/GlobalCssVars/GlobalCssVars.types";
 import {
   BORDER_RADIUS_TOKEN_KEYS,
   COLOR_TOKEN_KEYS,
@@ -27,6 +8,18 @@ import {
   GAP_STEPS,
 } from "../../Globals/GlobalCssVars/GlobalCssVars.utils";
 import type { SpacingPropName } from "./Box.types";
+
+export const GAP_STEP_SET: ReadonlySet<number> = new Set<number>(GAP_STEPS);
+export const BORDER_RADIUS_SET: ReadonlySet<string> = new Set<string>(
+  BORDER_RADIUS_TOKEN_KEYS,
+);
+export const COLOR_SET: ReadonlySet<string> = new Set<string>(COLOR_TOKEN_KEYS);
+export const FONT_SIZE_SET: ReadonlySet<string> = new Set<string>(
+  FONT_SIZE_TOKEN_KEYS,
+);
+export const FONT_FAMILY_SET: ReadonlySet<string> = new Set<string>(
+  FONT_FAMILY_TOKEN_KEYS,
+);
 
 /** Splits a CSS value on top-level whitespace, keeping `calc()`, `var()` etc. intact */
 function splitTokens(value: string): string[] {
@@ -48,11 +41,10 @@ function splitTokens(value: string): string[] {
 }
 
 /** Converts a single number to a gap token (or `px`, or a negated token for negative steps) */
-function normalizeNumber(n: number): string {
-  if ((GAP_STEPS as readonly number[]).includes(n)) return `var(--gap-${n})`;
+function normalizeGapStep(n: number): string {
+  if (GAP_STEP_SET.has(n)) return `var(--gap-${n})`;
   // Negative steps (e.g. negative margins) negate the token
-  if (n < 0 && (GAP_STEPS as readonly number[]).includes(-n))
-    return `calc(-1 * var(--gap-${-n}))`;
+  if (n < 0 && GAP_STEP_SET.has(-n)) return `calc(-1 * var(--gap-${-n}))`;
   return `${n}px`;
 }
 /**
@@ -61,14 +53,12 @@ function normalizeNumber(n: number): string {
  * - `string` → split into 1–4 shorthand values, bare numeric tokens are treated as numbers,
  *   everything else (`auto`, `10px`, `calc()`, `var()`, `inherit`, `!important`) passes through
  */
-export function normalizeSpace(
-  value?: CssGapValue | CssMarginValue | CssPaddingValue,
-): string | undefined {
+function normalizeSpace(value?: string | number): string | undefined {
   if (value === undefined || value === null) return undefined;
-  if (typeof value === "number") return normalizeNumber(value);
+  if (typeof value === "number") return normalizeGapStep(value);
   return splitTokens(String(value))
     .map((token) =>
-      /^-?\d*\.?\d+$/.test(token) ? normalizeNumber(Number(token)) : token,
+      /^-?\d*\.?\d+$/.test(token) ? normalizeGapStep(Number(token)) : token,
     )
     .join(" ");
 }
@@ -79,39 +69,30 @@ export function normalizeSpace(
  * - token name (`md`) → `var(--br-md)`
  * - everything else (`50%`, `/`, `calc()`, `inherit`) passes through
  */
-function normalizeRadius(
-  value?: CssBorderRadiusValue | CssBorderCornerRadiusValue,
-): string | undefined {
+function normalizeRadius(value?: string | number): string | undefined {
   if (value === undefined || value === null) return undefined;
   if (typeof value === "number") return `${value}px`;
   return splitTokens(String(value))
     .map((token) => {
       if (/^-?\d*\.?\d+$/.test(token)) return `${Number(token)}px`;
-      if ((BORDER_RADIUS_TOKEN_KEYS as readonly string[]).includes(token))
-        return `var(--br-${token})`;
+      if (BORDER_RADIUS_SET.has(token)) return `var(--br-${token})`;
       return token;
     })
     .join(" ");
 }
 
 /** A whole value that is a color token name becomes `var(--color-x)`, anything else passes through */
-function normalizeColor(
-  value?: CssColor | CssBackgroundValue | string,
-): string | undefined {
+function normalizeColor(value?: string): string | undefined {
   if (value === undefined || value === null) return undefined;
   const str = String(value);
-  return (COLOR_TOKEN_KEYS as readonly string[]).includes(str)
-    ? `var(--color-${toKebabCase(str)})`
-    : str;
+  return COLOR_SET.has(str) ? `var(--color-${toKebabCase(str)})` : str;
 }
 /**
  * Normalizes width, height and their min/max values.
  * - `number` and bare numeric strings → `px`
  * - everything else (`50%`, `auto`, `calc()`, `fit-content`) passes through
  */
-function normalizeSize(
-  value?: CssSizeValue | CssMaxSizeValue,
-): string | undefined {
+function normalizeSize(value?: string | number): string | undefined {
   if (value === undefined || value === null) return undefined;
   if (typeof value === "number") return `${value}px`;
   return /^-?\d*\.?\d+$/.test(value) ? `${Number(value)}px` : value;
@@ -123,31 +104,21 @@ function normalizeSize(
  * - `number` and bare numeric strings → `px`
  * - everything else (`1.25rem`, `large`, `clamp()`) passes through
  */
-function normalizeFontSize(
-  value?:
-    | keyof FontSizeStaticTokens
-    | keyof FontSizeResponsiveTokens
-    | CssFontSizeValue,
-): string | undefined {
+function normalizeFontSize(value?: string | number): string | undefined {
   if (value === undefined || value === null) return undefined;
   if (typeof value === "number") return `${value}px`;
-  if ((FONT_SIZE_TOKEN_KEYS as readonly string[]).includes(value))
-    return `var(--fs-${value})`;
+  if (FONT_SIZE_SET.has(value)) return `var(--fs-${value})`;
   return /^-?\d*\.?\d+$/.test(value) ? `${Number(value)}px` : value;
 }
 
 /** A whole value that is a font family token name becomes `var(--font-x)`, anything else passes through */
-function normalizeFontFamily(
-  value?: keyof FontFamilyTokens | CssFontFamilyValue,
-): string | undefined {
+function normalizeFontFamily(value?: string): string | undefined {
   if (value === undefined || value === null) return undefined;
-  return (FONT_FAMILY_TOKEN_KEYS as readonly string[]).includes(value)
-    ? `var(--font-${value})`
-    : value;
+  return FONT_FAMILY_SET.has(value) ? `var(--font-${value})` : value;
 }
 
 /** Font weight has no tokens, the value is only converted to a string (`600` → `"600"`) */
-function normalizeFontWeight(value?: CssFontWeightValue): string | undefined {
+function normalizeFontWeight(value?: string | number): string | undefined {
   return value === undefined || value === null ? undefined : String(value);
 }
 /**
@@ -157,7 +128,10 @@ function normalizeFontWeight(value?: CssFontWeightValue): string | undefined {
  */
 const BOX_PROPS_NAMES: Record<
   string,
-  { names: readonly string[]; normalize: (value: never) => string | undefined }
+  {
+    names: readonly string[];
+    normalize: (value?: never) => string | undefined;
+  }
 > = {
   gap: { names: ["gap", "g"], normalize: normalizeSpace },
   rowGap: { names: ["rowGap", "gy"], normalize: normalizeSpace },

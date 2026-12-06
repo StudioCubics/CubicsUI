@@ -1,6 +1,6 @@
 import { DropDownIcon } from "@cubicsui/icons";
 import { cn } from "@cubicsui/utils";
-import type { ElementType, MouseEvent, ReactElement } from "react";
+import type { ComponentPropsWithoutRef, MouseEvent, ReactElement } from "react";
 import { useList } from "../List";
 import type { ListItemTypeCollapsibleProps } from "../List.types";
 import { ListItem } from "./ListItem";
@@ -43,9 +43,7 @@ export function ListItemTypeCollapsible<H extends string = string>(
     color,
     size,
   } = useList();
-  const Component = (
-    href ? (_LinkComponent ?? LinkComponent) : "div"
-  ) as ElementType;
+  const Component = (href ? (_LinkComponent ?? LinkComponent) : "div") as "a";
   const isClickable = !!href || !!onClick || !disabled;
   const ListComponent: "ol" | "ul" = ordered ? "ol" : "ul";
   const active = _selected || selectedWhen?.(props);
@@ -86,7 +84,7 @@ export function ListItemTypeCollapsible<H extends string = string>(
     >
       {beforeSurface}
       <Component
-        {...slotProps.surface}
+        {...(slotProps.surface as ComponentPropsWithoutRef<"a">)}
         className={cn(
           slotProps.surface?.className,
           styles.surface,

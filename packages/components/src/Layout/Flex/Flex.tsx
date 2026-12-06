@@ -2,6 +2,7 @@ import type { PolymorphicComponentType } from "@cubicsui/types";
 import { cn } from "@cubicsui/utils";
 import type { ElementType, ReactElement } from "react";
 import { Box } from "../Box/Box";
+import type { BoxProps } from "../Box/Box.types";
 import styles from "./Flex.module.css";
 import type { FlexBaseProps, FlexProps } from "./Flex.types";
 
@@ -29,6 +30,7 @@ function FlexBase<C extends ElementType = "div">(
 
   return (
     <Box
+      {...(rest as BoxProps<"div">)}
       className={cn(className, styles.root, inline && styles.inline)}
       style={{
         justifyContent: justify,
@@ -45,7 +47,6 @@ function FlexBase<C extends ElementType = "div">(
         flexWrap: wrap,
         ...style,
       }}
-      {...rest}
     />
   );
 }

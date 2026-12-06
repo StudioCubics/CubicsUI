@@ -38,7 +38,10 @@ export const useGlobalCssVars = (
     update();
 
     const observer = new MutationObserver(update);
-    const options = { attributes: true, attributeFilter: THEME_ATTRS };
+    const options = {
+      attributes: true,
+      attributeFilter: [...THEME_ATTRS] as string[],
+    };
     observer.observe(document.documentElement, options);
     return () => observer.disconnect();
   }, [compute]);

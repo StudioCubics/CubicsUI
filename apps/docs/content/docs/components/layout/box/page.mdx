@@ -37,9 +37,6 @@ will be replaced whenever sync-docs job runs.
 
 Props are applied as inline styles. 
 
-> [!NOTE]
-> Numbers that match a declared gap step become `var(--gap-n)` for spacing props like margin padding and gap and their aliases, any other number becomes `px`. 
-
 <Sandcube title="Usage">
     <SandcubeFile path="/App.tsx">
       ```tsx
@@ -57,67 +54,31 @@ Props are applied as inline styles.
     </SandcubeFile>
 </Sandcube>
 
+## Tokens
+
+Some props accept a token name instead of a CSS value. The name is converted to the matching CSS variable. Any other value passes through as written.
+
+| Props                              | Token names                                          | Output                      |
+| ---- | ---- | ---- |
+| `color`, `background` / `bg`       | Any key of `ColorTokens`, e.g. `primaryContainer`    | `var(--color-primary-container)` |
+| `borderRadius` / `br` and corners  | `xs`, `sm`, `md`, `lg`, `xl`, `pill`                 | `var(--br-md)`              |
+| `fontSize` / `fs`                  | Static (`xs` to `xl9`) and responsive (`body`, `h1`, `hero`, ...) | `var(--fs-h1)` |
+| `fontFamily` / `ff`                | `h`, `p`, `c`                                        | `var(--font-h)`             |
+
+> [!NOTE]
+> Numbers that match a declared gap step become `var(--gap-n)` for spacing props like margin padding and gap and their aliases, any other number becomes `px`. 
+
+
 ## Shorthands
 
 Every property has a full name and an alias. The full name wins if both are set.
 
-<Sandcube title="Shorthands">
-    <SandcubeFile path="/App.tsx">
-      ```tsx
-      import { Box } from "@cubicsui/components";
-
-      export default function App() {
-        return (
-          <Box p={4} m={2}>
-            {/* Same as padding: var(--gap-16) var(--gap-32) */}
-            <Box bg={"primary"} py={16} px={32}>
-              Content
-            </Box>
-
-            {/* Full name takes priority over the alias: padding is used */}
-            <Box bg={"secondary"} padding={4} p={8}>
-              Content
-            </Box>
-          </Box>
-        );
-      }
-
-      ```
-    </SandcubeFile>
-</Sandcube>
-
-## Multiple values
-
-Use strings for CSS shorthand values. Bare numbers inside a string are normalized, everything else passes through.
-
-<Sandcube title="Multiple Values">
-    <SandcubeFile path="/App.tsx">
-      ```tsx
-      import { Box } from "@cubicsui/components";
-
-      export default function App() {
-        return (
-          <Box p={4} m={2}>
-            <Box bg="primary" color="onPrimary" padding="4 8">
-              Content
-            </Box>
-            <Box bg="secondary" color="onSecondary" margin="0 auto">
-              Content
-            </Box>
-            <Box
-              bg="tertiary"
-              color="onTertiary"
-              padding="calc(var(--gap-2) + 4px) 8"
-            >
-              Content
-            </Box>
-          </Box>
-        );
-      }
-
-      ```
-    </SandcubeFile>
-</Sandcube>
+```tsx
+{/* Full name takes priority over the alias: padding is used */}
+<Box bg={"secondary"} padding={4} p={8}>
+  Content
+</Box>
+```
 
 
 ## Negative values
@@ -132,13 +93,15 @@ Negative numbers that match a gap step are negated.
       export default function App() {
         return (
           <Box p={4} m={2}>
-            {/* margin-top: calc(-1 * var(--gap-4)) */}
-            <Box bg="primary" color="onPrimary" mt={-4}>
-              Content with negative margin top
-            </Box>
-            {/* padding-left: calc(-1 * var(--gap-4)) */}
-            <Box bg="secondary" color="onSecondary" pl={-4}>
-              Content with negative padding left, This is invalid
+            <Box bg={"surface"} px={3} py={3}>
+              {/* margin-top: calc(-1 * var(--gap-4)) */}
+              <Box bg="primary" color="onPrimary" mt={-4}>
+                Content with negative margin top
+              </Box>
+              {/* padding-left: calc(-1 * var(--gap-4)) */}
+              <Box bg="secondary" color="onSecondary" pl={-4}>
+                Content with negative padding left, This is invalid
+              </Box>
             </Box>
           </Box>
         );
@@ -152,9 +115,6 @@ Negative numbers that match a gap step are negated.
 ## Gap
 
 Use `gap`, `gx` and `gy` when the box is a flex or grid container.
-
-> [!NOTE]
-> Numbers that match a declared gap step become `var(--gap-n)` for spacing props like margin padding and gap and their aliases, any other number becomes `px`. 
 
 <Sandcube title="Gap">
     <SandcubeFile path="/App.tsx">
@@ -194,18 +154,6 @@ Use `gap`, `gx` and `gy` when the box is a flex or grid container.
       ```
     </SandcubeFile>
 </Sandcube>
-
-
-## Tokens
-
-Some props accept a token name instead of a CSS value. The name is converted to the matching CSS variable. Any other value passes through as written.
-
-| Props                              | Token names                                          | Output                      |
-| ---------------------------------- | ---------------------------------------------------- | --------------------------- |
-| `color`, `background` / `bg`       | Any key of `ColorTokens`, e.g. `primaryContainer`    | `var(--color-primary-container)` |
-| `borderRadius` / `br` and corners  | `xs`, `sm`, `md`, `lg`, `xl`, `pill`                 | `var(--br-md)`              |
-| `fontSize` / `fs`                  | Static (`xs` to `xl9`) and responsive (`body`, `h1`, `hero`, ...) | `var(--fs-h1)` |
-| `fontFamily` / `ff`                | `h`, `p`, `c`                                        | `var(--font-h)`             |
 
 
 ## Color and background
@@ -386,68 +334,68 @@ type BoxProps<C extends ElementType = "div"> = PolymorphicComponentProps<
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| **minWidth** | `CssSizeValue` | `—` | Minimum width, numbers are `px` `min-width` |
-| **width** | `CssSizeValue` | `—` | Width, numbers are `px` `width` |
-| **maxWidth** | `CssMaxSizeValue` | `—` | Maximum width, numbers are `px` `max-width` |
-| **minHeight** | `CssSizeValue` | `—` | Minimum height, numbers are `px` `min-height` |
-| **height** | `CssSizeValue` | `—` | Height, numbers are `px` `height` |
-| **maxHeight** | `CssMaxSizeValue` | `—` | Maximum height, numbers are `px` `max-height` |
-| **minw** | `CssSizeValue` | `—` | Alias for `minWidth` |
-| **w** | `CssSizeValue` | `—` | Alias for `width` |
-| **maxw** | `CssMaxSizeValue` | `—` | Alias for `maxWidth` |
-| **minh** | `CssSizeValue` | `—` | Alias for `minHeight` |
-| **h** | `CssSizeValue` | `—` | Alias for `height` |
-| **maxh** | `CssMaxSizeValue` | `—` | Alias for `maxHeight` |
-| **fontSize** | `\| keyof FontSizeStaticTokens \| keyof FontSizeResponsiveTokens \| CssFontSizeValue` | `—` | Font size, a font size token name or any CSS value, numbers are `px` `font-size` |
-| **fontFamily** | `keyof FontFamilyTokens \| CssFontFamilyValue` | `—` | Font family, a font family token name or any CSS value `font-family` |
-| **fontWeight** | `CssFontWeightValue` | `—` | Font weight `font-weight` |
-| **fs** | `\| keyof FontSizeStaticTokens \| keyof FontSizeResponsiveTokens \| CssFontSizeValue` | `—` | Alias for `fontSize` |
-| **ff** | `keyof FontFamilyTokens \| CssFontFamilyValue` | `—` | Alias for `fontFamily` |
-| **fw** | `CssFontWeightValue` | `—` | Alias for `fontWeight` |
-| **background** | `keyof ColorTokens \| CssBackgroundValue` | `—` | Background of the box, a color token name or any CSS value `background` |
-| **bg** | `keyof ColorTokens \| CssBackgroundValue` | `—` | Alias for `background` |
+| **minWidth** | `CSSProperties["minWidth"]` | `—` | Minimum width, numbers are `px` `min-width` |
+| **width** | `CSSProperties["width"]` | `—` | Width, numbers are `px` `width` |
+| **maxWidth** | `CSSProperties["maxWidth"]` | `—` | Maximum width, numbers are `px` `max-width` |
+| **minHeight** | `CSSProperties["minHeight"]` | `—` | Minimum height, numbers are `px` `min-height` |
+| **height** | `CSSProperties["height"]` | `—` | Height, numbers are `px` `height` |
+| **maxHeight** | `CSSProperties["maxHeight"]` | `—` | Maximum height, numbers are `px` `max-height` |
+| **minw** | `CSSProperties["minWidth"]` | `—` | Alias for `minWidth` |
+| **w** | `CSSProperties["width"]` | `—` | Alias for `width` |
+| **maxw** | `CSSProperties["maxWidth"]` | `—` | Alias for `maxWidth` |
+| **minh** | `CSSProperties["minHeight"]` | `—` | Alias for `minHeight` |
+| **h** | `CSSProperties["height"]` | `—` | Alias for `height` |
+| **maxh** | `CSSProperties["maxHeight"]` | `—` | Alias for `maxHeight` |
+| **fontSize** | `FontSizeToken \| CSSProperties["fontSize"]` | `—` | Font size, a font size token name or any CSS value, numbers are `px` `font-size` |
+| **fontFamily** | `keyof FontFamilyTokens \| CSSProperties["fontFamily"]` | `—` | Font family, a font family token name or any CSS value `font-family` |
+| **fontWeight** | `CSSProperties["fontWeight"]` | `—` | Font weight `font-weight` |
+| **fs** | `FontSizeToken \| CSSProperties["fontSize"]` | `—` | Alias for `fontSize` |
+| **ff** | `keyof FontFamilyTokens \| CSSProperties["fontFamily"]` | `—` | Alias for `fontFamily` |
+| **fw** | `CSSProperties["fontWeight"]` | `—` | Alias for `fontWeight` |
+| **background** | `keyof ColorTokens \| CSSProperties["background"]` | `—` | Background of the box, a color token name or any CSS value `background` |
+| **bg** | `keyof ColorTokens \| CSSProperties["background"]` | `—` | Alias for `background` |
 | **color** | `keyof ColorTokens \| CssColor` | `—` | Text color, a color token name or any CSS color `color` |
-| **borderRadius** | `keyof BorderRadiusTokens \| CssBorderRadiusValue` | `—` | Border radii for all the corners `border-radius` |
-| **borderRadiusTopLeft** | `keyof BorderRadiusTokens \| CssBorderCornerRadiusValue` | `—` | Border radii for top-left corners `border-radius-top-left` |
-| **borderRadiusTopRight** | `keyof BorderRadiusTokens \| CssBorderCornerRadiusValue` | `—` | Border radii for top-right corners `border-radius-top-right` |
-| **borderRadiusBottomRight** | `\| keyof BorderRadiusTokens \| CssBorderCornerRadiusValue` | `—` | Border radii for bottom-right corners `border-radius-bottom-right` |
-| **borderRadiusBottomLeft** | `\| keyof BorderRadiusTokens \| CssBorderCornerRadiusValue` | `—` | Border radii for bottom-left corners `border-radius-bottom-left` |
-| **br** | `keyof BorderRadiusTokens \| CssBorderRadiusValue` | `—` | Alias for `borderRadius` |
-| **brtl** | `keyof BorderRadiusTokens \| CssBorderCornerRadiusValue` | `—` | Alias for `borderRadiusTopLeft` |
-| **brtr** | `keyof BorderRadiusTokens \| CssBorderCornerRadiusValue` | `—` | Alias for `borderRadiusTopRight` |
-| **brbr** | `keyof BorderRadiusTokens \| CssBorderCornerRadiusValue` | `—` | Alias for `borderRadiusBottomRight` |
-| **brbl** | `keyof BorderRadiusTokens \| CssBorderCornerRadiusValue` | `—` | Alias for `borderRadiusBottomLeft` |
-| **gap** | `CssGapValue` | `—` | Space between rows and columns, one or two values `gap` |
-| **rowGap** | `CssSpace` | `—` | Space between rows `row-gap` |
-| **columnGap** | `CssSpace` | `—` | Space between columns `column-gap` |
-| **g** | `CssGapValue` | `—` | Alias for `gap` |
-| **gy** | `CssSpace` | `—` | Alias for `columnGap`, the vertical gap |
-| **gx** | `CssSpace` | `—` | Alias for `rowGap`, the horizontal gap |
-| **margin** | `CssMarginValue` | `—` | Space outside all four sides, one to four values `margin` |
-| **marginBlock** | `CssMarginValue` | `—` | Space outside the block axis, top and bottom `margin-block` |
-| **marginInline** | `CssMarginValue` | `—` | Space outside the inline axis, left and right `margin-inline` |
-| **marginTop** | `CssMarginSpace \| CssWideKeyword` | `—` | Space outside the top edge `margin-top` |
-| **marginLeft** | `CssMarginSpace \| CssWideKeyword` | `—` | Space outside the left edge `margin-left` |
-| **marginBottom** | `CssMarginSpace \| CssWideKeyword` | `—` | Space outside the bottom edge `margin-bottom` |
-| **marginRight** | `CssMarginSpace \| CssWideKeyword` | `—` | Space outside the right edge `margin-right` |
-| **m** | `CssMarginValue` | `—` | Alias for `margin` |
-| **my** | `CssMarginValue` | `—` | Alias for `marginBlock`, the vertical margin |
-| **mx** | `CssMarginValue` | `—` | Alias for `marginInline`, the horizontal margin |
-| **mt** | `CssMarginSpace \| CssWideKeyword` | `—` | Alias for `marginTop` |
-| **ml** | `CssMarginSpace \| CssWideKeyword` | `—` | Alias for `marginLeft` |
-| **mb** | `CssMarginSpace \| CssWideKeyword` | `—` | Alias for `marginBottom` |
-| **mr** | `CssMarginSpace \| CssWideKeyword` | `—` | Alias for `marginRight` |
-| **padding** | `CssPaddingValue` | `—` | Space inside all four sides, one to four values `padding` |
-| **paddingBlock** | `CssPaddingValue` | `—` | Space inside the block axis, top and bottom `padding-block` |
-| **paddingInline** | `CssPaddingValue` | `—` | Space inside the inline axis, left and right `padding-inline` |
-| **paddingTop** | `CssSpace \| CssWideKeyword` | `—` | Space inside the top edge `padding-top` |
-| **paddingLeft** | `CssSpace \| CssWideKeyword` | `—` | Space inside the left edge `padding-left` |
-| **paddingBottom** | `CssSpace \| CssWideKeyword` | `—` | Space inside the bottom edge `padding-bottom` |
-| **paddingRight** | `CssSpace \| CssWideKeyword` | `—` | Space inside the right edge `padding-right` |
-| **p** | `CssPaddingValue` | `—` | Alias for `padding` |
-| **py** | `CssPaddingValue` | `—` | Alias for `paddingBlock`, the vertical padding |
-| **px** | `CssPaddingValue` | `—` | Alias for `paddingInline`, the horizontal padding |
-| **pt** | `CssSpace \| CssWideKeyword` | `—` | Alias for `paddingTop` |
-| **pl** | `CssSpace \| CssWideKeyword` | `—` | Alias for `paddingLeft` |
-| **pb** | `CssSpace \| CssWideKeyword` | `—` | Alias for `paddingBottom` |
-| **pr** | `CssSpace \| CssWideKeyword` | `—` | Alias for `paddingRight` |
+| **borderRadius** | `keyof BorderRadiusTokens \| CSSProperties["borderRadius"]` | `—` | Border radii for all the corners `border-radius` |
+| **borderRadiusTopLeft** | `\| keyof BorderRadiusTokens \| CSSProperties["borderTopLeftRadius"]` | `—` | Border radii for top-left corners `border-radius-top-left` |
+| **borderRadiusTopRight** | `\| keyof BorderRadiusTokens \| CSSProperties["borderTopRightRadius"]` | `—` | Border radii for top-right corners `border-radius-top-right` |
+| **borderRadiusBottomRight** | `\| keyof BorderRadiusTokens \| CSSProperties["borderBottomRightRadius"]` | `—` | Border radii for bottom-right corners `border-radius-bottom-right` |
+| **borderRadiusBottomLeft** | `\| keyof BorderRadiusTokens \| CSSProperties["borderBottomLeftRadius"]` | `—` | Border radii for bottom-left corners `border-radius-bottom-left` |
+| **br** | `keyof BorderRadiusTokens \| CSSProperties["borderRadius"]` | `—` | Alias for `borderRadius` |
+| **brtl** | `keyof BorderRadiusTokens \| CSSProperties["borderTopLeftRadius"]` | `—` | Alias for `borderRadiusTopLeft` |
+| **brtr** | `keyof BorderRadiusTokens \| CSSProperties["borderTopRightRadius"]` | `—` | Alias for `borderRadiusTopRight` |
+| **brbr** | `keyof BorderRadiusTokens \| CSSProperties["borderBottomRightRadius"]` | `—` | Alias for `borderRadiusBottomRight` |
+| **brbl** | `keyof BorderRadiusTokens \| CSSProperties["borderBottomLeftRadius"]` | `—` | Alias for `borderRadiusBottomLeft` |
+| **gap** | `CSSProperties["gap"]` | `—` | Space between rows and columns, one or two values `gap` |
+| **rowGap** | `CSSProperties["rowGap"]` | `—` | Space between rows `row-gap` |
+| **columnGap** | `CSSProperties["columnGap"]` | `—` | Space between columns `column-gap` |
+| **g** | `CSSProperties["gap"]` | `—` | Alias for `gap` |
+| **gy** | `CSSProperties["rowGap"]` | `—` | Alias for `columnGap`, the vertical gap |
+| **gx** | `CSSProperties["columnGap"]` | `—` | Alias for `rowGap`, the horizontal gap |
+| **margin** | `GapToken \| CSSProperties["margin"]` | `—` | Space outside all four sides, one to four values `margin` |
+| **marginBlock** | `GapToken \| CSSProperties["marginBlock"]` | `—` | Space outside the block axis, top and bottom `margin-block` |
+| **marginInline** | `GapToken \| CSSProperties["marginInline"]` | `—` | Space outside the inline axis, left and right `margin-inline` |
+| **marginTop** | `GapToken \| CSSProperties["marginTop"]` | `—` | Space outside the top edge `margin-top` |
+| **marginLeft** | `GapToken \| CSSProperties["marginLeft"]` | `—` | Space outside the left edge `margin-left` |
+| **marginBottom** | `GapToken \| CSSProperties["marginBottom"]` | `—` | Space outside the bottom edge `margin-bottom` |
+| **marginRight** | `GapToken \| CSSProperties["marginRight"]` | `—` | Space outside the right edge `margin-right` |
+| **m** | `GapToken \| CSSProperties["margin"]` | `—` | Alias for `margin` |
+| **my** | `GapToken \| CSSProperties["marginBlock"]` | `—` | Alias for `marginBlock`, the vertical margin |
+| **mx** | `GapToken \| CSSProperties["marginInline"]` | `—` | Alias for `marginInline`, the horizontal margin |
+| **mt** | `GapToken \| CSSProperties["marginTop"]` | `—` | Alias for `marginTop` |
+| **ml** | `GapToken \| CSSProperties["marginLeft"]` | `—` | Alias for `marginLeft` |
+| **mb** | `GapToken \| CSSProperties["marginBottom"]` | `—` | Alias for `marginBottom` |
+| **mr** | `GapToken \| CSSProperties["marginRight"]` | `—` | Alias for `marginRight` |
+| **padding** | `GapToken \| CSSProperties["padding"]` | `—` | Space inside all four sides, one to four values `padding` |
+| **paddingBlock** | `GapToken \| CSSProperties["paddingBlock"]` | `—` | Space inside the block axis, top and bottom `padding-block` |
+| **paddingInline** | `GapToken \| CSSProperties["paddingInline"]` | `—` | Space inside the inline axis, left and right `padding-inline` |
+| **paddingTop** | `GapToken \| CSSProperties["paddingTop"]` | `—` | Space inside the top edge `padding-top` |
+| **paddingLeft** | `GapToken \| CSSProperties["paddingLeft"]` | `—` | Space inside the left edge `padding-left` |
+| **paddingBottom** | `GapToken \| CSSProperties["paddingBottom"]` | `—` | Space inside the bottom edge `padding-bottom` |
+| **paddingRight** | `GapToken \| CSSProperties["paddingRight"]` | `—` | Space inside the right edge `padding-right` |
+| **p** | `GapToken \| CSSProperties["padding"]` | `—` | Alias for `padding` |
+| **py** | `GapToken \| CSSProperties["paddingBlock"]` | `—` | Alias for `paddingBlock`, the vertical padding |
+| **px** | `GapToken \| CSSProperties["paddingInline"]` | `—` | Alias for `paddingInline`, the horizontal padding |
+| **pt** | `GapToken \| CSSProperties["paddingTop"]` | `—` | Alias for `paddingTop` |
+| **pl** | `GapToken \| CSSProperties["paddingLeft"]` | `—` | Alias for `paddingLeft` |
+| **pb** | `GapToken \| CSSProperties["paddingBottom"]` | `—` | Alias for `paddingBottom` |
+| **pr** | `GapToken \| CSSProperties["paddingRight"]` | `—` | Alias for `paddingRight` |

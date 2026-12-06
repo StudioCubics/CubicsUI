@@ -1,5 +1,4 @@
 import type { CssColor, CssLength } from "@cubicsui/types";
-import { GAP_STEPS } from "./GlobalCssVars.utils";
 export interface BorderRadiusTokens {
   /** Smallest border radius */
   xs: CssLength;
@@ -14,8 +13,24 @@ export interface BorderRadiusTokens {
   /** When the element has to be pill shaped */
   pill: CssLength;
 }
-
-export type GapTokens = Record<(typeof GAP_STEPS)[number], CssLength>;
+export type BorderRadiusToken = keyof BorderRadiusTokens;
+export type GapToken =
+  | 1
+  | 2
+  | 3
+  | 4
+  | 5
+  | 6
+  | 7
+  | 8
+  | 10
+  | 12
+  | 14
+  | 16
+  | 20
+  | 24
+  | 32;
+export type GapTokens = Record<GapToken, CssLength>;
 
 export interface FontFamilyTokens {
   /** Font family for headers */
@@ -25,34 +40,8 @@ export interface FontFamilyTokens {
   /** Font family for code */
   c?: string;
 }
-export interface FontSizeResponsiveTokens {
-  /** Responsive size meant to use for image captions and other minute texts */
-  caption: CssLength;
-  /** Responsive size meant for code blocks */
-  code: CssLength;
-  /** Responsive size smaller than body, meant for supporting body text */
-  body2: CssLength;
-  /** Responsive size meant for regular body text */
-  body: CssLength;
-  /** Responsive size meant for subtitles */
-  subtitle: CssLength;
-  /** Responsive size for h6 headings */
-  h6: CssLength;
-  /** Responsive size for h5 headings */
-  h5: CssLength;
-  /** Responsive size for h4 headings */
-  h4: CssLength;
-  /** Responsive size for h3 headings */
-  h3: CssLength;
-  /** Responsive size for h2 headings (20 → 30) */
-  h2: CssLength;
-  /** Responsive size for h1 headings (24 → 36) */
-  h1: CssLength;
-  /** Responsive size for display headings, larger than h1 */
-  display: CssLength;
-  /** Responsive size for the largest headline, larger than display */
-  hero: CssLength;
-}
+export type FontFamilyToken = keyof FontFamilyTokens;
+
 export interface FontSizeStaticTokens {
   /** Fixed font size (0.75rem) */
   xs: CssLength;
@@ -81,7 +70,40 @@ export interface FontSizeStaticTokens {
   /** Fixed font size (8rem) */
   xl9: CssLength;
 }
-export type FontSizeTokens = FontSizeResponsiveTokens & FontSizeStaticTokens;
+export type FontSizeStaticToken = keyof FontSizeStaticTokens;
+export interface FontSizeResponsiveTokens {
+  /** Responsive size meant to use for image captions and other minute texts */
+  caption: CssLength;
+  /** Responsive size meant for code blocks */
+  code: CssLength;
+  /** Responsive size smaller than body, meant for supporting body text */
+  body2: CssLength;
+  /** Responsive size meant for regular body text */
+  body: CssLength;
+  /** Responsive size meant for subtitles */
+  subtitle: CssLength;
+  /** Responsive size for h6 headings */
+  h6: CssLength;
+  /** Responsive size for h5 headings */
+  h5: CssLength;
+  /** Responsive size for h4 headings */
+  h4: CssLength;
+  /** Responsive size for h3 headings */
+  h3: CssLength;
+  /** Responsive size for h2 headings (20 → 30) */
+  h2: CssLength;
+  /** Responsive size for h1 headings (24 → 36) */
+  h1: CssLength;
+  /** Responsive size for display headings, larger than h1 */
+  display: CssLength;
+  /** Responsive size for the largest headline, larger than display */
+  hero: CssLength;
+}
+export type FontSizeResponsiveToken = keyof FontSizeResponsiveTokens;
+
+export interface FontSizeTokens
+  extends FontSizeResponsiveTokens, FontSizeStaticTokens {}
+export type FontSizeToken = keyof FontSizeTokens;
 export interface LineHeightTokens {
   /** Line height of 1 */
   none: number;
@@ -212,6 +234,8 @@ export interface ColorTokens {
   /** Color for focus rings */
   focus: CssColor;
 }
+export type ColorToken = keyof ColorTokens;
+
 export interface GlobalCssVars {
   /** Theme colors, values change with the active theme and contrast mode */
   color: ColorTokens;

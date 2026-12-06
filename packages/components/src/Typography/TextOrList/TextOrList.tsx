@@ -1,5 +1,5 @@
 import type { UnionElementComponentType } from "@cubicsui/types";
-import type { ElementType } from "react";
+import type { ElementType, HTMLAttributes } from "react";
 import type {
   TextOrListBaseProps,
   TextOrListDefaultElements,
@@ -9,11 +9,12 @@ import type {
 function TextOrListBase<C extends ElementType = TextOrListDefaultElements>(
   props: TextOrListProps<C>,
 ) {
-  const { text, ...rest } = props as TextOrListProps<TextOrListDefaultElements>;
+  const { text, ...rest } = props as unknown as TextOrListBaseProps &
+    HTMLAttributes<HTMLElement>;
   const t = text?.length === 1 ? text[0] : text;
   if (!t?.length) return null;
   const isString = typeof t === "string";
-  const Component = (isString ? "p" : "ul") as ElementType;
+  const Component = isString ? "p" : "ul";
   return (
     <Component {...rest}>
       {isString

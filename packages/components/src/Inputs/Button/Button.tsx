@@ -29,7 +29,7 @@ function ButtonBase<C extends ElementType = "button">(
     ...restProps
   } = useDefaultProps(Button, props);
   const slotProps: NonNullable<ButtonBaseProps["slotProps"]> = _slotProps ?? {};
-  const Component = (as || "button") as ElementType;
+  const Component = (as || "button") as "button";
   const { rippleElements, createRipple } = useRipple(slotProps.ripple);
 
   const componentProps = {

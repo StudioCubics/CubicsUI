@@ -1,6 +1,5 @@
 export * from "./AnchorLike/AnchorLike";
 export * from "./CssTypes/CssTypes";
-export * from "./CssValues/CssValues";
 export * from "./DataTree/DataTree";
 export * from "./Geometry/Geometry";
 export * from "./HtmlTypes/HtmlTypes";

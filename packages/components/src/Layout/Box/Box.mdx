@@ -26,22 +26,33 @@ description: "A Box component with spacing properties as props"
 
 Props are applied as inline styles. 
 
+<auto-sandcube src="./examples/usage" title="Usage"/>
+
+## Tokens
+
+Some props accept a token name instead of a CSS value. The name is converted to the matching CSS variable. Any other value passes through as written.
+
+| Props                              | Token names                                          | Output                      |
+| ---- | ---- | ---- |
+| `color`, `background` / `bg`       | Any key of `ColorTokens`, e.g. `primaryContainer`    | `var(--color-primary-container)` |
+| `borderRadius` / `br` and corners  | `xs`, `sm`, `md`, `lg`, `xl`, `pill`                 | `var(--br-md)`              |
+| `fontSize` / `fs`                  | Static (`xs` to `xl9`) and responsive (`body`, `h1`, `hero`, ...) | `var(--fs-h1)` |
+| `fontFamily` / `ff`                | `h`, `p`, `c`                                        | `var(--font-h)`             |
+
 > [!NOTE]
 > Numbers that match a declared gap step become `var(--gap-n)` for spacing props like margin padding and gap and their aliases, any other number becomes `px`. 
 
-<auto-sandcube src="./examples/usage" title="Usage"/>
 
 ## Shorthands
 
 Every property has a full name and an alias. The full name wins if both are set.
 
-<auto-sandcube src="./examples/shorthands" title="Shorthands"/>
-
-## Multiple values
-
-Use strings for CSS shorthand values. Bare numbers inside a string are normalized, everything else passes through.
-
-<auto-sandcube src="./examples/multipleValues" title="Multiple Values"/>
+```tsx
+{/* Full name takes priority over the alias: padding is used */}
+<Box bg={"secondary"} padding={4} p={8}>
+  Content
+</Box>
+```
 
 
 ## Negative values
@@ -55,22 +66,7 @@ Negative numbers that match a gap step are negated.
 
 Use `gap`, `gx` and `gy` when the box is a flex or grid container.
 
-> [!NOTE]
-> Numbers that match a declared gap step become `var(--gap-n)` for spacing props like margin padding and gap and their aliases, any other number becomes `px`. 
-
 <auto-sandcube src="./examples/gap" title="Gap"/>
-
-
-## Tokens
-
-Some props accept a token name instead of a CSS value. The name is converted to the matching CSS variable. Any other value passes through as written.
-
-| Props                              | Token names                                          | Output                      |
-| ---------------------------------- | ---------------------------------------------------- | --------------------------- |
-| `color`, `background` / `bg`       | Any key of `ColorTokens`, e.g. `primaryContainer`    | `var(--color-primary-container)` |
-| `borderRadius` / `br` and corners  | `xs`, `sm`, `md`, `lg`, `xl`, `pill`                 | `var(--br-md)`              |
-| `fontSize` / `fs`                  | Static (`xs` to `xl9`) and responsive (`body`, `h1`, `hero`, ...) | `var(--fs-h1)` |
-| `fontFamily` / `ff`                | `h`, `p`, `c`                                        | `var(--font-h)`             |
 
 
 ## Color and background

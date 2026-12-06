@@ -19,7 +19,8 @@ export type CssSteppedValueFunction =
 
 /** Trigonometric functions: `sin()`, `cos()`, `tan()`, `asin()`, `acos()`, `atan()`, `atan2()` */
 export type CssTrigonometricFunction =
-  `${"" | "a"}${"sin" | "cos" | "tan"}(${string})` | `atan2(${string})`;
+  | `${"" | "a"}${"sin" | "cos" | "tan"}(${string})`
+  | `atan2(${string})`;
 
 /** Exponential functions: `pow()`, `sqrt()`, `hypot()`, `log()`, `exp()` */
 export type CssExponentialFunction =
@@ -99,7 +100,6 @@ export type CssFontRelativeLengthUnits =
 
 /** Units relative to the root element's font (`rem`, `rch`, `rlh`, ...) */
 export type CssRootFontRelativeLengthUnits = `r${CssFontRelativeLengthUnits}`;
-
 
 /** Units relative to the viewport (`vh`, `vw`, `vmin`, ...) */
 export type CssViewportRelativeLengthUnits =

@@ -1,85 +1,63 @@
-import type {
-  CssBackgroundValue,
-  CssBorderCornerRadiusValue,
-  CssBorderRadiusValue,
-  CssColor,
-  CssFontFamilyValue,
-  CssFontSizeValue,
-  CssFontWeightValue,
-  CssGapValue,
-  CssMarginSpace,
-  CssMarginValue,
-  CssMaxSizeValue,
-  CssPaddingValue,
-  CssSizeValue,
-  CssSpace,
-  CssWideKeyword,
-  PolymorphicComponentProps,
-} from "@cubicsui/types";
-import type { ElementType } from "react";
+import type { CssColor, PolymorphicComponentProps } from "@cubicsui/types";
+import type { CSSProperties, ElementType } from "react";
 import type {
   BorderRadiusTokens,
   ColorTokens,
   FontFamilyTokens,
-  FontSizeResponsiveTokens,
-  FontSizeStaticTokens,
+  FontSizeToken,
+  GapToken,
 } from "../../Globals/GlobalCssVars/GlobalCssVars.types";
+
 /** Props that control the size of the box */
 export type SizeStyleProps = {
   /** Minimum width, numbers are `px` `min-width` */
-  minWidth?: CssSizeValue;
+  minWidth?: CSSProperties["minWidth"];
   /** Width, numbers are `px` `width` */
-  width?: CssSizeValue;
+  width?: CSSProperties["width"];
   /** Maximum width, numbers are `px` `max-width` */
-  maxWidth?: CssMaxSizeValue;
+  maxWidth?: CSSProperties["maxWidth"];
   /** Minimum height, numbers are `px` `min-height` */
-  minHeight?: CssSizeValue;
+  minHeight?: CSSProperties["minHeight"];
   /** Height, numbers are `px` `height` */
-  height?: CssSizeValue;
+  height?: CSSProperties["height"];
   /** Maximum height, numbers are `px` `max-height` */
-  maxHeight?: CssMaxSizeValue;
+  maxHeight?: CSSProperties["maxHeight"];
 
   /** Alias for `minWidth` */
-  minw?: CssSizeValue;
+  minw?: CSSProperties["minWidth"];
   /** Alias for `width` */
-  w?: CssSizeValue;
+  w?: CSSProperties["width"];
   /** Alias for `maxWidth` */
-  maxw?: CssMaxSizeValue;
+  maxw?: CSSProperties["maxWidth"];
   /** Alias for `minHeight` */
-  minh?: CssSizeValue;
+  minh?: CSSProperties["minHeight"];
   /** Alias for `height` */
-  h?: CssSizeValue;
+  h?: CSSProperties["height"];
   /** Alias for `maxHeight` */
-  maxh?: CssMaxSizeValue;
+  maxh?: CSSProperties["maxHeight"];
 };
 
 /** Props that control the font of the box */
 export type FontStyleProps = {
   /** Font size, a font size token name or any CSS value, numbers are `px` `font-size` */
-  fontSize?:
-    | keyof FontSizeStaticTokens
-    | keyof FontSizeResponsiveTokens
-    | CssFontSizeValue;
+  fontSize?: FontSizeToken | CSSProperties["fontSize"];
   /** Font family, a font family token name or any CSS value `font-family` */
-  fontFamily?: keyof FontFamilyTokens | CssFontFamilyValue;
+  fontFamily?: keyof FontFamilyTokens | CSSProperties["fontFamily"];
   /** Font weight `font-weight` */
-  fontWeight?: CssFontWeightValue;
+  fontWeight?: CSSProperties["fontWeight"];
   /** Alias for `fontSize` */
-  fs?:
-    | keyof FontSizeStaticTokens
-    | keyof FontSizeResponsiveTokens
-    | CssFontSizeValue;
+  fs?: FontSizeToken | CSSProperties["fontSize"];
   /** Alias for `fontFamily` */
-  ff?: keyof FontFamilyTokens | CssFontFamilyValue;
+  ff?: keyof FontFamilyTokens | CSSProperties["fontFamily"];
   /** Alias for `fontWeight` */
-  fw?: CssFontWeightValue;
+  fw?: CSSProperties["fontWeight"];
 };
 /** Props that control the background of the box*/
 export type BackgroundStyleProps = {
   /** Background of the box, a color token name or any CSS value `background` */
-  background?: keyof ColorTokens | CssBackgroundValue;
+  background?: keyof ColorTokens | CSSProperties["background"];
   /** Alias for `background` */
-  bg?: keyof ColorTokens | CssBackgroundValue;
+  bg?: keyof ColorTokens | CSSProperties["background"];
 };
 
 /** Props that control the text color of the box*/
@@ -91,112 +69,116 @@ export type ColorStyleProps = {
 /** Props that control the border radius of the box*/
 export type BorderRadiiStyleProps = {
   /** Border radii for all the corners `border-radius` */
-  borderRadius?: keyof BorderRadiusTokens | CssBorderRadiusValue;
+  borderRadius?: keyof BorderRadiusTokens | CSSProperties["borderRadius"];
   /** Border radii for top-left corners `border-radius-top-left` */
-  borderRadiusTopLeft?: keyof BorderRadiusTokens | CssBorderCornerRadiusValue;
+  borderRadiusTopLeft?:
+    | keyof BorderRadiusTokens
+    | CSSProperties["borderTopLeftRadius"];
   /** Border radii for top-right corners `border-radius-top-right` */
-  borderRadiusTopRight?: keyof BorderRadiusTokens | CssBorderCornerRadiusValue;
+  borderRadiusTopRight?:
+    | keyof BorderRadiusTokens
+    | CSSProperties["borderTopRightRadius"];
   /** Border radii for bottom-right corners `border-radius-bottom-right` */
   borderRadiusBottomRight?:
     | keyof BorderRadiusTokens
-    | CssBorderCornerRadiusValue;
+    | CSSProperties["borderBottomRightRadius"];
   /** Border radii for bottom-left corners `border-radius-bottom-left` */
   borderRadiusBottomLeft?:
     | keyof BorderRadiusTokens
-    | CssBorderCornerRadiusValue;
+    | CSSProperties["borderBottomLeftRadius"];
 
   /** Alias for `borderRadius` */
-  br?: keyof BorderRadiusTokens | CssBorderRadiusValue;
+  br?: keyof BorderRadiusTokens | CSSProperties["borderRadius"];
   /** Alias for `borderRadiusTopLeft` */
-  brtl?: keyof BorderRadiusTokens | CssBorderCornerRadiusValue;
+  brtl?: keyof BorderRadiusTokens | CSSProperties["borderTopLeftRadius"];
   /** Alias for `borderRadiusTopRight` */
-  brtr?: keyof BorderRadiusTokens | CssBorderCornerRadiusValue;
+  brtr?: keyof BorderRadiusTokens | CSSProperties["borderTopRightRadius"];
   /** Alias for `borderRadiusBottomRight` */
-  brbr?: keyof BorderRadiusTokens | CssBorderCornerRadiusValue;
+  brbr?: keyof BorderRadiusTokens | CSSProperties["borderBottomRightRadius"];
   /** Alias for `borderRadiusBottomLeft` */
-  brbl?: keyof BorderRadiusTokens | CssBorderCornerRadiusValue;
+  brbl?: keyof BorderRadiusTokens | CSSProperties["borderBottomLeftRadius"];
 };
 
 /** Props that control the space between child items `gap`, `row-gap`, `column-gap`*/
 export type GapStyleProps = {
   /** Space between rows and columns, one or two values `gap`*/
-  gap?: CssGapValue;
+  gap?: CSSProperties["gap"];
   /** Space between rows `row-gap`*/
-  rowGap?: CssSpace;
+  rowGap?: CSSProperties["rowGap"];
   /** Space between columns `column-gap`*/
-  columnGap?: CssSpace;
+  columnGap?: CSSProperties["columnGap"];
   /** Alias for `gap` */
-  g?: CssGapValue;
+  g?: CSSProperties["gap"];
   /** Alias for `columnGap`, the vertical gap */
-  gy?: CssSpace;
+  gy?: CSSProperties["rowGap"];
   /** Alias for `rowGap`, the horizontal gap */
-  gx?: CssSpace;
+  gx?: CSSProperties["columnGap"];
 };
 
 /** Props that control the space outside the element `margin`*/
 export type MarginStyleProps = {
   /** Space outside all four sides, one to four values `margin`*/
-  margin?: CssMarginValue;
+  margin?: GapToken | CSSProperties["margin"];
   /** Space outside the block axis, top and bottom `margin-block`*/
-  marginBlock?: CssMarginValue;
+  marginBlock?: GapToken | CSSProperties["marginBlock"];
   /** Space outside the inline axis, left and right `margin-inline`*/
-  marginInline?: CssMarginValue;
+  marginInline?: GapToken | CSSProperties["marginInline"];
   /** Space outside the top edge `margin-top`*/
-  marginTop?: CssMarginSpace | CssWideKeyword;
+  marginTop?: GapToken | CSSProperties["marginTop"];
   /** Space outside the left edge `margin-left`*/
-  marginLeft?: CssMarginSpace | CssWideKeyword;
+  marginLeft?: GapToken | CSSProperties["marginLeft"];
   /** Space outside the bottom edge `margin-bottom`*/
-  marginBottom?: CssMarginSpace | CssWideKeyword;
+  marginBottom?: GapToken | CSSProperties["marginBottom"];
   /** Space outside the right edge `margin-right`*/
-  marginRight?: CssMarginSpace | CssWideKeyword;
+  marginRight?: GapToken | CSSProperties["marginRight"];
 
   /** Alias for `margin` */
-  m?: CssMarginValue;
+  m?: GapToken | CSSProperties["margin"];
   /** Alias for `marginBlock`, the vertical margin */
-  my?: CssMarginValue;
+  my?: GapToken | CSSProperties["marginBlock"];
   /** Alias for `marginInline`, the horizontal margin */
-  mx?: CssMarginValue;
+  mx?: GapToken | CSSProperties["marginInline"];
   /** Alias for `marginTop` */
-  mt?: CssMarginSpace | CssWideKeyword;
+  mt?: GapToken | CSSProperties["marginTop"];
   /** Alias for `marginLeft` */
-  ml?: CssMarginSpace | CssWideKeyword;
+  ml?: GapToken | CSSProperties["marginLeft"];
   /** Alias for `marginBottom` */
-  mb?: CssMarginSpace | CssWideKeyword;
+  mb?: GapToken | CSSProperties["marginBottom"];
   /** Alias for `marginRight` */
-  mr?: CssMarginSpace | CssWideKeyword;
+  mr?: GapToken | CSSProperties["marginRight"];
 };
 
 /** Props that control the space inside the element `padding`*/
 export type PaddingStyleProps = {
   /** Space inside all four sides, one to four values `padding`*/
-  padding?: CssPaddingValue;
+  padding?: GapToken | CSSProperties["padding"];
   /** Space inside the block axis, top and bottom `padding-block`*/
-  paddingBlock?: CssPaddingValue;
+  paddingBlock?: GapToken | CSSProperties["paddingBlock"];
   /** Space inside the inline axis, left and right `padding-inline`*/
-  paddingInline?: CssPaddingValue;
+  paddingInline?: GapToken | CSSProperties["paddingInline"];
   /** Space inside the top edge `padding-top`*/
-  paddingTop?: CssSpace | CssWideKeyword;
+  paddingTop?: GapToken | CSSProperties["paddingTop"];
   /** Space inside the left edge `padding-left`*/
-  paddingLeft?: CssSpace | CssWideKeyword;
+  paddingLeft?: GapToken | CSSProperties["paddingLeft"];
   /** Space inside the bottom edge `padding-bottom`*/
-  paddingBottom?: CssSpace | CssWideKeyword;
+  paddingBottom?: GapToken | CSSProperties["paddingBottom"];
   /** Space inside the right edge `padding-right`*/
-  paddingRight?: CssSpace | CssWideKeyword;
+  paddingRight?: GapToken | CSSProperties["paddingRight"];
 
   /** Alias for `padding` */
-  p?: CssPaddingValue;
+  p?: GapToken | CSSProperties["padding"];
   /** Alias for `paddingBlock`, the vertical padding */
-  py?: CssPaddingValue;
+  py?: GapToken | CSSProperties["paddingBlock"];
   /** Alias for `paddingInline`, the horizontal padding */
-  px?: CssPaddingValue;
+  px?: GapToken | CSSProperties["paddingInline"];
   /** Alias for `paddingTop` */
-  pt?: CssSpace | CssWideKeyword;
+  pt?: GapToken | CSSProperties["paddingTop"];
   /** Alias for `paddingLeft` */
-  pl?: CssSpace | CssWideKeyword;
+  pl?: GapToken | CSSProperties["paddingLeft"];
   /** Alias for `paddingBottom` */
-  pb?: CssSpace | CssWideKeyword;
+  pb?: GapToken | CSSProperties["paddingBottom"];
   /** Alias for `paddingRight` */
-  pr?: CssSpace | CssWideKeyword;
+  pr?: GapToken | CSSProperties["paddingRight"];
 };
 
 export interface BoxBaseProps
