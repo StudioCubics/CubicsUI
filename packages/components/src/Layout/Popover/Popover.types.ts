@@ -1,15 +1,16 @@
 import type {
   AnchorLike,
+  Point2D,
   PolymorphicComponentProps,
   PositionString,
 } from "@cubicsui/types";
-import type { Position, SafePositionOptions } from "@cubicsui/utils";
+import type { SafePositionOptions } from "@cubicsui/utils";
 import type { ElementType, RefObject } from "react";
 
 export interface UsePopoverReturn {
   popoverRef: RefObject<HTMLDivElement | null>;
   uncontrolled: boolean;
-  position?: Position;
+  position?: Point2D;
   width?: number;
   mounted: boolean;
 }

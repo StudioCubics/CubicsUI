@@ -1,7 +1,8 @@
 "use client";
 
 import { useMounted } from "@cubicsui/hooks";
-import { calculateSafePosition, type Position } from "@cubicsui/utils";
+import type { Point2D } from "@cubicsui/types";
+import { calculateSafePosition } from "@cubicsui/utils";
 import { type ElementType, useLayoutEffect, useRef, useState } from "react";
 import type { PopoverProps, UsePopoverReturn } from "./Popover.types";
 
@@ -22,7 +23,7 @@ export function usePopover<C extends ElementType = "div">(
   // uncontrolled: popovertarget/commands drive it
   const uncontrolled = open === undefined;
   // controlled: position and anchor width calculated in JS relative to anchorEl
-  const [position, setPosition] = useState<Position>();
+  const [position, setPosition] = useState<Point2D>();
   const [width, setWidth] = useState<number>();
 
   // Show or hide using native API (re-runs once the node has mounted)

@@ -1,5 +1,6 @@
 import type {
   AnchorLike,
+  Point2D,
   PositionHorizontal,
   PositionString,
   PositionVertical,
@@ -21,10 +22,6 @@ export interface SafePositionOptions {
    * @default 0 */
   viewportPadding?: number;
 }
-export interface Position {
-  x: number;
-  y: number;
-}
 
 /**
  * Calculates safe position of an element within viewport relative to an anchor element
@@ -43,7 +40,7 @@ export function calculateSafePosition(
   element: HTMLElement | null,
   anchorElement: AnchorLike,
   options: SafePositionOptions = {},
-): Position {
+): Point2D {
   const {
     positionArea = "bottom center",
     offset = 0,
