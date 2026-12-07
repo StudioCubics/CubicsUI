@@ -87,7 +87,10 @@ export const componentsMeta: ListItemProps<Route>[] = [
       {
         children: "Dialog",
         href: "/components/dialog",
-        icon: "🚧",
+      },
+      {
+        children: "Fab",
+        href: "/components/fab",
       },
       {
         children: "PageBody",

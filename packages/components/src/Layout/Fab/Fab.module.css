@@ -1,0 +1,33 @@
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: var(--zi-modal);
+  pointer-events: none;
+}
+
+.corner {
+  position: absolute;
+  pointer-events: auto;
+  padding: calc(var(--gap-4) * var(--gr)) var(--gap-4);
+}
+
+.slot {
+  display: flex;
+  flex-direction: row;
+  gap: var(--gap);
+  padding: var(--gap);
+}
+
+.corner[data-position^="top"] {
+  top: 0;
+}
+.corner[data-position^="bottom"] {
+  bottom: 0;
+}
+
+.corner[data-position$="left"] {
+  left: 0;
+}
+.corner[data-position$="right"] {
+  right: 0;
+}

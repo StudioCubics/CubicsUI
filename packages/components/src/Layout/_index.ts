@@ -7,6 +7,9 @@ export * from "./ContentFlow/ContentFlow.types";
 export * from "./Dialog/Dialog";
 export * from "./Dialog/Dialog.types";
 
+export * from "./Fab/Fab";
+export * from "./Fab/Fab.types";
+
 export * from "./Flex/Flex";
 export * from "./Flex/Flex.types";
 
