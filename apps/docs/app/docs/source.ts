@@ -11,8 +11,8 @@ export const mdxSource = mdxLoader({
     const mod = await import(`@/content/docs/${relPath}`);
     return mod.default;
   },
-  readMeta: async (metaPath) => {
-    const mod = await import(`@/content/docs/${metaPath}`);
+  readMeta: async (relPath) => {
+    const mod = await import(`@/content/docs/${relPath}`);
     return mod.default;
   },
 });

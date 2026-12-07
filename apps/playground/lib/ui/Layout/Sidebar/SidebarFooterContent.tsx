@@ -25,15 +25,6 @@ export function SidebarFooterContent() {
 
   return (
     <>
-      <ThemeToggle
-        variant={sidebarOpen ? "full" : "icon"}
-        slotProps={{
-          button: {
-            align: sidebarOpen ? "left" : "center",
-            fullWidth: sidebarOpen,
-          },
-        }}
-      />
       <Button
         popoverTarget="settings_popover"
         startIcon={sidebarOpen ? <SettingsIcon /> : undefined}
@@ -76,6 +67,10 @@ export function SidebarFooterContent() {
             >
               Pointer light
             </ListItem>
+            <ThemeToggle
+              variant={"full"}
+              slotProps={{ button: { fullWidth: true } }}
+            />
           </List>
         </Card>
       </Popover>
