@@ -1,4 +1,4 @@
-import type { PositionStringCorner } from "@cubicsui/types";
+import type { PositionStringEdge } from "@cubicsui/types";
 import { createRoot } from "react-dom/client";
 import styles from "./Fab.module.css";
 import type { FabCorner, FabHostState } from "./Fab.types";
@@ -16,30 +16,30 @@ export function subscribe(listener: () => void) {
 }
 
 export const getSlot = (
-  position: PositionStringCorner,
+  position: PositionStringEdge,
   containerId?: string,
 ): HTMLElement | null =>
   hosts.get(containerId ?? BODY_KEY)?.corners.get(position)?.slot ?? null;
 
 export const getServerSlot = () => null;
 
-function resolveRootContainer(containerId?: string) {
+function resolveRootContainer(containerId?: string): HTMLElement | null {
   if (!containerId) return document.body;
-  const container = document.getElementById(containerId);
-  if (!container) return document.body;
-  return container;
+  return document.getElementById(containerId);
 }
 
 export function acquireCorner(
-  position: PositionStringCorner,
+  position: PositionStringEdge,
   containerId?: string,
 ): void {
   const key = containerId ?? BODY_KEY;
   let host = hosts.get(key);
   if (!host) {
+    const container = resolveRootContainer(containerId);
+    if (!container) return; // not in the DOM yet, nothing is acquired
     const rootEl = document.createElement("div");
     rootEl.className = styles.root;
-    resolveRootContainer(containerId).append(rootEl);
+    container.append(rootEl);
     host = { rootEl, corners: new Map() };
     hosts.set(key, host);
   }
@@ -70,7 +70,7 @@ export function acquireCorner(
 }
 
 export function releaseCorner(
-  position: PositionStringCorner,
+  position: PositionStringEdge,
   containerId?: string,
 ): void {
   const key = containerId ?? BODY_KEY;

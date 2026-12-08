@@ -1,10 +1,13 @@
-import type { PositionStringCorner } from "@cubicsui/types";
+import type { PositionStringEdge } from "@cubicsui/types";
 import type { ReactNode } from "react";
 import type { Root } from "react-dom/client";
 
 export interface FabProps {
-  position?: PositionStringCorner;
+  /** The position of the fab */
+  position?: PositionStringEdge;
+  /** The children of the fab */
   children: ReactNode;
+  /** The id of the container will resolve to the document.body if nothing is passed! Make sure the container exists in the dom before the fab so the fab can target it. */
   containerId?: string;
 }
 export interface FabCorner {
@@ -15,5 +18,5 @@ export interface FabCorner {
 }
 export interface FabHostState {
   rootEl: HTMLElement;
-  corners: Map<PositionStringCorner, FabCorner>;
+  corners: Map<PositionStringEdge, FabCorner>;
 }

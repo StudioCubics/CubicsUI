@@ -23,7 +23,7 @@ export function Fab(props: FabProps): ReactElement | null {
   useEffect(() => {
     acquireCorner(position, containerId);
     return () => releaseCorner(position, containerId);
-  }, [position]);
+  }, [position, containerId]);
 
   return slot ? createPortal(children, slot) : null;
 }

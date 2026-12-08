@@ -24,10 +24,18 @@
 .corner[data-position^="bottom"] {
   bottom: 0;
 }
+.corner[data-position^="center"] {
+  top: 50%;
+  translate: 0 -50%;
+}
 
 .corner[data-position$="left"] {
   left: 0;
 }
 .corner[data-position$="right"] {
   right: 0;
+}
+.corner[data-position$="center"] {
+  left: 50%;
+  translate: -50% 0;
 }
