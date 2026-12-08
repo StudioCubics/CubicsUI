@@ -29,7 +29,12 @@ const combos: KbdKeys[] = [
 
 export default function Page() {
   return (
-    <PageLayout title={<code>{"<Kbd />"}</code>}>
+    <PageLayout
+      id={"Kbd-ExamplePage"}
+      title={<code>{"<Kbd />"}</code>}
+      persistScrollPosition
+      collapseHeaderOnScroll
+    >
       <h2>Usage</h2>
       <Kbd keys={["Ctrl", "C"]} />
 

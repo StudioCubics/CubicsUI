@@ -5,10 +5,10 @@ import { SamplePageLayout } from "./utils";
 export default function Page() {
   return (
     <PageLayout
-      id={"PageLayout"}
+      id={"PageLayout-ExamplePage"}
+      title={<code>{"<PageLayout/>"}</code>}
       persistScrollPosition
       collapseHeaderOnScroll
-      title={<code>{"<PageLayout/>"}</code>}
     >
       <h2>Sample</h2>
       <p>Card height is 700px and width is 100%</p>

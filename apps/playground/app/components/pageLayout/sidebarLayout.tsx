@@ -34,6 +34,7 @@ export function SidebarLayoutExample() {
         disableBodyPadding
       >
         <SidebarLayout
+          id={"SidebarLayoutExample"}
           side="right"
           closesTo="full"
           open={open}

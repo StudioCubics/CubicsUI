@@ -9,19 +9,23 @@ import {
   Select,
 } from "@cubicsui/components";
 import { XIcon } from "@cubicsui/icons";
-import type { PositionStringCorner } from "@cubicsui/types";
+import type { PositionStringEdge } from "@cubicsui/types";
 import { type ReactElement, useRef, useState } from "react";
 
-const CORNERS: PositionStringCorner[] = [
+const CORNERS: PositionStringEdge[] = [
   "top left",
   "top right",
   "bottom left",
   "bottom right",
+  "top center",
+  "bottom center",
+  "center left",
+  "center right",
 ];
 
 interface FabItem {
   id: number;
-  position?: PositionStringCorner;
+  position?: PositionStringEdge;
 }
 
 function Counter(props: { label: number }): ReactElement {
@@ -37,7 +41,7 @@ export default function Page(): ReactElement {
   const [items, setItems] = useState<FabItem[]>([]);
   const currId = useRef(0);
 
-  function add(position?: PositionStringCorner) {
+  function add(position?: PositionStringEdge) {
     const id = currId.current++;
     return setItems((prev) => [...prev, { id, position }]);
   }
@@ -46,7 +50,7 @@ export default function Page(): ReactElement {
     return setItems((prev) => prev.filter((i) => i.id !== id));
   }
 
-  function move(id: number, position?: PositionStringCorner) {
+  function move(id: number, position?: PositionStringEdge) {
     return setItems((prev) =>
       prev.map((i) => (i.id === id ? { ...i, position } : i)),
     );
@@ -76,6 +80,7 @@ export default function Page(): ReactElement {
         {items.map((item) => (
           <ListItem icon={`#${item.id}`} key={item.id}>
             <Select
+              size="sm"
               value={item.position ?? ""}
               onChange={(e) =>
                 move(

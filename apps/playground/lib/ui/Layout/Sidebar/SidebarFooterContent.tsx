@@ -14,7 +14,7 @@ import {
   useSidebarLayout,
 } from "@cubicsui/components";
 import { useMounted } from "@cubicsui/hooks";
-import { PointerLightIcon, SettingsIcon } from "@cubicsui/icons";
+import { ContrastIcon, PointerLightIcon, SettingsIcon } from "@cubicsui/icons";
 
 export function SidebarFooterContent() {
   const { mounted } = useMounted();
@@ -46,7 +46,13 @@ export function SidebarFooterContent() {
           style={{ margin: "var(--gap-5)" }}
         >
           <List>
+            <ThemeToggle
+              variant={"full"}
+              slotProps={{ button: { fullWidth: true, size: "sm" } }}
+            />
+            <ListItem type="separator" />
             <ListItem
+              icon={<ContrastIcon />}
               actions={
                 <Switch
                   checked={contrast}
@@ -67,10 +73,6 @@ export function SidebarFooterContent() {
             >
               Pointer light
             </ListItem>
-            <ThemeToggle
-              variant={"full"}
-              slotProps={{ button: { fullWidth: true } }}
-            />
           </List>
         </Card>
       </Popover>

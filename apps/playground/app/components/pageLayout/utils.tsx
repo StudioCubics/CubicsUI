@@ -54,10 +54,8 @@ export function SamplePageLayout(
       }
       {...props}
     >
-      <p>{lorem}</p>
-      <p>{lorem + lorem}</p>
-      <hr />
-      <p>{lorem}</p>
+      {" "}
+      <h2 id="SomeTitle">Some title</h2>
       <p className={"breakout secondary_bg"}>
         With <code>className="breakout"</code>
         <br />
@@ -68,8 +66,31 @@ export function SamplePageLayout(
         <br />
         {lorem}
       </p>
-
+      <p>{lorem}</p>
+      <h2>Some other title</h2>
+      <p>{lorem + lorem}</p>
+      <hr />
+      <h2>Some other other title</h2>
+      <h3>Some other other title 1</h3>
+      <p>{lorem}</p>
+      <h3>Some other other title 2</h3>
+      <p>{lorem}</p>
+      <div>
+        <h2>Inside title</h2>
+        <p>{lorem}</p>
+      </div>
+      <p className={"breakout secondary_bg"}>
+        With <code>className="breakout"</code>
+        <br />
+        {lorem}
+      </p>
+      <p className={"pageWidth primary_bg"}>
+        With <code>className="pageWidth"</code>
+        <br />
+        {lorem}
+      </p>
       <div className="column">
+        <h3>Inside title 2</h3>
         <p>
           A row with vertical <code>{"<hr/>"}</code>
         </p>
