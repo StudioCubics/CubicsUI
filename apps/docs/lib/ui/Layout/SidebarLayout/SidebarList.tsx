@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  Flex,
   List,
   ListItem,
   type ListItemProps,
@@ -23,7 +24,7 @@ export function SidebarList({ tree }: { tree: ListItemProps<Route>[] }) {
   if (!curr) router.replace("/");
 
   return (
-    <>
+    <Flex direction="column" gap={2}>
       <SearchPopover />
       {sidebarOpen && (
         <>
@@ -65,6 +66,6 @@ export function SidebarList({ tree }: { tree: ListItemProps<Route>[] }) {
           </List>
         </>
       )}
-    </>
+    </Flex>
   );
 }
