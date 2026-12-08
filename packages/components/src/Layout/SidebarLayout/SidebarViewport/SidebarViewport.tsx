@@ -3,7 +3,7 @@
 import { usePersistScrollPosition } from "@cubicsui/hooks";
 import type { PolymorphicComponentType } from "@cubicsui/types";
 import { cn, mergeRefs } from "@cubicsui/utils";
-import type { ElementType, ReactElement } from "react";
+import type { ReactElement } from "react";
 import { useSidebarLayout } from "../SidebarLayout";
 import type {
   SidebarViewportBaseProps,
@@ -26,7 +26,7 @@ function SidebarViewportBase(props: SidebarViewportProps): ReactElement {
     id: id ?? "",
     disabled: !persistScrollPosition,
   });
-  const Component = as || "div";
+  const Component = (as || "div") as "div";
   return (
     <Component
       {...rest}
@@ -50,5 +50,5 @@ SidebarViewportBase.displayName = "SidebarViewportBase";
 
 export const SidebarViewport = SidebarViewportBase as PolymorphicComponentType<
   SidebarViewportBaseProps,
-  ElementType
+  "div"
 >;

@@ -1,8 +1,4 @@
 .root {
-  display: flex;
-  flex-direction: column;
-}
-.header {
   height: fit-content;
   display: flex;
   align-items: center;
@@ -26,7 +22,7 @@
   }
 }
 .root[data-open="true"] {
-  & .header {
+  &:not(:empty) {
     flex-direction: row;
     padding-top: calc(var(--size) * 2);
     padding-left: var(--column-grid-size);
@@ -45,11 +41,11 @@
   }
 }
 .closesTo_full {
-  & :where(.header) {
+  & :where(.root) {
     padding: calc(var(--size));
   }
   &[data-open="false"] {
-    & .header {
+    & .root {
       position: relative;
       padding: 0;
     }
@@ -62,9 +58,7 @@
 }
 .root.side_right {
   &[data-open="true"] {
-    & .header {
-      flex-direction: row-reverse;
-    }
+    flex-direction: row-reverse;
   }
   &[data-open="false"] {
     &.closesTo_full {

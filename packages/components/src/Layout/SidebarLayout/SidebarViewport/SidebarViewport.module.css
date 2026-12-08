@@ -3,6 +3,7 @@
   overflow: auto;
   border-radius: var(--br);
   background: var(--bg);
+  will-change: width;
 }
 .removeBg {
   background: none;
