@@ -12,17 +12,17 @@ import {
 } from "./Fab.utils";
 
 export function Fab(props: FabProps): ReactElement | null {
-  const { position = "bottom right", children } = props;
+  const { position = "bottom right", containerId, children } = props;
 
   const slot = useSyncExternalStore(
     subscribe,
-    () => getSlot(position),
+    () => getSlot(position, containerId),
     getServerSlot,
   );
 
   useEffect(() => {
-    acquireCorner(position);
-    return () => releaseCorner(position);
+    acquireCorner(position, containerId);
+    return () => releaseCorner(position, containerId);
   }, [position]);
 
   return slot ? createPortal(children, slot) : null;
