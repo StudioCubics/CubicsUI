@@ -19,24 +19,23 @@
   position: relative; /* Relative because of ripple, dont remove orelse ripple wont work */
   max-width: fit-content;
   height: min-content;
-  border: none;
   background: var(--bg);
   color: var(--color);
+  border: none;
+  border-radius: var(--br);
   font-family: var(--ff);
   font-size: var(--fs);
   font-weight: bold;
   transition: all var(--transition-time) var(--transition-tf);
-  border-radius: var(--br);
 }
 /* Variant styles */
 .root.variant_contained {
   --color: var(--color-background);
   --bg: var(--color-on-background);
 }
-
 .root.variant_outlined {
   border: var(--border-width) solid
-    color-mix(in srgb, currentColor 30%, transparent);
+    color-mix(in srgb, var(--color) 30%, transparent);
   &:not(:disabled):hover {
     border-color: transparent;
   }
