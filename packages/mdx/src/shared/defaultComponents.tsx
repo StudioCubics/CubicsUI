@@ -1,4 +1,5 @@
 import { Table, TableCell } from "@cubicsui/components";
+import { cn } from "@cubicsui/utils";
 import type { MDXComponents } from "next-mdx-remote-client";
 import { Callout, CodeBlock, Sandcube, SandcubeFile } from "../client";
 
@@ -6,7 +7,9 @@ export const defaultComponents: MDXComponents = {
   pre: CodeBlock,
   td: (props) => <TableCell {...props} />,
   th: (props) => <TableCell as="th" {...props} />,
-  table: (props) => <Table {...props} />,
+  table: (props) => (
+    <Table className={cn(props.className, "breakout")} {...props} />
+  ),
   Sandcube,
   SandcubeFile,
   Callout,

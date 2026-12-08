@@ -39,10 +39,9 @@ export function SandcubeClient(props: SandcubeClientProps) {
     <SplitPanels
       minFirstSize={300}
       minSecondSize={300}
-      className={cn(className, styles.root, "codeblock")}
+      className={cn(className, styles.root, "breakout", "codeblock")}
       {...rest}
     >
-      <SandcubeRunner files={files} entry={entry} />
       <MonacoEditor
         id={title}
         disableBorderRadius
@@ -62,6 +61,7 @@ export function SandcubeClient(props: SandcubeClientProps) {
         }}
         tabsMgr={{ activeFile, visibleFiles, setActiveFile }}
       />
+      <SandcubeRunner files={files} entry={entry} />
     </SplitPanels>
   );
 }

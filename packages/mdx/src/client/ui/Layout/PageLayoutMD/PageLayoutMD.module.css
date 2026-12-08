@@ -4,51 +4,51 @@
 
   /* Headings: large space above, so sections separate clearly */
   & > :where(h1) {
-    margin-block: calc(var(--size) * 4); /* 64px */
+    margin-block: calc(var(--PageLayout-size) * 3);
   }
   & > :where(h2) {
-    margin-block: calc(var(--size) * 3); /* 48px */
+    margin-block: calc(var(--PageLayout-size) * 2);
   }
   & > :where(h3) {
-    margin-block: calc(var(--size) * 2); /* 32px */
+    margin-block: calc(var(--PageLayout-size) * 1.5);
   }
   & > :where(h4, h5, h6) {
-    margin-block: calc(var(--size) * 1.5); /* 24px */
+    margin-block: calc(var(--PageLayout-size) * 1.25);
   }
   & > :where(p) {
     line-height: var(--lh-relaxed);
   }
   /* Whatever follows a heading that isnt h1 or h2 sits close to it (must come after the heading rules) */
   & > :where(h3, h4, h5, h6) + :where(*) {
-    margin-block: calc(var(--size) * 0.75); /* 12px */
+    margin-block: calc(var(--PageLayout-size) * 0.75); /* 12px */
   }
 
   & > :where(hr) {
-    margin-block: calc(var(--size) * 3);
+    margin-block: calc(var(--PageLayout-size) * 1.5);
   }
 
   /* Lists: spacing between items only */
   & :where(li + li) {
-    margin-block: calc(var(--size) * 0.5); /* 8px */
+    margin-block: calc(var(--PageLayout-size) * 0.5); /* 8px */
   }
   & :where(li > ul, li > ol) {
-    margin-block: calc(var(--size) * 0.5);
+    margin-block: calc(var(--PageLayout-size) * 0.5);
   }
 
   & :where(ul, ol) {
-    padding-left: calc(var(--size) * 2);
+    padding-left: calc(var(--PageLayout-size) * 2);
   }
 
   /* Lists: spacing between items only, nested lists inherit the same rhythm */
   & :where(li + li) {
-    margin-block: calc(var(--size) * 0.75);
+    margin-block: calc(var(--PageLayout-size) * 0.75);
   }
   & :where(li > ul, li > ol) {
-    margin-block: calc(var(--size) * 0.75);
+    margin-block: calc(var(--PageLayout-size) * 0.75);
   }
 
   & > :where(blockquote) {
-    padding-left: calc(var(--size) * 1.75);
+    padding-left: calc(var(--PageLayout-size) * 1.75);
     border-left: 3px solid var(--border-color, currentColor);
     opacity: 0.85;
   }
@@ -78,8 +78,8 @@
     border-radius: var(--br);
   }
 
-  & :where(:global(.codeblock)) {
-    margin-block: calc(var(--size) * 4);
+  & :global(.codeblock) {
+    margin-block: calc(var(--PageLayout-size) * 2);
   }
 
   /* Must stay last: the page never starts with a gap */
