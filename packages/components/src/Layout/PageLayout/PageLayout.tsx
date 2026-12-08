@@ -35,13 +35,13 @@ function PageLayoutBase<C extends ElementType = "div">(
     slotProps = {},
     ...rest
   } = props as PageLayoutProps<"div">;
+  console.log(size, "size");
 
   const Component = (as || "div") as ElementType;
   const renderHeader = beforeHeader || afterHeader || title || desc || actions;
-  const HeaderWrapper =
-    !disableContentFlow && !disableHeaderContentFlow ? ContentFlow : "div";
-  const FooterWrapper =
-    !disableContentFlow && !disableFooterContentFlow ? ContentFlow : "div";
+  const isHeaderCF = !disableContentFlow && !disableHeaderContentFlow;
+  const isBodyCF = !disableContentFlow && !disableBodyContentFlow;
+  const isFooterCF = !disableContentFlow && !disableFooterContentFlow;
 
   return (
     <Component
@@ -52,14 +52,17 @@ function PageLayoutBase<C extends ElementType = "div">(
         collapseHeaderOnScroll && styles.collapseHeaderOnScroll,
         className,
       )}
+      data-size={size}
     >
       {renderHeader && (
-        <HeaderWrapper
+        <ContentFlow
           {...slotProps?.headerWrapper}
           className={cn(
             slotProps.headerWrapper?.className,
             styles.headerWrapper,
           )}
+          disableDefaultStyles={!isHeaderCF}
+          size={size}
         >
           {beforeHeader}
           <PageHeader
@@ -71,7 +74,7 @@ function PageLayoutBase<C extends ElementType = "div">(
             className={cn(slotProps.header?.className, "breakout")}
           />
           {afterHeader}
-        </HeaderWrapper>
+        </ContentFlow>
       )}
       {titleBar && (
         <div
@@ -86,25 +89,26 @@ function PageLayoutBase<C extends ElementType = "div">(
       ) : (
         <PageBody
           {...slotProps.body}
-          className={cn(
-            slotProps.body?.className,
-            collapseHeaderOnScroll && styles.scrollTimeline,
-          )}
-          disableContentFlow={disableContentFlow || disableBodyContentFlow}
+          id={`PageLayout-PageBody-${id}`}
+          className={cn(slotProps.body?.className)}
+          size={size}
+          disableDefaultStyles={!isBodyCF}
           disablePadding={disableBodyPadding}
-          id={`PageBody-${id}`}
+          scrollTimeline={collapseHeaderOnScroll}
           persistScrollPosition={persistScrollPosition}
         >
           {children}
         </PageBody>
       )}
       {footer && (
-        <FooterWrapper
+        <ContentFlow
           {...slotProps?.footer}
           className={cn(slotProps.footer?.className, styles.footer)}
+          disableDefaultStyles={!isFooterCF}
+          size={size}
         >
           {footer}
-        </FooterWrapper>
+        </ContentFlow>
       )}
     </Component>
   );

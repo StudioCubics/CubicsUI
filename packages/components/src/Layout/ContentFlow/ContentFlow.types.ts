@@ -1,10 +1,13 @@
 import type { PolymorphicComponentProps } from "@cubicsui/types";
 import type { ElementType } from "react";
 
-export type ContentFlowBaseProps = {
-  /** Applies the size tokens on this element. When omitted, tokens are inherited from the nearest ancestor that defines them (e.g. PageLayout). */
+export interface ContentFlowBaseProps {
+  /** Overall size of spacing, contentFlow, itemGaps
+   * @default "md"*/
   size?: "xs" | "sm" | "md" | "lg" | "xl";
-};
+  /** Removes contentFlow styles */
+  disableDefaultStyles?: boolean;
+}
 
 export type ContentFlowProps<C extends ElementType = "div"> =
   PolymorphicComponentProps<C, ContentFlowBaseProps>;

@@ -1,23 +1,26 @@
 .root {
-  --header-margin: calc(var(--size) * var(--gr)) var(--size);
-  --scroll-distance: 500px;
-  composes: sizes from "../ContentFlow/ContentFlow.module.css";
+  --PageLayout-size: var(--gap-4);
+  --PageLayout-headerMargin: calc(var(--PageLayout-size) * var(--gr))
+    var(--PageLayout-size);
+  --PageLayout-scrollDistance: 500px;
   container-type: inline-size;
   display: flex;
   flex-direction: column;
   height: 100%;
   overflow: hidden;
+  position: relative;
 }
 .headerWrapper:not(:empty) {
-  margin-block: var(--header-margin);
+  margin-block: var(--PageLayout-headerMargin);
   display: grid;
   grid-template-rows: minmax(0, 1fr);
 }
 .titleBar:not(:empty) {
-  padding: calc(var(--size) / 2) calc((var(--size) / 2) * var(--gr));
+  padding: calc(var(--PageLayout-size) / 2)
+    calc((var(--PageLayout-size) / 2) * var(--gr));
   display: flex;
   align-items: center;
-  gap: var(--size);
+  gap: var(--PageLayout-size);
   background: color-mix(in srgb, var(--color-on-background) 5%, transparent);
   overflow: auto;
   flex-shrink: 0;
@@ -27,14 +30,10 @@
   timeline-scope: --page-scroll;
 }
 
-.scrollTimeline {
-  scroll-timeline-name: --page-scroll;
-  scroll-timeline-axis: y;
-}
 .collapseHeaderOnScroll > .headerWrapper:not(:empty) {
   animation: collapse-header var(--transition-tf) both;
   animation-timeline: --page-scroll;
-  animation-range: 0px var(--scroll-distance);
+  animation-range: 0px var(--PageLayout-scrollDistance);
 }
 
 @keyframes collapse-header {
@@ -42,7 +41,7 @@
     grid-template-rows: minmax(0, 1fr);
     opacity: 1;
     scale: 1 1;
-    margin-block: var(--header-margin);
+    margin-block: var(--PageLayout-headerMargin);
   }
   70% {
     opacity: 0;
@@ -52,4 +51,16 @@
     scale: 1 0;
     margin-block: 0;
   }
+}
+.root[data-size="xs"] {
+  --PageLayout-size: var(--gap);
+}
+.root[data-size="sm"] {
+  --PageLayout-size: var(--gap-2);
+}
+.root[data-size="lg"] {
+  --PageLayout-size: var(--gap-6);
+}
+.root[data-size="xl"] {
+  --PageLayout-size: var(--gap-8);
 }

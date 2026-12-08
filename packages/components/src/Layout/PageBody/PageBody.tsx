@@ -15,27 +15,29 @@ function PageBodyBase<C extends ElementType>(
     as,
     className,
     disablePadding,
-    disableContentFlow,
     persistScrollPosition,
+    scrollTimeline,
+    disableItemGap,
     id,
     ref,
     ...rest
   } = props as PageBodyProps<"div">;
 
-  const Component: ElementType = disableContentFlow ? as || "div" : ContentFlow;
   const { containerRef } = usePersistScrollPosition({
     id: id ?? "",
     disabled: !persistScrollPosition,
   });
+
   return (
-    <Component
+    <ContentFlow
       {...rest}
-      {...(!disableContentFlow && { as })}
       ref={mergeRefs(ref, containerRef)}
       className={cn(
         className,
         styles.root,
+        scrollTimeline && styles.scrollTimeline,
         disablePadding && styles.disablePadding,
+        disableItemGap && styles.disableItemGap,
       )}
     />
   );
@@ -45,5 +47,5 @@ PageBodyBase.displayName = "PageBody";
 
 export const PageBody = PageBodyBase as PolymorphicComponentType<
   PageBodyBaseProps,
-  ElementType
+  "div"
 >;

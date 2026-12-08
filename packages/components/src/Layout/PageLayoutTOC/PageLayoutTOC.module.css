@@ -1,10 +1,8 @@
 .sidebarLayout {
   flex: 1 1 100%;
   min-height: 0;
+  position: relative;
 }
 .sidebarViewport {
-  padding-block: calc(var(--size) * 4);
-}
-.scrollTimeline {
-  composes: scrollTimeline from "../PageLayout/PageLayout.module.css";
+  border-radius: unset;
 }

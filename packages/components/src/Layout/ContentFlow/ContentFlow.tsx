@@ -8,12 +8,12 @@ import type {
 } from "./ContentFlow.types";
 
 function ContentFlowBase(props: ContentFlowProps) {
-  const { as, size, className, ...rest } = props;
+  const { as, size, className, disableDefaultStyles, ...rest } = props;
   const Component = (as || "div") as ElementType;
   return (
     <Component
       {...rest}
-      className={cn(className, size && styles.sizes, styles.contentFlow)}
+      className={cn(className, !disableDefaultStyles && styles.root)}
       data-size={size}
     />
   );
