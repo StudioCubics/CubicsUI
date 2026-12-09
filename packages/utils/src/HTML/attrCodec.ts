@@ -1,3 +1,5 @@
+import type { AttributeValue } from "@cubicsui/types";
+
 /** Options shared by `stringify` and `parse`. */
 interface AttrOptions {
   /**
@@ -12,7 +14,6 @@ interface AttrOptions {
    */
   booleans?: "attribute" | "string";
 }
-
 /**
  * Stringifies: `{key:"value",key2:2,key3:true,key4:false}`
  *
@@ -21,7 +22,7 @@ interface AttrOptions {
  * JSX output: `key="value" key2={2} key3 key4={false}`
  */
 function stringify(
-  obj: Record<string, string | boolean | number | null | undefined>,
+  obj: Record<string, AttributeValue>,
   options: AttrOptions = {},
 ): string {
   const { syntax = "html", booleans = "attribute" } = options;
@@ -50,12 +51,11 @@ function stringify(
  *
  * JSX input `key2={2} key4={false}` gives `{ key2: 2, key4: false }`
  */
-function parse(
-  attrString: string,
-  options: AttrOptions = {},
-): Record<string, string | number | boolean> {
+function parse<
+  T extends Record<string, AttributeValue> = Record<string, AttributeValue>,
+>(attrString: string, options: AttrOptions = {}): T {
   const { syntax = "html", booleans = "attribute" } = options;
-  const attrs: Record<string, string | number | boolean> = {};
+  const attrs: Record<string, AttributeValue> = {};
 
   // key="value", bare key, and in jsx also key={value}
   const attrRegex =
@@ -89,7 +89,7 @@ function parse(
     }
     match = attrRegex.exec(attrString);
   }
-  return attrs;
+  return attrs as T;
 }
 
 /**
