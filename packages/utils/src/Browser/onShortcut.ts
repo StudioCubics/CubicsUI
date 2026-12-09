@@ -1,5 +1,16 @@
 import type { KeyboardEventKeyCombo, KeyboardInput } from "@cubicsui/types";
-
+/**
+ * Minimal keyboard event shape. Satisfied by both the DOM `KeyboardEvent`
+ * and React's `KeyboardEvent`, without depending on React.
+ */
+export type ShortcutKeyboardEvent = {
+  key: string;
+  ctrlKey: boolean;
+  shiftKey: boolean;
+  altKey: boolean;
+  metaKey: boolean;
+  preventDefault(): void;
+};
 export type OnShortcutOptions = {
   /** Calls `e.preventDefault()` on a match. Defaults to true */
   preventDefault?: boolean;
@@ -22,10 +33,10 @@ export type OnShortcutOptions = {
  *   onShortcut(e, "I", () => openInventory()),
  * );
  */
-export function onShortcut(
-  e: KeyboardEvent,
+export function onShortcut<E extends ShortcutKeyboardEvent = KeyboardEvent>(
+  e: E,
   keys: KeyboardInput,
-  fn: (e: KeyboardEvent) => unknown,
+  fn: (e: E) => unknown,
   options: OnShortcutOptions = {},
 ): void {
   const combos: KeyboardEventKeyCombo[] =
