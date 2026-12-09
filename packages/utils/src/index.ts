@@ -5,6 +5,7 @@ export * from "./Code/_index";
 export * from "./Dates/_index";
 export * from "./Forms/_index";
 export * from "./HTML/_index";
+export * from "./Javascript/_index";
 export * from "./Markdown/_index";
 export * from "./Numbers/_index";
 export * from "./Objects/_index";
