@@ -1,6 +1,7 @@
 export * from "./AnchorLike/AnchorLike";
 export * from "./CssTypes/CssTypes";
 export * from "./DataTree/DataTree";
+export * from "./DefaultHref/DefaultHref";
 export * from "./Geometry/Geometry";
 export * from "./HtmlTypes/HtmlTypes";
 export * from "./KeyboardEventKey/KeyboardEventKey";
