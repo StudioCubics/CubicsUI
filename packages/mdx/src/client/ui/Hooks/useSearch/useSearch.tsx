@@ -8,7 +8,15 @@ import type {
   SearchDocument,
   SearchResult,
 } from "../../../../shared/search/search.types";
-import type { UseSearchProps, UseSearchReturn } from "./useSearch.types";
+import type {
+  SearchError,
+  SearchStatus,
+  UseSearchProps,
+  UseSearchReturn,
+} from "./useSearch.types";
+
+// Normalizes anything thrown into an Error
+const toError = (e: unknown) => (e instanceof Error ? e : new Error(String(e)));
 
 export function useSearch(props: UseSearchProps): UseSearchReturn {
   const {
@@ -22,25 +30,37 @@ export function useSearch(props: UseSearchProps): UseSearchReturn {
   const hasVectors = useRef(false); // true only if the built index contains embeddings
   const requestId = useRef(0); // drops results of outdated queries
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined); // pending debounce timer
-  const [ready, setReady] = useState(false);
-  const [loading, setLoading] = useState(false);
+  const [status, setStatus] = useState<SearchStatus>({
+    index: "idle",
+    embedding: false,
+    searching: false,
+    debouncing: false,
+  });
+  const [error, setError] = useState<SearchError | null>(null);
   const [results, setResults] = useState<SearchResult | null>(null);
   const loadPromise = useRef<Promise<SearchDB> | null>(null); // single in-flight/finished load
 
   // Starts the index download once, safe to call any number of times
   const preload = useCallback(() => {
-    loadPromise.current ??= (async () => {
-      const data = await (await fetch(indexUrl)).json();
+    if (loadPromise.current) return loadPromise.current;
+    loadPromise.current = (async () => {
+      setStatus((s) => ({ ...s, index: "loading" }));
+      const res = await fetch(indexUrl);
+      if (!res.ok) throw new Error(`Index request failed: ${res.status}`); // fetch doesn't throw on 404/500
+      const data = await res.json();
       // Decide from the index itself, not from embedQuery
       const v = "embedding" in (data.index?.vectorIndexes ?? {});
       const db = createSearch(v);
       load(db, data);
       hasVectors.current = v;
       dbRef.current = db;
-      setReady(true);
+      setStatus((s) => ({ ...s, index: "ready" }));
+      setError((e) => (e?.phase === "index" ? null : e)); // clear a previous index error after a retry
       return db;
     })().catch((e) => {
       loadPromise.current = null; // allow a retry on the next call
+      setStatus((s) => ({ ...s, index: "error" }));
+      setError({ phase: "index", error: toError(e) });
       throw e;
     });
     return loadPromise.current;
@@ -53,31 +73,49 @@ export function useSearch(props: UseSearchProps): UseSearchReturn {
 
       if (!term.trim()) {
         setResults(null);
-        setLoading(false);
+        setError((e) => (e?.phase === "index" ? e : null)); // keep a failed index visible
+        setStatus((s) => ({
+          ...s,
+          debouncing: false,
+          embedding: false,
+          searching: false,
+        }));
         return;
       }
-      setLoading(true); // show the spinner right away, before the debounce fires
+      // show the spinner right away, before the debounce fires
+      setError((e) => (e?.phase === "index" ? e : null)); // new query clears query-level errors
+      setStatus((s) => ({
+        ...s,
+        debouncing: true,
+        embedding: false,
+        searching: false,
+      }));
 
       timer.current = setTimeout(async () => {
+        setStatus((s) => ({ ...s, debouncing: false }));
+
         let db: SearchDB;
         try {
-          db = await preload(); // resolves instantly once loaded
-        } catch (error) {
-          console.error(error);
-          if (id === requestId.current) setLoading(false);
+          db = await preload(); // resolves instantly once loaded, sets the index error itself
+        } catch {
           return;
         }
         if (id !== requestId.current) return; // a newer keystroke arrived while loading
 
         let vector: number[] | undefined;
         if (embedQuery) {
+          setStatus((s) => ({ ...s, embedding: true }));
           try {
             vector = await embedQuery(term);
-          } catch {
-            // Fall back to full-text below
+          } catch (e) {
+            // Fall back to full-text below, but surface it
+            if (id === requestId.current) {
+              setError({ phase: "embedding", error: toError(e) });
+            }
           }
+          if (id !== requestId.current) return; // a newer keystroke arrived while embedding
+          setStatus((s) => ({ ...s, embedding: false }));
         }
-        if (id !== requestId.current) return; // a newer keystroke arrived while embedding
 
         const baseOptions: SearchParams<SearchDB, SearchDocument> = {
           term,
@@ -85,6 +123,7 @@ export function useSearch(props: UseSearchProps): UseSearchReturn {
           boost: { title: 3, heading: 2 },
           limit,
         };
+        setStatus((s) => ({ ...s, searching: true }));
         try {
           let res: SearchResult;
           try {
@@ -97,21 +136,27 @@ export function useSearch(props: UseSearchProps): UseSearchReturn {
                   similarity: 0.6,
                 })
               : await search(db, baseOptions);
-          } catch (error) {
-            console.error(error);
+          } catch (e) {
+            // Hybrid failed, retry full-text only
+            console.error(e);
             res = await search(db, baseOptions);
           }
           if (id !== requestId.current) return;
           setResults(res);
-        } catch (error) {
-          console.error(error);
+        } catch (e) {
+          if (id === requestId.current) {
+            setError({ phase: "searching", error: toError(e) });
+          }
         } finally {
-          if (id === requestId.current) setLoading(false);
+          if (id === requestId.current) {
+            setStatus((s) => ({ ...s, searching: false }));
+          }
         }
       }, debounceMs);
     },
     [embedQuery, limit, debounceMs, preload],
   );
+
   // Clear the pending timer and invalidate in-flight queries on unmount
   useEffect(
     () => () => {
@@ -121,5 +166,18 @@ export function useSearch(props: UseSearchProps): UseSearchReturn {
     [],
   );
 
-  return { query, preload, results, ready, loading };
+  const loading =
+    status.index === "loading" ||
+    status.debouncing ||
+    status.embedding ||
+    status.searching;
+
+  return {
+    query,
+    preload,
+    results,
+    status,
+    error,
+    loading,
+  };
 }

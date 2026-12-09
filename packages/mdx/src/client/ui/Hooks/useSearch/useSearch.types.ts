@@ -1,5 +1,23 @@
 import type { SearchDB, SearchResult } from "../../../../shared";
 
+export interface SearchPhaseStatus {
+  /** The query is being embedded (only when `embedQuery` is provided) */
+  embedding: boolean;
+  /** Orama is running the search */
+  searching: boolean;
+  /** Waiting out the debounce delay after a keystroke */
+  debouncing: boolean;
+
+  /** Index JSON is downloading and being loaded into Orama */
+  index: "idle" | "loading" | "ready" | "error";
+}
+export interface SearchStatus extends SearchPhaseStatus {}
+export interface SearchError {
+  /** Phase that failed */
+  phase: keyof SearchPhaseStatus;
+  /** The thrown value, normalized to an Error */
+  error: Error;
+}
 export interface UseSearchProps {
   /** Route that serves the index built by `getSearchIndex` */
   indexUrl: string;
@@ -20,6 +38,7 @@ export interface UseSearchReturn {
   query: (term: string) => void;
   preload: () => Promise<SearchDB>;
   results: SearchResult | null;
-  ready: boolean;
   loading: boolean;
+  status: SearchStatus;
+  error: SearchError | null;
 }
