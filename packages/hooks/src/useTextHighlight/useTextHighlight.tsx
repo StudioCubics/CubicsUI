@@ -1,16 +1,18 @@
 "use client";
 
-import { type RefObject, useEffect } from "react";
+import { type DependencyList, type RefObject, useEffect } from "react";
 import type { UseTextHighlightOptions } from "./useTextHighlight.types";
 
 /** Highlights the query text on the container
- * @param {RefObject} containerRef  - The RefObject of the container
+ * @param {RefObject<HTMLElement | null>} containerRef  - The RefObject of the container
  * @param {string} query - The text to highlight
+ * @param {DependencyList | undefined} deps - Extra dependencies that re-run the highlight
  * @param {UseTextHighlightOptions | undefined} options - Optional options to pass the highlightName
  */
 export function useTextHighlight(
   containerRef: RefObject<HTMLElement | null>,
   query: string,
+  deps: DependencyList = [],
   options: UseTextHighlightOptions = {},
 ): void {
   const { highlightName = "text-highlight" } = options;
@@ -56,5 +58,5 @@ export function useTextHighlight(
     return () => {
       CSS.highlights.delete(highlightName);
     };
-  }, [containerRef, query, highlightName]);
+  }, [containerRef, query, highlightName, ...deps]);
 }
