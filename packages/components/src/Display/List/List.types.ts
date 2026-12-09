@@ -2,6 +2,7 @@ import type {
   UseDisclosureGroupProps,
   UseDisclosureGroupReturn,
 } from "@cubicsui/hooks";
+import type { DefaultHref } from "@cubicsui/types";
 import type {
   ComponentProps,
   CSSProperties,
@@ -14,8 +15,6 @@ import type { GlassCardProps } from "../GlassCard/GlassCard";
 export interface ListScriptProps extends ComponentProps<"script"> {
   storageKey: string;
 }
-
-export type ListDefaultHrefType = ComponentProps<"a">["href"];
 
 export type ListSharedProps = {
   /** The component to use for the href passed, something like the NextJS Link can be passed
@@ -80,7 +79,7 @@ export type ListItemTypeHeaderProps = ComponentProps<"span"> & {
   /** Wether to render a line as separator or not */
   renderLine?: boolean;
 };
-export type ListItemTypeItemProps<H extends ListDefaultHrefType = string> =
+export type ListItemTypeItemProps<H extends DefaultHref = DefaultHref> =
   ListSharedProps &
     ComponentProps<"li"> & {
       type?: "item";
@@ -118,9 +117,10 @@ export type ListItemTypeItemProps<H extends ListDefaultHrefType = string> =
         action?: ComponentProps<"span">;
       };
     };
-export type ListItemTypeCollapsibleProps<
-  H extends ListDefaultHrefType = string,
-> = Omit<ListItemTypeItemProps<H>, "action" | "type" | "slotProps"> & {
+export type ListItemTypeCollapsibleProps<H extends DefaultHref = string> = Omit<
+  ListItemTypeItemProps<H>,
+  "action" | "type" | "slotProps"
+> & {
   type: "collapsible";
   /** A unique id in the whole list; used as the Set entry the parent List
    * persists to localStorage, and as the DOM id the expanded script targets */
@@ -146,7 +146,7 @@ export type ListItemTypeCollapsibleProps<
   };
 };
 /** @template H - This is for making the href types so pathnames can be autocompleted if the types are passed. */
-export type ListItemProps<H extends ListDefaultHrefType = string> =
+export type ListItemProps<H extends DefaultHref = DefaultHref> =
   | ListItemTypeItemProps<H>
   | ListItemTypeCollapsibleProps<H>
   | ListItemTypeSeparatorProps

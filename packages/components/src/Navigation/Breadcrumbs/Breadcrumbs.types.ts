@@ -1,4 +1,4 @@
-import type { PolymorphicComponentProps } from "@cubicsui/types";
+import type { DefaultHref, PolymorphicComponentProps } from "@cubicsui/types";
 import type {
   ComponentProps,
   ElementType,
@@ -9,8 +9,9 @@ import type {
 export type BreadcrumbsItemProps<C extends ElementType = "span"> =
   PolymorphicComponentProps<C, object>;
 
-export interface BreadcrumbsProps<H extends string = string>
-  extends Omit<ComponentProps<"div">, "children" | "onChange"> {
+export interface BreadcrumbsProps<
+  H extends DefaultHref = DefaultHref,
+> extends Omit<ComponentProps<"div">, "children" | "onChange"> {
   children: BreadcrumbCrumbComponent<H>[];
   /** For controlled Breadcrumbs pass the onChange function */
   onChange?: (pageNumber: number) => void;
@@ -36,19 +37,20 @@ export interface BreadcrumbsProps<H extends string = string>
   /** Color theme of the breadcrumb */
   color?: "primary" | "secondary" | "tertiary" | "error" | "warn" | "success";
 }
-export type BreadcrumbItem<H extends string = string> = {
+export type BreadcrumbItem<H extends DefaultHref = DefaultHref> = {
   id: string;
   href?: H;
   disabled?: boolean;
   children?: string;
 };
-export type BreadcrumbCrumbComponent<H extends string = string> = ReactElement<
-  BreadcrumbItem<H> & {
-    [key: string]: unknown;
-    onClick?: () => void;
-  }
->;
-export interface BreadcrumbsRangeCrumb<H extends string = string> {
+export type BreadcrumbCrumbComponent<H extends DefaultHref = DefaultHref> =
+  ReactElement<
+    BreadcrumbItem<H> & {
+      [key: string]: unknown;
+      onClick?: () => void;
+    }
+  >;
+export interface BreadcrumbsRangeCrumb<H extends DefaultHref = DefaultHref> {
   type: "crumb";
   crumb: BreadcrumbCrumbComponent<H>;
   /** Index in the original crumbs array */
@@ -60,18 +62,18 @@ export interface BreadcrumbsRangeEllipsis {
   /** Index of the first hidden crumb, used to expand this gap */
   from: number;
 }
-export type BreadcrumbsRangeItem<H extends string = string> =
+export type BreadcrumbsRangeItem<H extends DefaultHref = DefaultHref> =
   | BreadcrumbsRangeCrumb<H>
   | BreadcrumbsRangeEllipsis;
 
-export interface UseBreadcrumbsReturn<H extends string = string> {
+export interface UseBreadcrumbsReturn<H extends DefaultHref = DefaultHref> {
   items: BreadcrumbsRangeItem<H>[];
   activeCrumb: number;
   handleClick: (index: number) => void;
   /** Reveals the hidden crumbs of the gap starting at `from` */
   expand: (from: number) => void;
 }
-export interface UseBreadcrumbsProps<H extends string = string> {
+export interface UseBreadcrumbsProps<H extends DefaultHref = DefaultHref> {
   crumbs: BreadcrumbCrumbComponent<H>[];
   defaultSelected?: number;
   selectedWhen?: (props: BreadcrumbCrumbComponent<H>["props"]) => boolean;

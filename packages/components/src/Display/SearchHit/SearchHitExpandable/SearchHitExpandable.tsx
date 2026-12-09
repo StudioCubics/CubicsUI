@@ -2,7 +2,7 @@
 
 import { useScrollIntoView } from "@cubicsui/hooks";
 import { ChevronDownIcon } from "@cubicsui/icons";
-import { cn, mergeRefs } from "@cubicsui/utils";
+import { cn, mergeEvents, mergeRefs } from "@cubicsui/utils";
 import { isValidElement, type ReactElement, useRef, useState } from "react";
 import { Button } from "../../../Inputs/Button/Button";
 import { SearchHit } from "../SearchHit";
@@ -20,10 +20,13 @@ export function SearchHitExpandable<
   const {
     active,
     renderHit,
-    ImgComponent: _ImgComponent,
-    LinkComponent: _LinkComponent,
+    ImgComponent,
+    LinkComponent,
     hit,
     expandableHits = false,
+    className,
+    slotProps,
+    ...rest
   } = props;
   const [expanded, setExpanded] = useState(false);
   const listItemRef = useRef<HTMLLIElement>(null);
@@ -31,38 +34,47 @@ export function SearchHitExpandable<
   const obj = renderHit?.(hit, expanded);
   if (!obj) return null;
   if (isValidElement(obj)) return obj;
-  const { slotProps, desc, ref, ImgComponent, LinkComponent, ...rest } = obj;
+  const {
+    slotProps: objSlotProps,
+    desc,
+    ref,
+    ImgComponent: ObjImgComponent,
+    LinkComponent: ObjLinkComponent,
+    ...objRest
+  } = obj;
   const commonProps: SearchHitProps<H> = {
     ref: mergeRefs(ref, listItemRef),
-    ImgComponent: ImgComponent || _ImgComponent,
-    LinkComponent: LinkComponent || _LinkComponent,
+    ImgComponent: ObjImgComponent || ImgComponent,
+    LinkComponent: ObjLinkComponent || LinkComponent,
     selected: active,
-    ...rest,
+    ...objRest,
   };
   function handleToggle() {
-    console.log("hello");
     setExpanded(!expanded);
     scrollOnNextRender();
   }
   if (!expandableHits || !desc) return <SearchHit {...commonProps} />;
   return (
-    <div className={cn(styles.root, expanded && styles.expanded)}>
+    <div
+      {...rest}
+      className={cn(className, styles.root, expanded && styles.expanded)}
+    >
       <SearchHit
         {...commonProps}
         desc={desc}
         slotProps={{
-          ...slotProps,
+          ...objSlotProps,
           surface: {
-            ...slotProps?.surface,
-            className: cn(slotProps?.surface?.className, styles.surface),
+            ...objSlotProps?.surface,
+            className: cn(objSlotProps?.surface?.className, styles.surface),
           },
           content: {
-            ...slotProps?.content,
-            className: cn(slotProps?.content?.className, styles.content),
+            ...objSlotProps?.content,
+            className: cn(objSlotProps?.content?.className, styles.content),
           },
           desc: {
-            ...slotProps?.desc,
-            className: cn(slotProps?.desc?.className, styles.desc),
+            ...objSlotProps?.desc,
+            className: cn(objSlotProps?.desc?.className, styles.desc),
           },
         }}
       />
@@ -70,10 +82,11 @@ export function SearchHitExpandable<
         fullWidth
         size="xs"
         type="button"
-        className={cn(styles.toggle)}
         aria-label="Expand"
-        onClick={handleToggle}
         tabIndex={-1}
+        {...slotProps?.toggle}
+        className={cn(slotProps?.toggle?.className, styles.toggle)}
+        onClick={mergeEvents(slotProps?.toggle?.onClick, handleToggle)}
       >
         <ChevronDownIcon />
       </Button>
