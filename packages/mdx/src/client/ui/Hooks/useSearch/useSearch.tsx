@@ -8,13 +8,12 @@ import type {
   SearchDocument,
   SearchResult,
 } from "../../../../shared/search/search.types";
-import type { UseSearchProps } from "./useSearch.types";
+import type { UseSearchProps, UseSearchReturn } from "./useSearch.types";
 
-export function useSearch(props: UseSearchProps) {
+export function useSearch(props: UseSearchProps): UseSearchReturn {
   const {
     indexUrl = "/api/search",
     embedQuery,
-    enabled = true,
     limit = 10,
     debounceMs = 200,
   } = props;
@@ -26,36 +25,33 @@ export function useSearch(props: UseSearchProps) {
   const [ready, setReady] = useState(false);
   const [loading, setLoading] = useState(false);
   const [results, setResults] = useState<SearchResult | null>(null);
+  const loadPromise = useRef<Promise<SearchDB> | null>(null); // single in-flight/finished load
 
-  // Fetch + load the index once
-  useEffect(() => {
-    if (!enabled || dbRef.current) return;
-    let cancelled = false;
-    (async () => {
+  // Starts the index download once, safe to call any number of times
+  const preload = useCallback(() => {
+    loadPromise.current ??= (async () => {
       const data = await (await fetch(indexUrl)).json();
       // Decide from the index itself, not from embedQuery
       const v = "embedding" in (data.index?.vectorIndexes ?? {});
       const db = createSearch(v);
       load(db, data);
-      if (cancelled) return;
       hasVectors.current = v;
       dbRef.current = db;
       setReady(true);
-    })().catch(console.error);
-    return () => {
-      cancelled = true;
-    };
-  }, [enabled, indexUrl]);
-
-  // Clear the pending timer on unmount
-  useEffect(() => () => clearTimeout(timer.current), []);
+      return db;
+    })().catch((e) => {
+      loadPromise.current = null; // allow a retry on the next call
+      throw e;
+    });
+    return loadPromise.current;
+  }, [indexUrl]);
 
   const query = useCallback(
     (term: string) => {
       const id = ++requestId.current; // invalidate in-flight queries immediately
       clearTimeout(timer.current);
 
-      if (!dbRef.current || !term.trim()) {
+      if (!term.trim()) {
         setResults(null);
         setLoading(false);
         return;
@@ -63,8 +59,15 @@ export function useSearch(props: UseSearchProps) {
       setLoading(true); // show the spinner right away, before the debounce fires
 
       timer.current = setTimeout(async () => {
-        const db = dbRef.current;
-        if (!db) return;
+        let db: SearchDB;
+        try {
+          db = await preload(); // resolves instantly once loaded
+        } catch (error) {
+          console.error(error);
+          if (id === requestId.current) setLoading(false);
+          return;
+        }
+        if (id !== requestId.current) return; // a newer keystroke arrived while loading
 
         let vector: number[] | undefined;
         if (embedQuery) {
@@ -107,8 +110,16 @@ export function useSearch(props: UseSearchProps) {
         }
       }, debounceMs);
     },
-    [embedQuery, limit, debounceMs],
+    [embedQuery, limit, debounceMs, preload],
+  );
+  // Clear the pending timer and invalidate in-flight queries on unmount
+  useEffect(
+    () => () => {
+      clearTimeout(timer.current);
+      requestId.current++;
+    },
+    [],
   );
 
-  return { query, results, ready, loading };
+  return { query, preload, results, ready, loading };
 }

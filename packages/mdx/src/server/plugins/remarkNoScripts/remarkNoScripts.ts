@@ -9,5 +9,5 @@ import { noScriptsWalk } from "./remarkNoScript.utils";
  * @returns A remark transformer that throws if the tree contains a script.
  */
 export default function remarkNoScripts() {
-  return (tree: Root) => noScriptsWalk(tree);
+  return (tree: Root): void => noScriptsWalk(tree);
 }

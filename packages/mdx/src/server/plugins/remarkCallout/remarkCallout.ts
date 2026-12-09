@@ -29,5 +29,5 @@ export default function remarkCallouts(options?: {
   types?: readonly string[];
 }) {
   const types = options?.types ?? DEFAULT_REMARK_CALLOUT_TYPES;
-  return (tree: Root) => calloutWalk(tree, types);
+  return (tree: Root): void => calloutWalk(tree, types);
 }

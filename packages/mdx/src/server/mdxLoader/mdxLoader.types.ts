@@ -1,11 +1,15 @@
 import type {
   BreadcrumbItem,
-  ListDefaultHrefType,
   ListItemProps,
   TocItem,
 } from "@cubicsui/components";
+import type { DefaultHref } from "@cubicsui/types";
+import type { RawData } from "@orama/orama";
 import type { MDXComponents } from "next-mdx-remote-client";
-import type { EvaluateOptions } from "next-mdx-remote-client/rsc";
+import type {
+  EvaluateOptions,
+  EvaluateResult,
+} from "next-mdx-remote-client/rsc";
 import type { ReactNode } from "react";
 
 /** Trie node used while grouping flat slugs into a nested tree */
@@ -16,7 +20,7 @@ export type MDXOptions = NonNullable<EvaluateOptions<MDXScope>["mdxOptions"]>;
 export type MDXRemarkPlugins = NonNullable<MDXOptions["remarkPlugins"]>;
 export type MDXRehypePlugins = NonNullable<MDXOptions["rehypePlugins"]>;
 
-export type MDXScope<H extends string = string> = {
+export type MDXScope<H extends DefaultHref = DefaultHref> = {
   readingTime?: string;
   toc?: TocItem[];
   breadcrumbs: BreadcrumbItem<H>[];
@@ -38,12 +42,12 @@ export type MDXFrontmatter = {
   /** If breadcrumbs should be shown for this page or not */
   breadcrumbs: boolean;
 };
-export interface MDXPageData<H extends string = string> {
+export interface MDXPageData<H extends DefaultHref = DefaultHref> {
   frontmatter: MDXFrontmatter;
   scope: MDXScope<H>;
 }
-export interface MDXPageTreeProviderProps<T extends ListDefaultHrefType> {
-  tree: ListItemProps<T>[];
+export interface MDXPageTreeProviderProps<H extends DefaultHref> {
+  tree: ListItemProps<H>[];
   children: ReactNode;
 }
 
@@ -133,3 +137,31 @@ export type MDXLoaderContext = MDXLoaderProps &
     /** The page tree in TrieNode */
     pageTrie: TrieNode;
   };
+
+export interface MDXLoaderReturn {
+  getPage: <H extends DefaultHref = DefaultHref>(
+    param: string | string[] | undefined,
+    options?: EvaluateOptions<MDXScope<H>>,
+  ) => MDXLoaderGetPageReturn<H>;
+
+  getPageTree: <H extends DefaultHref>(
+    baseHref: string,
+  ) => MDXLoaderGetPageTreeReturn<H>;
+
+  getStaticParams: () => MDXLoaderGetStaticParamsReturn;
+
+  getSearchIndex: () => MDXLoaderGetSearchIndexReturn;
+}
+export type MDXLoaderGetPageReturn<H extends DefaultHref> = Promise<
+  EvaluateResult<MDXFrontmatter, MDXScope<H>> | undefined
+>;
+
+export type MDXLoaderGetPageTreeReturn<H extends DefaultHref> = Promise<
+  ListItemProps<H>[]
+>;
+
+export type MDXLoaderGetStaticParamsReturn = {
+  slug: string[];
+}[];
+
+export type MDXLoaderGetSearchIndexReturn = Promise<RawData>;

@@ -1,4 +1,5 @@
 import type { BreadcrumbItem } from "@cubicsui/components";
+import type { DefaultHref } from "@cubicsui/types";
 import { toCapitalCase } from "@cubicsui/utils";
 import { getFrontmatter } from "next-mdx-remote-client/utils";
 import type { MDXFrontmatter, MDXLoaderContext } from "../../mdxLoader.types";
@@ -21,7 +22,7 @@ async function getCrumbTitle(
   return toCapitalCase(id);
 }
 
-export async function getBreadcrumbs<H extends string = string>(
+export async function getBreadcrumbs<H extends DefaultHref = DefaultHref>(
   slug: string | undefined,
   pageSlugs: Set<string>,
   readSource: MDXLoaderContext["readSource"],

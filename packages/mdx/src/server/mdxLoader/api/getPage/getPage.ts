@@ -1,9 +1,11 @@
+import type { DefaultHref } from "@cubicsui/types";
 import { type EvaluateOptions, evaluate } from "next-mdx-remote-client/rsc";
 import { defaultComponents } from "../../../../shared/defaultComponents";
 import remarkNoScripts from "../../../plugins/remarkNoScripts/remarkNoScripts";
 import type {
   MDXFrontmatter,
   MDXLoaderContext,
+  MDXLoaderGetPageReturn,
   MDXScope,
 } from "../../mdxLoader.types";
 import {
@@ -24,10 +26,10 @@ export function createGetPage(ctx: MDXLoaderContext) {
 
   const pageSlugs = new Set(ctx.pageSlugs);
 
-  return async function getPage<H extends string = string>(
+  return async function getPage<H extends DefaultHref = DefaultHref>(
     param: string | string[] | undefined,
     options: EvaluateOptions<MDXScope<H>> = {},
-  ) {
+  ): MDXLoaderGetPageReturn<H> {
     const slug = typeof param === "string" ? param : param?.join("/");
     if (!slug || !pageSlugs.has(slug)) return;
     let source: string;

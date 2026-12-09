@@ -19,10 +19,8 @@ export interface SandcubeClientFile {
   readOnly?: boolean;
 }
 
-export interface SandcubeClientProps extends Omit<
-  SplitPanelsProps,
-  "children"
-> {
+export interface SandcubeClientProps
+  extends Omit<SplitPanelsProps, "children"> {
   /** Files in the Sandcube */
   files: SandcubeClientFile[];
   /** Title of the Sandcube */

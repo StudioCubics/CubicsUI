@@ -3,6 +3,7 @@
 import { Tab, Tabs, TabsBar, useTheme } from "@cubicsui/components";
 import { cn } from "@cubicsui/utils";
 import { Editor } from "@monaco-editor/react";
+import type { HTMLAttributes, ReactElement } from "react";
 import styles from "./MonacoEditor.module.css";
 import type { MonacoEditorProps } from "./MonacoEditor.types";
 import {
@@ -10,7 +11,7 @@ import {
   handleEditorOnMount,
 } from "./monacoEditorHandlers";
 
-export function MonacoEditor(props: MonacoEditorProps) {
+export function MonacoEditor(props: MonacoEditorProps): ReactElement {
   const { resolvedTheme } = useTheme();
   const {
     id,
@@ -25,7 +26,8 @@ export function MonacoEditor(props: MonacoEditorProps) {
   const activeFile = tabsMgr?.activeFile;
   const modelPath =
     id && activeFile ? `${id}-${activeFile}` : id ? id : activeFile;
-
+  const monacoWrapperProps =
+    slotProps.monacoWrapper as HTMLAttributes<HTMLElement>;
   return (
     <Tabs
       {...slotProps.tabs}
@@ -52,7 +54,7 @@ export function MonacoEditor(props: MonacoEditorProps) {
         beforeMount={handleEditorBeforeMount}
         height={height}
         wrapperProps={{
-          className: cn(slotProps.monacoWrapper?.className, styles.wrapper),
+          className: cn(monacoWrapperProps?.className, styles.wrapper),
         }}
         className={cn(
           className,

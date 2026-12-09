@@ -4,7 +4,7 @@ import {
   LANGUAGE_IDENTIFIER_TO_EXTENSION,
   toCamelCase,
 } from "@cubicsui/utils";
-import { Children, isValidElement } from "react";
+import { Children, isValidElement, type ReactElement } from "react";
 import { MonacoEditor } from "../../Inputs/MonacoEditor/MonacoEditor";
 import { MonacoEditorFallback } from "../../Inputs/MonacoEditor/MonacoEditorFallback";
 import styles from "./CodeBlock.module.css";
@@ -17,7 +17,7 @@ import {
 import { CodeBlockFrame } from "./CodeBlockFrame";
 import { CodeBlockPkgManager } from "./CodeBlockPkgManager";
 
-export function CodeBlock(props: CodeBlockProps) {
+export function CodeBlock(props: CodeBlockProps): ReactElement {
   const { icon, id: _id, title, children } = props;
   const codeElement = Children.only(children);
   if (

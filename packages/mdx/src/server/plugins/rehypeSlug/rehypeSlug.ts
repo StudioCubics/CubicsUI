@@ -7,7 +7,7 @@ import { REHYPE_SLUG_HEADINGS, toText } from "./rehypeSlug.utils";
 export default function rehypeSlug(options: RehypeSlugOptions = {}) {
   const { prefix = "" } = options;
 
-  return (tree: Root) => {
+  return (tree: Root): void => {
     // Fresh slugger per document so duplicates are tracked per page
     const slugger = new GithubSlugger();
 

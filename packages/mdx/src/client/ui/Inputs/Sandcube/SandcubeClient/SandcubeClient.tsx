@@ -2,14 +2,14 @@
 
 import { SplitPanels } from "@cubicsui/components";
 import { cn } from "@cubicsui/utils";
-import { useState } from "react";
+import { type ReactElement, useState } from "react";
 import { MonacoEditor } from "../../MonacoEditor/MonacoEditor";
 import { MonacoEditorFallback } from "../../MonacoEditor/MonacoEditorFallback";
 import type { SandcubeClientProps, SandcubeFiles } from "../Sandcube.types";
 import { SandcubeRunner } from "../SandcubeRunner/SandcubeRunner";
 import styles from "./SandcubeClient.module.css";
 
-export function SandcubeClient(props: SandcubeClientProps) {
+export function SandcubeClient(props: SandcubeClientProps): ReactElement {
   const {
     files: initialFiles,
     title,

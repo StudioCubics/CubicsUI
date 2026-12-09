@@ -6,7 +6,7 @@ import type {
   TrieNode,
 } from "../../mdxLoader.types";
 
-export function buildTrie(slugs: string[]) {
+export function buildTrie(slugs: string[]): TrieNode {
   const root: TrieNode = {
     isPage: false,
     children: new Map(),

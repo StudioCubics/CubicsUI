@@ -1,5 +1,5 @@
 import { extractText } from "@cubicsui/utils";
-import { Children, isValidElement } from "react";
+import { Children, isValidElement, type ReactElement } from "react";
 import type {
   SandcubeClientFile,
   SandcubeFileProps,
@@ -7,7 +7,7 @@ import type {
 } from "./Sandcube.types";
 import { SandcubeClient } from "./SandcubeClient/SandcubeClient";
 
-export function Sandcube(props: SandcubeProps) {
+export function Sandcube(props: SandcubeProps): ReactElement {
   const { children, title, entry, ...rest } = props;
   // Runs on the server, where the fenced code is still a plain element tree
   const files: SandcubeClientFile[] = [];

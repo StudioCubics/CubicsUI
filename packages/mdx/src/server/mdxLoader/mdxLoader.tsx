@@ -3,7 +3,11 @@ import { createGetPageTree } from "./api/getPageTree/getPageTree";
 import { buildTrie } from "./api/getPageTree/getPageTree.utils";
 import { createGetSearchIndex } from "./api/getSearchIndex/getSearchIndex";
 import { createGetStaticParams } from "./api/getStaticParams";
-import type { MDXLoaderContext, MDXLoaderProps } from "./mdxLoader.types";
+import type {
+  MDXLoaderContext,
+  MDXLoaderProps,
+  MDXLoaderReturn,
+} from "./mdxLoader.types";
 import { walkPageSlugs } from "./mdxLoader.utils";
 
 /** Loads the mdx files from the contentRoot
@@ -18,14 +22,14 @@ import { walkPageSlugs } from "./mdxLoader.utils";
  *     const mod = await import(`@/content/docs/${relPath}`);
  *     return mod.default;
  *   },
- *   readMeta: async (metaPath) => {
- *     const mod = await import(`@/content/docs/${metaPath}`);
+ *   readMeta: async (relPath) => {
+ *     const mod = await import(`@/content/docs/${relPath}`);
  *     return mod.default;
  *   },
  * });
  * ```
  */
-export function mdxLoader(props: MDXLoaderProps) {
+export function mdxLoader(props: MDXLoaderProps): MDXLoaderReturn {
   const {
     basePath = "",
     components = {},

@@ -1,11 +1,12 @@
 import { Card, GlassCard } from "@cubicsui/components";
 import { icons } from "@cubicsui/icons/registry";
 import { cn } from "@cubicsui/utils";
+import type { ReactElement } from "react";
 import styles from "./Callout.module.css";
 import type { CalloutProps } from "./Callout.types";
 import { calloutColors, calloutIcons } from "./Callout.utils";
 
-export function Callout(props: CalloutProps) {
+export function Callout(props: CalloutProps): ReactElement {
   const { type = "note", title, subtitle, icon, children } = props;
 
   const Icon = icon ? icons[icon as keyof typeof icons] : calloutIcons[type];

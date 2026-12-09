@@ -5,7 +5,7 @@ import {
   type PackageManager,
   toPkgManagerCommands,
 } from "@cubicsui/utils";
-import { type ReactNode, useMemo, useState } from "react";
+import { type ReactElement, type ReactNode, useMemo, useState } from "react";
 import { MonacoEditor } from "../../Inputs/MonacoEditor/MonacoEditor";
 import { MonacoEditorFallback } from "../../Inputs/MonacoEditor/MonacoEditorFallback";
 import { getCodeHeight, monacoCodeblockOptions } from "./CodeBlock.utils";
@@ -20,7 +20,9 @@ type PkgManagerCodeBlockProps = {
 };
 
 /** Renders an `npm` snippet as Monaco tabs: npm / pnpm / yarn / bun / deno */
-export function CodeBlockPkgManager(props: PkgManagerCodeBlockProps) {
+export function CodeBlockPkgManager(
+  props: PkgManagerCodeBlockProps,
+): ReactElement {
   const { id, icon, title, code } = props;
   const [active, setActive] = useState<PackageManager>("npm");
   const commands = useMemo(() => toPkgManagerCommands(code), [code]);

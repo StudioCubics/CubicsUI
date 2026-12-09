@@ -1,6 +1,11 @@
 "use client";
 
-import { createContext, type ReactNode, useContext } from "react";
+import {
+  createContext,
+  type ReactElement,
+  type ReactNode,
+  useContext,
+} from "react";
 import type { MDXPageData } from "../../../server/mdxLoader/mdxLoader.types";
 
 const MDXPageContext = createContext<MDXPageData<string> | null>(null);
@@ -27,7 +32,7 @@ export function MDXPageProvider<H extends string>({
   frontmatter,
   scope,
   children,
-}: MDXPageData<H> & { children: ReactNode }) {
+}: MDXPageData<H> & { children: ReactNode }): ReactElement {
   return (
     <MDXPageContext.Provider value={{ frontmatter, scope }}>
       {children}
@@ -41,6 +46,9 @@ export function useMDXPageData<H extends string>() {
   return ctx as MDXPageData<H>;
 }
 
-export const useMDXFrontmatter = () => useMDXPageData().frontmatter;
-export const useMDXScope = <H extends string = string>() =>
-  useMDXPageData<H>().scope;
+export function useMDXFrontmatter(): MDXPageData["frontmatter"] {
+  return useMDXPageData().frontmatter;
+}
+export function useMDXScope<H extends string = string>(): MDXPageData["scope"] {
+  return useMDXPageData<H>().scope;
+}

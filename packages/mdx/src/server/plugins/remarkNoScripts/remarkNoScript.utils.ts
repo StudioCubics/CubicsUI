@@ -29,7 +29,7 @@ export function hasScript(node: Nodes): boolean {
   return false;
 }
 
-export function noScriptsWalk(node: Nodes) {
+export function noScriptsWalk(node: Nodes): void {
   if (hasScript(node)) {
     throw new Error(
       `Scripts are not allowed in MDX content (found "${node.type}")`,

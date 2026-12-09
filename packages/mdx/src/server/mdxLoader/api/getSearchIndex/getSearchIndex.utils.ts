@@ -1,58 +1,107 @@
+import { encodeTextFragment } from "@cubicsui/utils";
 import GithubSlugger from "github-slugger";
+import type { Nodes, Parents, Root } from "mdast";
+import { serialize } from "next-mdx-remote-client/serialize";
+import remarkGfm from "remark-gfm";
+import { SKIP, visit } from "unist-util-visit";
+import type { SearchChunk } from "./getSearchIndex.types";
 
-export const stripMarkdown = (s: string) =>
-  s
-    // --- Remove non-content blocks ---
-    .replace(/\{\/\*[\s\S]*?\*\/\}/g, "") // MDX comments: {/* ... */}
-    .replace(/<!--[\s\S]*?-->/g, "") // HTML comments: <!-- ... -->
-    .replace(/^(import|export)\s.+$/gm, "") // MDX import/export statements
-    .replace(/^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?\s*$/gm, "") // table separator rows: |---|---|
-    // .replace(/^\s*\|.*\|\s*$/gm, (row) => row.replace(/\|/g, " ")) // table rows → plain cells
-    .replace(/^\s*([-*_])\1{2,}\s*$/gm, "") // horizontal rules: ---, ***, ___
+// node types whose content isn't prose
+const NON_PROSE = new Set([
+  "mdxjsEsm", // import/export
+  "mdxFlowExpression", // {/* */} and {expr} blocks
+  "mdxTextExpression", // inline {expr}
+  "code", // fenced code
+  "html",
+  "yaml",
+]);
 
-    // --- Unwrap markup, keep the readable text ---
-    .replace(/^\s*>\s*\[!\w+\][^\S\n]*/gm, "") // callout marker: `> [!NOTE] Title` → `Title`
-    .replace(/<[^>]+>/g, " ") // JSX/HTML tags → space
-    .replace(/!\[([^\]]*)\]\([^)]*\)/g, "$1") // images: ![alt](src) → alt
-    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1") // links: [text](url) → text
-    .replace(/[*_`>#~]/g, "") // leftover inline syntax: bold, italic, code, quotes, headings, strikethrough
+// containers whose children are blocks, so they need a newline between them
+const BLOCK = new Set([
+  "list",
+  "listItem",
+  "blockquote",
+  "table",
+  "footnoteDefinition",
+  "mdxJsxFlowElement",
+]);
 
-    // --- Normalize whitespace ---
-    .replace(/[^\S\n]+/g, " ") // collapse spaces/tabs, keep newlines
-    .replace(/ ?\n ?/g, "\n") // trim spaces around newlines
-    .replace(/\n{3,}/g, "\n\n") // allow at most one blank line
-    .trim();
+// concatenate text nodes
+const formatText = (node: Nodes): string => {
+  // if (node.type === "code") return node.value;
+  if (node.type === "break") return "\n";
+  if (node.type === "tableRow") {
+    // cells separated by " | ", the |---| separator row isn't in the AST so it never appears
+    return (node.children as Nodes[]).map(formatText).join(" | ");
+  }
+  if ("value" in node) return node.value;
+  if ("children" in node) {
+    return (node.children as Nodes[])
+      .map(formatText)
+      .join(BLOCK.has(node.type) ? "\n" : "");
+  }
+  return "";
+};
+// text fragment must sit inside one element: first cell / first list item / first line
+const target = (node: Nodes): string => {
+  if (node.type === "table") return formatText(node.children[0].children[0]);
+  if (node.type === "list") return formatText(node.children[0]);
+  return formatText(node);
+};
 
-// TODO this shit is terrible get rid of it and store text fragment instead
+// Fragments can't span blocks, so only the first non-empty line is targeted.
+// Long blocks use the `start,end` range form to keep URLs short.
+function toFragment(content: string) {
+  const line = content.split("\n").find((l) => l.trim()) ?? "";
+  const words = line.replace(/\s+/g, " ").trim().split(" ").filter(Boolean);
+  if (!words.length) return "";
+  if (words.length <= 8) return encodeTextFragment(words.join(" "));
+  return `${encodeTextFragment(words.slice(0, 4).join(" "))},${encodeTextFragment(words.slice(-4).join(" "))}`;
+}
+
 /** Splits an MDX body into one chunk per heading, ids match rehype-slug */
-export function chunkBody(body: string) {
+export async function chunkBody(body: string): Promise<SearchChunk[]> {
   const slugger = new GithubSlugger(); // same slugger rehype-slug uses
-  const chunks: { heading: string; id: string; content: string }[] = [];
-  let cur = { heading: "", id: "", lines: [] as string[] };
-  let inFence = false;
+  const chunks: SearchChunk[] = [];
 
-  const flush = () => {
-    const content = stripMarkdown(cur.lines.join("\n"));
-    if (content || cur.heading) {
-      chunks.push({ heading: cur.heading, id: cur.id, content });
+  // runs on the parsed MDX tree during compilation
+  const collectChunks = () => (tree: Root) => {
+    visit(tree, (node, index, parent) => {
+      if (!NON_PROSE.has(node.type) || !parent || index === undefined) return;
+      (parent as Parents).children.splice(index, 1);
+      return [SKIP, index]; // revisit the same index after removal
+    });
+
+    let heading = "";
+    let id = "";
+
+    for (const node of tree.children) {
+      const content = formatText(node).trim();
+      if (node.type === "heading") {
+        heading = content;
+        id = slugger.slug(heading);
+        chunks.push({ heading, id, content: "", fragment: "" }); // heading itself is searchable, anchor only
+      } else if (content) {
+        chunks.push({
+          heading,
+          id,
+          content,
+          fragment: toFragment(target(node)),
+        });
+      }
     }
   };
 
-  for (const line of body.split("\n")) {
-    if (line.trimStart().startsWith("```")) {
-      inFence = !inFence;
-      continue; // code blocks are excluded from the index
-    }
-    if (inFence) continue;
-    const m = /^#{1,6}\s+(.+)$/.exec(line);
-    if (m) {
-      flush();
-      const heading = stripMarkdown(m[1]);
-      cur = { heading, id: slugger.slug(heading), lines: [] };
-    } else {
-      cur.lines.push(line);
-    }
-  }
-  flush();
-  return chunks;
+  const res = await serialize({
+    source: body,
+    options: { mdxOptions: { remarkPlugins: [remarkGfm, collectChunks] } },
+  });
+
+  if ("error" in res)
+    console.error(
+      "getSearchIndex skipped page due to invalid MDX!\n",
+      res.error,
+    );
+
+  return chunks; // invalid MDX → page skipped
 }

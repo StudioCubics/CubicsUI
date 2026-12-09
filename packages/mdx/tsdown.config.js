@@ -13,9 +13,7 @@ export default defineConfig({
   unbundle: true,
   deps: {
     onlyBundle: [],
-    neverBundle: [
-      /\.module\.css$/,
-    ]
+    neverBundle: [/\.module\.css$/],
   },
   suppressWarnings: [/module level directive "use client"/],
   copy: async () => {

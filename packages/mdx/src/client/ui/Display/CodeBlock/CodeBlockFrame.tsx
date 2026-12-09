@@ -1,6 +1,6 @@
 import { CopyButton } from "@cubicsui/components";
 import { cn } from "@cubicsui/utils";
-import type { ReactNode } from "react";
+import type { ReactElement, ReactNode } from "react";
 import styles from "./CodeBlock.module.css";
 
 type CodeBlockFrameProps = {
@@ -10,10 +10,10 @@ type CodeBlockFrameProps = {
   children: ReactNode;
 };
 
-export function CodeBlockFrame(props: CodeBlockFrameProps) {
+export function CodeBlockFrame(props: CodeBlockFrameProps): ReactElement {
   const { icon, title, code, children } = props;
   return (
-    <div className={cn(styles.root, "codeblock")}>
+    <div className={cn(styles.root, "breakout", "codeblock")}>
       {/* Header div */}
       {(icon || title) && (
         <div className={cn(styles.header)}>

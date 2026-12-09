@@ -1,12 +1,17 @@
-import type { ListDefaultHrefType, ListItemProps } from "@cubicsui/components";
+import type { ListItemProps } from "@cubicsui/components";
+import type { DefaultHref } from "@cubicsui/types";
 import { toCapitalised } from "@cubicsui/utils";
-import type { MDXLoaderContext, TrieNode } from "../../mdxLoader.types";
+import type {
+  MDXLoaderContext,
+  MDXLoaderGetPageTreeReturn,
+  TrieNode,
+} from "../../mdxLoader.types";
 import { readFrontmatter, safeReadMeta } from "./getPageTree.utils";
 
 export function createGetPageTree(ctx: MDXLoaderContext) {
   const { pageTrie } = ctx;
 
-  async function buildNodes<T extends ListDefaultHrefType>(
+  async function buildNodes<T extends DefaultHref>(
     node: TrieNode,
     pathSegments: string[],
     baseHref: string,
@@ -72,9 +77,9 @@ export function createGetPageTree(ctx: MDXLoaderContext) {
    * `readMeta` is provided and resolves for that folder).
    * @param baseHref - URL prefix prepended to each page's href, e.g. `"/docs"`.
    */
-  return async function getPageTree<T extends ListDefaultHrefType>(
+  return async function getPageTree<T extends DefaultHref>(
     baseHref: string,
-  ): Promise<ListItemProps<T>[]> {
+  ): MDXLoaderGetPageTreeReturn<T> {
     // Strip trailing slashes so hrefs never contain `//`.
     return buildNodes<T>(pageTrie, [], baseHref.replace(/\/+$/, ""));
   };

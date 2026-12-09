@@ -91,7 +91,7 @@ export interface SandcubeRunnerProps {
   files: SandcubeFiles;
   entry: string;
 }
-export function SandcubeRunner(props: SandcubeRunnerProps) {
+export function SandcubeRunner(props: SandcubeRunnerProps): React.ReactElement {
   const { files, entry } = props;
 
   // Recompile whenever any file changes. The runner always renders the entry

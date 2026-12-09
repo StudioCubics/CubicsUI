@@ -2,7 +2,7 @@ import type { Blockquote, Parent, PhrasingContent, RootContent } from "mdast";
 import type { MdxJsxFlowElement } from "mdast-util-mdx-jsx";
 
 // Matches "[!TYPE]" optionally followed by a custom title on the same line
-export const REMARK_CALLOUT_MARKER = /^\[!([A-Za-z]+)\][ \t]*([^\n]*)/;
+export const REMARK_CALLOUT_MARKER: RegExp = /^\[!([A-Za-z]+)\][ \t]*([^\n]*)/;
 
 export const DEFAULT_REMARK_CALLOUT_TYPES = [
   "note",
@@ -75,7 +75,7 @@ export function toCallout(
 }
 
 // Depth-first walk that replaces matching blockquotes in their parent
-export function calloutWalk(node: Parent, types: readonly string[]) {
+export function calloutWalk(node: Parent, types: readonly string[]): void {
   node.children.forEach((child, i) => {
     if (child.type === "blockquote") {
       const callout = toCallout(child, types);
