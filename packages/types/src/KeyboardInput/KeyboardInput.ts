@@ -4,5 +4,5 @@ import type { KeyboardEventKeyValue } from "../KeyboardEventKey/KeyboardEventKey
  * - A single key.
  * - An array of keys representing a combination.
  * - A nested array of key combinations representing alternatives.
- * @template T - The allowed key value type. Defaults to `KeyboardEventKeyValue`.*/
+ * @template T - The allowed key value type. Defaults to {@link KeyboardEventKeyValue}.*/
 export type KeyboardInput<T = KeyboardEventKeyValue> = T | T[] | T[][];
