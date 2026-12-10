@@ -90,11 +90,13 @@ function normalizeColor(value?: string): string | undefined {
 /**
  * Normalizes width, height and their min/max values.
  * - `number` and bare numeric strings → `px`
+ * - `"full"` becomes 100%
  * - everything else (`50%`, `auto`, `calc()`, `fit-content`) passes through
  */
 function normalizeSize(value?: string | number): string | undefined {
   if (value === undefined || value === null) return undefined;
   if (typeof value === "number") return `${value}px`;
+  if (value == "full") return `100%`;
   return /^-?\d*\.?\d+$/.test(value) ? `${Number(value)}px` : value;
 }
 

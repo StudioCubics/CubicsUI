@@ -276,33 +276,34 @@ export interface GlobalCssVars {
     headerSecondaryHeight: CssLength;
   };
 }
+export type SizeToken = "full";
 /** Props that control the size of the box */
 export type SizeStyleProps = {
   /** Minimum width, numbers are `px` `min-width` */
-  minWidth?: CSSProperties["minWidth"];
+  minWidth?: SizeToken | CSSProperties["minWidth"];
   /** Width, numbers are `px` `width` */
-  width?: CSSProperties["width"];
+  width?: SizeToken | CSSProperties["width"];
   /** Maximum width, numbers are `px` `max-width` */
-  maxWidth?: CSSProperties["maxWidth"];
+  maxWidth?: SizeToken | CSSProperties["maxWidth"];
   /** Minimum height, numbers are `px` `min-height` */
-  minHeight?: CSSProperties["minHeight"];
+  minHeight?: SizeToken | CSSProperties["minHeight"];
   /** Height, numbers are `px` `height` */
-  height?: CSSProperties["height"];
+  height?: SizeToken | CSSProperties["height"];
   /** Maximum height, numbers are `px` `max-height` */
-  maxHeight?: CSSProperties["maxHeight"];
+  maxHeight?: SizeToken | CSSProperties["maxHeight"];
 
   /** Alias for `minWidth` */
-  minw?: CSSProperties["minWidth"];
+  minw?: SizeToken | CSSProperties["minWidth"];
   /** Alias for `width` */
-  w?: CSSProperties["width"];
+  w?: SizeToken | CSSProperties["width"];
   /** Alias for `maxWidth` */
-  maxw?: CSSProperties["maxWidth"];
+  maxw?: SizeToken | CSSProperties["maxWidth"];
   /** Alias for `minHeight` */
-  minh?: CSSProperties["minHeight"];
+  minh?: SizeToken | CSSProperties["minHeight"];
   /** Alias for `height` */
-  h?: CSSProperties["height"];
+  h?: SizeToken | CSSProperties["height"];
   /** Alias for `maxHeight` */
-  maxh?: CSSProperties["maxHeight"];
+  maxh?: SizeToken | CSSProperties["maxHeight"];
 };
 
 /** Props that control the font of the box */
