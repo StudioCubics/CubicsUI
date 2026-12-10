@@ -13,6 +13,7 @@ function FlexBase<C extends ElementType = "div">(
     style,
     className,
     inline,
+    centerContent,
     justify,
     alignContent,
     alignSelf,
@@ -31,7 +32,12 @@ function FlexBase<C extends ElementType = "div">(
   return (
     <Box
       {...(rest as BoxProps<"div">)}
-      className={cn(className, styles.root, inline && styles.inline)}
+      className={cn(
+        className,
+        styles.root,
+        inline && styles.inline,
+        centerContent && styles.centerContent,
+      )}
       style={{
         justifyContent: justify,
         alignSelf,

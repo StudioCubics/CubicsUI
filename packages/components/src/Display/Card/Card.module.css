@@ -9,7 +9,7 @@
   color: var(--color, var(--color-on-background));
   font-size: var(--fs-md);
 }
-.root.centered {
+.root.centereContent {
   justify-content: center;
   align-items: center;
 }

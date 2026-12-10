@@ -48,7 +48,7 @@ export interface CardBaseProps {
   fixedHeight?: string;
 
   /** Center the content inside the card, this will not center inside `<CardContent/>` only when using like `<Card>{content}</Card>` */
-  centered?: boolean;
+  centerContent?: boolean;
 }
 
 interface CardOverflowProps {

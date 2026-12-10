@@ -4,3 +4,7 @@
 .root.inline {
   display: inline-flex;
 }
+.root.centerContent {
+  justify-content: center;
+  align-items: center;
+}

@@ -6,6 +6,8 @@ import type { BoxBaseProps } from "../Box/Box.types";
 export interface FlexBaseProps extends BoxBaseProps {
   /** Uses `display: inline-flex` instead of `display: flex` when set to true. */
   inline?: boolean;
+  /** Center the content inside the flexbox in both axis */
+  centerContent?: boolean;
   /** Main axis alignment `justify-content`*/
   justify?: CSSProperties["justifyContent"];
   /** Cross axis alignment of wrapped lines `align-content`*/
