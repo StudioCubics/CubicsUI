@@ -215,7 +215,7 @@ A token is only mapped when it is the whole value. `bg="surface"` becomes `var(-
             <Box bg="primary" p={4} brtl="xl" brbr="xl">
               Single corners
             </Box>
-            <Box bg="primary" p={4} br="pill">
+            <Box bg="primary" py={4} px={16} br="pill">
               Pill
             </Box>
           </Box>
@@ -321,8 +321,9 @@ Use `as` to change the rendered element. Element props are typed accordingly.
 ```
 
 ## API
-### Props
-#### BoxProps
+
+### BoxProps
+
 Props of `Box`, merged with the props of the element set by `as`, defaults to a `<div/>`
 ```ts
 type BoxProps<C extends ElementType = "div"> = PolymorphicComponentProps<
@@ -330,7 +331,9 @@ type BoxProps<C extends ElementType = "div"> = PolymorphicComponentProps<
   BoxBaseProps
 >;
 ```
-#### BoxBaseProps
+
+
+### BoxBaseProps
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -399,3 +402,4 @@ type BoxProps<C extends ElementType = "div"> = PolymorphicComponentProps<
 | **pl** | `GapToken \| CSSProperties["paddingLeft"]` | `—` | Alias for `paddingLeft` |
 | **pb** | `GapToken \| CSSProperties["paddingBottom"]` | `—` | Alias for `paddingBottom` |
 | **pr** | `GapToken \| CSSProperties["paddingRight"]` | `—` | Alias for `paddingRight` |
+

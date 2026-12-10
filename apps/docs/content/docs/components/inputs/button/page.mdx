@@ -5,7 +5,7 @@ id: button
 packageVersion: 0.0.0
 toc: true
 breadcrumbs: true
-description: A flexible button with multiple variants.
+description: 'A flexible button with multiple variants, colors and sizes.'
 ---
 
 {/* 
@@ -42,7 +42,7 @@ There are multiple colors for you to chose from the main default color should be
 <Sandcube title="Button Colors">
     <SandcubeFile path="/App.tsx">
       ```tsx
-      import { Button, type ButtonProps } from "@cubicsui/components";
+      import { Button, type ButtonProps, Flex } from "@cubicsui/components";
       export default function App() {
         const variants: ButtonProps["variant"][] = [
           undefined, // This is the default
@@ -59,18 +59,20 @@ There are multiple colors for you to chose from the main default color should be
           "success",
         ];
         return (
-          <div>
+          <Flex wrap="wrap" gap={4}>
             {variants.map((v) => (
-              <div key={v ?? "default"}>
+              <Flex direction="column" gap={1} key={v ?? "default"}>
                 <h5>{v ?? "default"}</h5>
                 {colors.map((c) => (
-                  <Button key={c ?? "default"} variant={v} color={c}>
-                    {c ?? "default"}
-                  </Button>
+                  <Flex key={c ?? "default"} gap={1}>
+                    <Button variant={v} color={c}>
+                      {c ?? "default"}
+                    </Button>
+                  </Flex>
                 ))}
-              </div>
+              </Flex>
             ))}
-          </div>
+          </Flex>
         );
       }
 
@@ -186,7 +188,7 @@ Every button has a ripple effect on click. It can be configured through `slotPro
 
 ## API
 
-### Props
+### ButtonBaseProps
 
 Props specific to the Button component.
 | Prop | Type | Default | Description |
@@ -203,7 +205,8 @@ Props specific to the Button component.
 | **color** | `"primary" \| "secondary" \| "tertiary" \| "error" \| "warn" \| "success"` | `—` | Color theme of the button. |
 | **slotProps** | `ButtonSlotProps` | `—` | Slot props for customizing internal elements.  [ButtonSlotProps](/docs/components/inputs/button#buttonslotprops) |
 
-### SlotProps
+
+### ButtonSlotProps
 
 The slot props for the button
 | Prop | Type | Default | Description |
@@ -211,3 +214,4 @@ The slot props for the button
 | **ripple** | `UseRippleProps` | `—` | Props for the useRipple component  [UseRippleProps](/docs/components/misc/ripple#userippleprops) |
 | **startIcon** | `ComponentProps` | `—` | Wrapper span for the start icon. |
 | **endIcon** | `ComponentProps` | `—` | Wrapper span for the end icon. |
+

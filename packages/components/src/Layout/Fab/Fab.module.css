@@ -14,8 +14,8 @@
 .slot {
   display: flex;
   flex-direction: row;
-  gap: var(--gap);
-  padding: var(--gap);
+  gap: var(--gap-1);
+  padding: var(--gap-1);
 }
 
 .corner[data-position^="top"] {

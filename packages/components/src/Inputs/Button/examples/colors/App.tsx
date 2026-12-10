@@ -1,4 +1,4 @@
-import { Button, type ButtonProps } from "@cubicsui/components";
+import { Button, type ButtonProps, Flex } from "@cubicsui/components";
 export default function App() {
   const variants: ButtonProps["variant"][] = [
     undefined, // This is the default
@@ -15,17 +15,19 @@ export default function App() {
     "success",
   ];
   return (
-    <div>
+    <Flex wrap="wrap" gap={4}>
       {variants.map((v) => (
-        <div key={v ?? "default"}>
+        <Flex direction="column" gap={1} key={v ?? "default"}>
           <h5>{v ?? "default"}</h5>
           {colors.map((c) => (
-            <Button key={c ?? "default"} variant={v} color={c}>
-              {c ?? "default"}
-            </Button>
+            <Flex key={c ?? "default"} gap={1}>
+              <Button variant={v} color={c}>
+                {c ?? "default"}
+              </Button>
+            </Flex>
           ))}
-        </div>
+        </Flex>
       ))}
-    </div>
+    </Flex>
   );
 }

@@ -20,29 +20,39 @@ will be replaced whenever sync-docs job runs.
 
 ## API
 
-### Props
-  [KeyboardEventKeyValue](/docs/utils/types/dist/keyboardEventKey/keyboardEventKey.d.mts#keyboardeventkeyvalue)  weqewqesd a
+### KbdKeyProps
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| **content** | `string` | `—` | The content of the key in string |
+| **sizeX** | `number` | `1` | The width of the key |
+| **sizeY** | `number` | `1` | The height of the key |
+
+
+### KbdKey
+
+Check  [KeyboardEventKeyValue](/docs/types/keyboardEventKey#keyboardeventkeyvalue) for a list of values that can be passed, a random string can also be passed
 ```ts
-type KbdKey = KeyboardEventKeyValue | (string & {}) | KbdKeyProps;
+type KbdKey = KbdKeyProps | KeyboardEventKeyValue | (string & {});
 ```
 
-```ts
-type KbdKeyArray = KbdKey[];
-```
 
-```ts
-type KbdKeyNestedArray = KbdKey[][];
-```
+### KbdKeys
 
 ```ts
 type KbdKeys = KeyboardInput<KbdKey>;
 ```
 
+
+### KbdProps
+
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| **keys** | `KbdKeys` | `—` | The keys to render based on  [KeyboardEventKeyValue](/docs/utils/types/dist/keyboardEventKey/keyboardEventKey.d.mts#keyboardeventkeyvalue) |
+| **keys** | `KbdKeys` | `—` | The keys to render based on  [KeyboardEventKeyValue](/docs/types/keyboardEventKey#keyboardeventkeyvalue) |
 | **size** | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `—` | The size of the font and overall spacing |
 | **color** | `"primary" \| "secondary" \| "tertiary" \| "error" \| "warn" \| "success"` | `—` | Color theme of the Kbd. |
 | **realistic** | `boolean` | `—` | Renders a realistic keyboard key designed after one of my favourite logitech keyboard |
 | **fitContent** | `boolean` | `—` | When true the key grows to fit its text, otherwise the text shrinks to fit the key |
 | **grouped** | `boolean` | `—` | Renders each key combination inside a single kbd element. |
+
+

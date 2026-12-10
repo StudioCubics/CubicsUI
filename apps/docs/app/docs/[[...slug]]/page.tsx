@@ -21,7 +21,7 @@ export default async function Page({ params }: PageProps<"/docs/[[...slug]]">) {
 
   return (
     <PageLayoutMD
-      id={"DOCS_MAIN"}
+      id={`DOCS_MAIN_${slug?.join("-")}`}
       title={frontmatter.title}
       desc={frontmatter.description}
       tree={toc ? scope.toc : undefined}

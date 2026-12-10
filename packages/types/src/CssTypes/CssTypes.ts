@@ -1,6 +1,6 @@
 /** A CSS custom property name, e.g. `--gap` */
 export type CssVarName = `--${string}`;
-/** A `var()` reference to a CSS custom property, e.g. `var(--gap)` */
+/** A `var()` reference to a CSS custom property, e.g. `var(--gap-1)` */
 export type CssVar = `var(${CssVarName})`;
 /** `calc()`: basic arithmetic */
 export type CssCalc = `calc(${string})`;

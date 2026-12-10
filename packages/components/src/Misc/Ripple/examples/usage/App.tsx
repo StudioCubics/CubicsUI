@@ -6,7 +6,7 @@ export default function App() {
   const { createRipple, rippleElements } = useRipple();
   return (
     <Card
-      centered
+      centerContent
       fixedWidth="20ch"
       fixedHeight="20ch"
       style={{ position: "relative", userSelect: "none" }}

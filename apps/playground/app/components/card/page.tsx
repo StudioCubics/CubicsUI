@@ -251,8 +251,13 @@ export default function Page() {
       <h2>Layout props</h2>
       <section>
         <div className="column">
-          <h3>centered</h3>
-          <Card disablePadding centered fixedWidth="70px" fixedHeight="70px">
+          <h3>centerContent</h3>
+          <Card
+            disablePadding
+            centerContent
+            fixedWidth="70px"
+            fixedHeight="70px"
+          >
             <CubicsUIFavicon />
             Henlo
           </Card>

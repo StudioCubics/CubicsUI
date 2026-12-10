@@ -93,7 +93,7 @@
   font-size: 0.8em;
   color: var(--color-on-background-low);
   margin-left: var(--size);
-  margin-top: var(--gap);
+  margin-top: var(--gap-1);
   width: 0;
   min-width: 100%;
 }

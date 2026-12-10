@@ -61,7 +61,7 @@
 }
 /* Sizes */
 .root[data-size="xs"] {
-  --size: var(--gap);
+  --size: var(--gap-1);
   --br: var(--br-sm);
 }
 .root[data-size="sm"] {

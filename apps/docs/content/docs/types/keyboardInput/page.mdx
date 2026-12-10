@@ -15,6 +15,8 @@ will be replaced whenever sync-docs job runs.
 */}
 
 
+### KeyboardInput
+
 Represents keyboard input in one of three forms:
 - A single key.
 - An array of keys representing a combination.
@@ -22,3 +24,5 @@ Represents keyboard input in one of three forms:
 ```ts
 type KeyboardInput<T = KeyboardEventKeyValue> = T | T[] | T[][];
 ```
+
+

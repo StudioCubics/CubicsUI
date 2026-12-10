@@ -2,15 +2,18 @@ import type { KeyboardEventKeyValue, KeyboardInput } from "@cubicsui/types";
 import type { ComponentProps } from "react";
 
 export type KbdKeyProps = {
+  /** The content of the key in string */
   content: string;
+  /** The width of the key @default 1 */
   sizeX?: number;
+  /** The height of the key @default 1 */
   sizeY?: number;
 };
 
 export type KbdKeyList = Partial<Record<KeyboardEventKeyValue, KbdKeyProps>>;
 
-/** {@link KeyboardEventKeyValue}  weqewqesd a */
-export type KbdKey = KeyboardEventKeyValue | (string & {}) | KbdKeyProps;
+/** Check {@link KeyboardEventKeyValue} for a list of values that can be passed, a random string can also be passed */
+export type KbdKey = KbdKeyProps | KeyboardEventKeyValue | (string & {});
 export type KbdKeyArray = KbdKey[];
 export type KbdKeyNestedArray = KbdKey[][];
 export type KbdKeys = KeyboardInput<KbdKey>;

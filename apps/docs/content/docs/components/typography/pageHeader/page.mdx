@@ -22,11 +22,9 @@ will be replaced whenever sync-docs job runs.
 
 ### Props
 
-These are the only tags allowed by the PageHeader
-```ts
-type AllowedTags = "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
-```
 
+
+### PageHeaderProps
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -37,7 +35,11 @@ type AllowedTags = "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
 | **actions** | `ReactNode` | `—` | Action components that will be rendered to the top-right of the header in a `<div/>` |
 | **slotProps** | `PageHeaderSlotProps` | `—` | Slotprops of the Page header component  [PageHeaderSlotProps](/docs/components/typography/pageHeader#pageheaderslotprops) |
 
+
+
 ### SlotProps
+
+### PageHeaderSlotProps
 
 The slots are of this shapes
 ```
@@ -54,3 +56,4 @@ root
 | **title** | `ComponentProps` | `—` | The  [AllowedTag](#allowedtag) wrapping the title |
 | **actions** | `ComponentProps` | `—` | — |
 | **desc** | `ComponentProps` | `—` | — |
+

@@ -15,7 +15,7 @@ export default function App() {
       <Box bg="primary" p={4} brtl="xl" brbr="xl">
         Single corners
       </Box>
-      <Box bg="primary" p={4} br="pill">
+      <Box bg="primary" py={4} px={16} br="pill">
         Pill
       </Box>
     </Box>

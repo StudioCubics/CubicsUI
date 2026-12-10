@@ -24,7 +24,7 @@ code {
   color: var(--color-on-surface);
   background: var(--color-surface);
   border-radius: var(--br-sm);
-  padding-inline: var(--gap);
+  padding-inline: var(--gap-1);
   overflow: auto;
 }
 

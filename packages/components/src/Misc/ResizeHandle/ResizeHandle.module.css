@@ -25,7 +25,7 @@
   background: color-mix(in srgb, var(--color) 80%, black);
 }
 .root[data-size="xs"] {
-  --size: var(--gap);
+  --size: var(--gap-1);
   --br: var(--br-xs);
 }
 .root[data-size="sm"] {

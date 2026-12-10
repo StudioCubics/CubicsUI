@@ -24,14 +24,14 @@
 .root[data-size="xs"] {
   --sidebar-open-width: 16rem;
   --sidebar-closed-width: 1.75rem;
-  --size: calc(var(--gap) / 2);
+  --size: calc(var(--gap-1) / 2);
   --br: var(--br-sm);
   --header-height: min(60px, 5dvh);
 }
 .root[data-size="sm"] {
   --sidebar-open-width: 17rem;
   --sidebar-closed-width: 2.5rem;
-  --size: var(--gap);
+  --size: var(--gap-1);
   --br: var(--br-md);
   --header-height: min(70px, 6dvh);
 }

@@ -10,17 +10,36 @@ import { SearchIcon } from "@cubicsui/icons";
 import { useSearch } from "@cubicsui/mdx/client";
 import Link from "next/link";
 import { useState } from "react";
-import { embedQuery, isModelReady, warmupModel } from "@/lib/utils/embedQuery";
+import {
+  embedQuery,
+  isModelReady,
+  type ModelStatus,
+  warmupModel,
+} from "@/lib/utils/embedQuery";
 
 export function SearchPopover() {
-  const [enabled, setEnabled] = useState(false);
   const { sidebarOpen } = useSidebarLayout();
-  const { query, results, loading } = useSearch({
+  const { query, preload, results, loading } = useSearch({
     indexUrl: "/api/search",
     embedQuery,
-    enabled,
   });
-  const [modelReady, setModelReady] = useState(isModelReady());
+  const [modelStatus, setModelStatus] = useState<ModelStatus>(
+    isModelReady() ? "ready" : "idle",
+  );
+  // console.log(JSON.stringify({ ...status, model: modelStatus }))
+
+  // Starts both downloads, both are idempotent so calling it repeatedly is safe
+  function warmup() {
+    preload().catch(() => console.error("Error preloading index!"));
+    if (modelStatus === "ready" || modelStatus === "loading") return;
+    setModelStatus("loading");
+    warmupModel()
+      .then(() => setModelStatus("ready"))
+      .catch(() => {
+        console.error("Error warmingup model!");
+        setModelStatus("error");
+      });
+  }
   return (
     <SearchCenter
       expandableHits
@@ -29,6 +48,7 @@ export function SearchPopover() {
         ["Control", "k"],
         ["Meta", "k"],
       ]}
+      slotProps={{ trigger: { onPointerEnter: warmup, onClick: warmup } }}
       trigger={
         sidebarOpen ? (
           <TextInput
@@ -52,25 +72,18 @@ export function SearchPopover() {
         )
       }
       hits={results?.hits ?? []}
-      loading={loading || !modelReady}
       renderHit={(hit) => {
         return {
           id: hit.id,
-          title: hit.document.heading,
-          subtitle: hit.document.title,
+          title: hit.document.title,
+          subtitle: hit.document.heading,
           href: hit.document.url,
           desc: hit.document.content && <pre>{hit.document.content}</pre>,
         };
       }}
       LinkComponent={Link}
       onChange={(e) => query(e.target.value)}
-      onDialogOpen={() => {
-        setEnabled((p) => !p);
-        if (modelReady) return;
-        warmupModel()
-          .then(() => setModelReady(true))
-          .catch(() => {});
-      }}
+      loading={loading || modelStatus === "loading"}
     />
   );
 }

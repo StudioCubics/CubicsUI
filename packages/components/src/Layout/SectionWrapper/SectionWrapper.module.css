@@ -56,7 +56,7 @@
   --border-color: var(--color-error-alpha);
 }
 .root[data-size="xs"] {
-  --size: var(--gap);
+  --size: var(--gap-1);
   --fs: var(--fs-xs);
 }
 .root[data-size="sm"] {

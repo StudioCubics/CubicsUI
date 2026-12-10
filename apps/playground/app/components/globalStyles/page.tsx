@@ -44,7 +44,7 @@ export default function Page() {
       <section className={"row"}>
         {["xs", "sm", "md", "lg", "xl", "2xl", "3xl", "4xl"].map((s) => (
           <Card
-            centered
+            centerContent
             disablePadding
             key={s}
             fixedWidth="90px"
@@ -100,7 +100,7 @@ export default function Page() {
               style={{ backdropFilter: `blur(var(--blur-${b}))` }}
               fixedHeight="250px"
               fixedWidth="250px"
-              centered
+              centerContent
             >
               --blur-{b} : <CssVarValue name={`--blur-${b}`} />
             </Card>

@@ -6,7 +6,7 @@
   --color-active: var(--color-on-background);
   --glider-color: var(--color-primary);
 
-  --size: var(--gap);
+  --size: var(--gap-1);
   --br: var(--br-md);
   --fs: var(--fs-md);
   list-style-type: none;
@@ -37,13 +37,13 @@
 /* Sizes */
 .root[data-size="xs"],
 .root > li[data-size="xs"] {
-  --size: calc(var(--gap) / 2);
+  --size: calc(var(--gap-1) / 2);
   --br: var(--br-xs);
   --fs: var(--fs-xs);
 }
 .root[data-size="sm"],
 .root > li[data-size="sm"] {
-  --size: var(--gap);
+  --size: var(--gap-1);
   --br: var(--br-sm);
   --fs: var(--fs-sm);
 }

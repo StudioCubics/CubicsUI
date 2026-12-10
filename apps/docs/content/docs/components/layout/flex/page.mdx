@@ -199,16 +199,21 @@ Use `as` to change the rendered element. Element props are typed accordingly.
 
 ### Props
 #### FlexProps
+### FlexProps
 
 ```ts
 type FlexProps<C extends ElementType = "div"> =
   PolymorphicComponentProps<C, FlexBaseProps>;
 ```
+
+
 #### FlexBaseProps
+### FlexBaseProps
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | **inline** | `boolean` | `—` | Uses `display: inline-flex` instead of `display: flex` when set to true. |
+| **centerContent** | `boolean` | `—` | Center the content inside the flexbox in both axis |
 | **justify** | `CSSProperties["justifyContent"]` | `—` | Main axis alignment `justify-content` |
 | **alignContent** | `CSSProperties["alignContent"]` | `—` | Cross axis alignment of wrapped lines `align-content` |
 | **alignSelf** | `CSSProperties["alignSelf"]` | `—` | Cross axis alignment of this item, overrides the parent's `align` `align-self` |
@@ -286,3 +291,4 @@ type FlexProps<C extends ElementType = "div"> =
 | **pl** | `GapToken \| CSSProperties["paddingLeft"]` | `—` | Alias for `paddingLeft` |
 | **pb** | `GapToken \| CSSProperties["paddingBottom"]` | `—` | Alias for `paddingBottom` |
 | **pr** | `GapToken \| CSSProperties["paddingRight"]` | `—` | Alias for `paddingRight` |
+

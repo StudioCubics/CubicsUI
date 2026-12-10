@@ -1,5 +1,5 @@
 .root {
-  --size: var(--gap);
+  --size: var(--gap-1);
   list-style-type: none;
   position: relative;
   height: max-content;

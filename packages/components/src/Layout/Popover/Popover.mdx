@@ -1,0 +1,85 @@
+---
+toc: true
+breadcrumbs: true
+description: "A polymorphic popover built on the native Popover API, with controlled and uncontrolled modes."
+---
+
+## Usage
+
+The `Popover` component should be used in scenarios where you want to bind a dialog to a trigger instead of opening in the center of the screen, for that check out (Dialog)[/docs/components/layout/dialog]  
+
+## Hybrid
+
+### Uncontrolled
+
+Pass an `id` and point a trigger at it with `popoverTarget`. The browser handles opening, closing, light dismiss and anchoring through CSS anchor positioning, so no state is needed.
+
+<auto-sandcube src="./examples/uncontrolled" title="Uncontrolled Popover"/>
+
+### Controlled
+
+Pass `open` and `anchorEl`. The popover is placed against the anchor with `top` and `left`, so the anchor can also be a virtual element (see `AnchorLike`), like a cursor position for a context menu. `onClose` runs when the popover closes itself, e.g. on light dismiss, so use it to sync your state.
+
+> [!NOTE]
+> `unmountOnExit` only works in controlled mode, as the lifecycle of the component isnt controlled by react.
+
+<auto-sandcube src="./examples/controlled" title="Controlled Popover"/>
+
+## Positioning
+
+`positionArea` and `offset` control where the popover sits relative to the anchor. The position is kept inside the viewport (see `SafePositionOptions`).
+
+<auto-sandcube src="./examples/positioning" title="Positioning"/>
+{/* 
+
+## Transform origin
+
+`transformOrigin` sets the point the popover animates in and out from. Match it to `positionArea` so it grows out of the anchor.
+
+<auto-sandcube src="./examples/transformOrigin" title="Transform Origin"/>
+
+## Anchor width
+
+Use `anchorWidth` to make the popover as wide as its anchor instead of fitting its content. This is useful for selects and comboboxes.
+
+<auto-sandcube src="./examples/anchorWidth" title="Anchor Width"/>
+
+## Portal
+
+By default the popover renders in a portal on `document.body`. Use `disablePortal` to render it in place.
+
+## Popover type
+
+`popover` maps to the native attribute and defaults to `"auto"`.
+
+- `"auto"`: closes on outside click and `Escape`, and closes other auto popovers.
+- `"manual"`: only closes when you close it.
+
+## Polymorphic
+
+Use `as` to change the rendered element. Element props are typed accordingly.
+
+```tsx
+<Popover as="article" id="menu">
+  Content
+</Popover>
+``` */}
+
+## Accessibility
+
+- Built on the native Popover API, so the top layer, `Escape` handling and light dismiss come from the browser.
+- Use a `<button>` with `popoverTarget` as the trigger in uncontrolled mode, so it is keyboard accessible.
+- Give the popover a role that matches its content (e.g. `role="menu"`, `role="dialog"`).
+
+## API
+
+### Props
+
+<auto-type-def path="./Popover.types.ts" name="PopoverProps" />
+<auto-type-def path="./Popover.types.ts" name="PopoverBaseProps" />
+
+### Modes
+
+<auto-type-def path="./Popover.types.ts" name="PopoverHybridProps" />
+<auto-type-def path="./Popover.types.ts" name="PopoverControlledProps" />
+<auto-type-def path="./Popover.types.ts" name="PopoverUncontrolledProps" />

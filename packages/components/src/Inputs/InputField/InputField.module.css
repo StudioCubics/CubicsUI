@@ -157,12 +157,12 @@
 .root[data-size="xs"] {
   --fs: var(--fs-xs);
   --br: var(--br-xs);
-  --size: calc(var(--gap) / var(--gr));
+  --size: calc(var(--gap-1) / var(--gr));
 }
 .root[data-size="sm"] {
   --fs: var(--fs-sm);
   --br: var(--br-sm);
-  --size: var(--gap);
+  --size: var(--gap-1);
 }
 .root[data-size="lg"] {
   --fs: var(--fs-lg);

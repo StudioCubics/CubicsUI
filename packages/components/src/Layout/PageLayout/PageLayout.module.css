@@ -53,7 +53,7 @@
   }
 }
 .root[data-size="xs"] {
-  --PageLayout-size: var(--gap);
+  --PageLayout-size: var(--gap-1);
 }
 .root[data-size="sm"] {
   --PageLayout-size: var(--gap-2);

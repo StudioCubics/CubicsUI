@@ -19,36 +19,9 @@ will be replaced whenever sync-docs job runs.
 
 ## API
 
-Represents a lowercase alphabetic key (`a`–`z`).
-```ts
-type KeyboardEventLetterKey =
-  | "a"
-  | "b"
-  | "c"
-  | "d"
-  | "e"
-  | "f"
-  | "g"
-  | "h"
-  | "i"
-  | "j"
-  | "k"
-  | "l"
-  | "m"
-  | "n"
-  | "o"
-  | "p"
-  | "q"
-  | "r"
-  | "s"
-  | "t"
-  | "u"
-  | "v"
-  | "w"
-  | "x"
-  | "y"
-  | "z";
-```
+
+### KeyboardEventDigitKey
+
 Represents a numeric digit key (`0`–`9`).
 ```ts
 type KeyboardEventDigitKey =
@@ -63,6 +36,10 @@ type KeyboardEventDigitKey =
   | "8"
   | "9";
 ```
+
+
+### KeyboardEventPunctuationKey
+
 Represents punctuation and symbol keys, including shifted characters.
 ```ts
 type KeyboardEventPunctuationKey =
@@ -99,6 +76,10 @@ type KeyboardEventPunctuationKey =
   | ">"
   | "?";
 ```
+
+
+### KeyboardEventModifierKey
+
 Represents keyboard modifier keys and modifier-lock keys.
 ```ts
 type KeyboardEventModifierKey =
@@ -117,10 +98,18 @@ type KeyboardEventModifierKey =
   | "Symbol"
   | "SymbolLock";
 ```
+
+
+### KeyboardEventWhitespaceKey
+
 Represents whitespace and line-control keys, such as Enter, Tab, and Space.
 ```ts
 type KeyboardEventWhitespaceKey = "Enter" | "Tab" | " ";
 ```
+
+
+### KeyboardEventNavigationKey
+
 Represents keyboard navigation keys, such as arrows, Home, End, and PageUp.
 ```ts
 type KeyboardEventNavigationKey =
@@ -133,6 +122,10 @@ type KeyboardEventNavigationKey =
   | "PageUp"
   | "PageDown";
 ```
+
+
+### KeyboardEventEditingKey
+
 Represents text editing and clipboard-related keys.
 ```ts
 type KeyboardEventEditingKey =
@@ -146,6 +139,10 @@ type KeyboardEventEditingKey =
   | "Undo"
   | "Redo";
 ```
+
+
+### KeyboardEventUIKey
+
 Represents general user-interface keys, such as Escape, ContextMenu, and Pause.
 ```ts
 type KeyboardEventUIKey =
@@ -161,6 +158,10 @@ type KeyboardEventUIKey =
   | "ZoomIn"
   | "ZoomOut";
 ```
+
+
+### KeyboardEventFunctionKey
+
 Represents function keys (`F1`–`F24`).
 ```ts
 type KeyboardEventFunctionKey =
@@ -189,6 +190,10 @@ type KeyboardEventFunctionKey =
   | "F23"
   | "F24";
 ```
+
+
+### KeyboardEventMediaKey
+
 Represents media playback and audio volume keys.
 ```ts
 type KeyboardEventMediaKey =
@@ -200,18 +205,34 @@ type KeyboardEventMediaKey =
   | "AudioVolumeDown"
   | "AudioVolumeMute";
 ```
+
+
+### KeyboardEventSpecialKey
+
 Represents special keyboard event values.
 ```ts
 type KeyboardEventSpecialKey = "Unidentified";
 ```
+
+
+### KeyboardEventEditingKeyExtra
+
 Represents additional text editing and selection keys.
 ```ts
 type KeyboardEventEditingKeyExtra = "CrSel" | "EraseEof" | "ExSel";
 ```
+
+
+### KeyboardEventUIKeyExtra
+
 Represents additional user-interface keys.
 ```ts
 type KeyboardEventUIKeyExtra = "Accept" | "Again" | "Attn" | "Props";
 ```
+
+
+### KeyboardEventDeviceKey
+
 Represents hardware and device-control keys.
 ```ts
 type KeyboardEventDeviceKey =
@@ -226,6 +247,10 @@ type KeyboardEventDeviceKey =
   | "Standby"
   | "WakeUp";
 ```
+
+
+### KeyboardEventIMEKey
+
 Represents input method editor (IME) and composition keys.
 ```ts
 type KeyboardEventIMEKey =
@@ -260,6 +285,10 @@ type KeyboardEventIMEKey =
   | "Zenkaku"
   | "ZenkakuHankaku";
 ```
+
+
+### KeyboardEventMediaKeyExtra
+
 Represents additional multimedia playback keys.
 ```ts
 type KeyboardEventMediaKeyExtra =
@@ -270,6 +299,10 @@ type KeyboardEventMediaKeyExtra =
   | "MediaRewind"
   | "MediaClose";
 ```
+
+
+### KeyboardEventAudioKey
+
 Represents additional audio control keys.
 ```ts
 type KeyboardEventAudioKey =
@@ -288,10 +321,18 @@ type KeyboardEventAudioKey =
   | "MicrophoneVolumeUp"
   | "MicrophoneVolumeMute";
 ```
+
+
+### KeyboardEventSoftKey
+
 Represents general-purpose virtual function keys.
 ```ts
 type KeyboardEventSoftKey = "Soft1" | "Soft2" | "Soft3" | "Soft4";
 ```
+
+
+### KeyboardEventMultimediaKey
+
 Represents extra keys found on multimedia keyboards, such as channel, mail, and document actions.
 ```ts
 type KeyboardEventMultimediaKey =
@@ -307,16 +348,28 @@ type KeyboardEventMultimediaKey =
   | "Save"
   | "SpellCheck";
 ```
+
+
+### KeyboardEventMultimediaNumpadKey
+
 Represents extra numpad keys found on multimedia keypads numbered `1`–`12`.
 ```ts
 type KeyboardEventMultimediaNumpadKey = "Key11" | "Key12";
 ```
+
+
+### KeyboardEventSpeechKey
+
 Represents speech recognition keys.
 ```ts
 type KeyboardEventSpeechKey =
   | "SpeechCorrectionList"
   | "SpeechInputToggle";
 ```
+
+
+### KeyboardEventApplicationKey
+
 Represents application launch keys.
 ```ts
 type KeyboardEventApplicationKey =
@@ -334,6 +387,10 @@ type KeyboardEventApplicationKey =
   | "LaunchWebCam"
   | "LaunchWordProcessor";
 ```
+
+
+### KeyboardEventBrowserKey
+
 Represents browser navigation keys.
 ```ts
 type KeyboardEventBrowserKey =
@@ -345,6 +402,10 @@ type KeyboardEventBrowserKey =
   | "BrowserSearch"
   | "BrowserStop";
 ```
+
+
+### KeyboardEventMobileKey
+
 Represents mobile phone keys.
 ```ts
 type KeyboardEventMobileKey =
@@ -361,6 +422,10 @@ type KeyboardEventMobileKey =
   | "MannerMode"
   | "VoiceDial";
 ```
+
+
+### KeyboardEventTVKey
+
 Represents TV keys.
 ```ts
 type KeyboardEventTVKey =
@@ -395,6 +460,10 @@ type KeyboardEventTVKey =
   | "TVTerrestrialDigital"
   | "TVTimer";
 ```
+
+
+### KeyboardEventMediaControllerKey
+
 Represents media controller keys, such as remote controls for TVs, audio systems, and set-top boxes.
 ```ts
 type KeyboardEventMediaControllerKey =
@@ -471,11 +540,19 @@ type KeyboardEventMediaControllerKey =
   | "Wink"
   | "ZoomToggle";
 ```
+
+
+### KeyboardEventKeyCombo
+
 Represents a combination of keyboard keys pressed together.
 Actual values depend on browser, operating system, keyboard, and layout.
 ```ts
 type KeyboardEventKeyCombo = KeyboardEventKeyValue[];
 ```
+
+
+### KeyboardEventKeyValue
+
 Represents the supported values of the `KeyboardEvent.key` property.
 ```ts
 type KeyboardEventKeyValue =
@@ -506,4 +583,6 @@ type KeyboardEventKeyValue =
   | KeyboardEventTVKey
   | KeyboardEventMediaControllerKey;
 ```
+
+
 

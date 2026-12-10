@@ -28,7 +28,7 @@ You can use the ripple on any surface that should convey a pressed or touched st
         const { createRipple, rippleElements } = useRipple();
         return (
           <Card
-            centered
+            centerContent
             fixedWidth="20ch"
             fixedHeight="20ch"
             style={{ position: "relative", userSelect: "none" }}
@@ -48,6 +48,7 @@ You can use the ripple on any surface that should convey a pressed or touched st
 ## API
 ### Props
 #### UseRippleProps
+### UseRippleProps
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -55,11 +56,13 @@ You can use the ripple on any surface that should convey a pressed or touched st
 | **color** | `CSSProperties["color"]` | `"currentColor"` | color of the ripple |
 | **disabled** | `boolean` | `false` | disabled ripple effect |
 
-#### UseRippleReturn
 
-```ts
-type UseRippleReturn<C extends HTMLElement> = {
-  createRipple: (event: TouchEvent<C> | MouseEvent<C>) => void;
-  rippleElements: ReactElement[];
-};
-```
+
+#### UseRippleReturn
+### UseRippleReturn
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| **createRipple** | `(event: TouchEvent \| MouseEvent) => void` | `—` | — |
+| **rippleElements** | `ReactElement[]` | `—` | — |
+

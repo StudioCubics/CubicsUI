@@ -2,6 +2,7 @@
 
 import type { FeatureExtractionPipeline } from "@huggingface/transformers";
 
+export type ModelStatus = "idle" | "loading" | "ready" | "error";
 let extractor: Promise<FeatureExtractionPipeline> | undefined;
 let loaded: FeatureExtractionPipeline | undefined; // set once the model is ready
 
@@ -32,6 +33,7 @@ export const isModelReady = () => !!loaded;
 
 /** Only embeds if the model is ready, otherwise returns undefined instantly */
 export async function embedQuery(text: string): Promise<number[] | undefined> {
+  console.log("embedQuery, model ready:", !!loaded);
   if (!loaded) return undefined;
   const out = await loaded(text, { pooling: "mean", normalize: true });
   return out.tolist()[0] as number[];

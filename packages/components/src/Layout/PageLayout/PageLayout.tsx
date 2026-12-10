@@ -35,8 +35,6 @@ function PageLayoutBase<C extends ElementType = "div">(
     slotProps = {},
     ...rest
   } = props as PageLayoutProps<"div">;
-  console.log(size, "size");
-
   const Component = (as || "div") as ElementType;
   const renderHeader = beforeHeader || afterHeader || title || desc || actions;
   const isHeaderCF = !disableContentFlow && !disableHeaderContentFlow;
