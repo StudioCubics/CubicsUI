@@ -2,26 +2,9 @@ import type {
   AnchorLike,
   Point2D,
   PositionHorizontal,
-  PositionString,
   PositionVertical,
 } from "@cubicsui/types";
-
-interface ParsedOrigin {
-  vertical: PositionVertical;
-  horizontal: PositionHorizontal;
-}
-
-export interface SafePositionOptions {
-  /** The area around the anchor where the popover should be positioned
-   * @default "bottom center" */
-  positionArea?: PositionString;
-  /** The offset between the anchor and the element, e.g. to make room for an arrow
-   * @default 0 */
-  offset?: number;
-  /** The minimum distance kept between the element and the viewport edges
-   * @default 0 */
-  viewportPadding?: number;
-}
+import type { SafePositionOptions } from "./calculateSafePosition.types";
 
 /**
  * Calculates safe position of an element within viewport relative to an anchor element
@@ -55,8 +38,17 @@ export function calculateSafePosition(
   const anchorRect = anchorElement.getBoundingClientRect();
   const viewportWidth = window.innerWidth;
   const viewportHeight = window.innerHeight;
+  const parts = positionArea.toLowerCase().trim().split(/\s+/);
 
-  const area = parsePositionArea(positionArea);
+  // Axes that aren't mentioned default to center, like CSS ("top" = "top center")
+  let vertical: PositionVertical = "center";
+  let horizontal: PositionHorizontal = "center";
+
+  for (const part of parts) {
+    if (part === "top" || part === "bottom") vertical = part;
+    else if (part === "left" || part === "right") horizontal = part;
+  }
+  const area = { vertical, horizontal };
   // Place the element in its grid cell around the anchor, flipping when the preferred side doesn't fit
   let x: number;
   if (area.horizontal === "center") {
@@ -105,18 +97,4 @@ export function calculateSafePosition(
   }
 
   return { x: Math.max(viewportPadding, x), y: Math.max(viewportPadding, y) };
-}
-
-function parsePositionArea(area: string): ParsedOrigin {
-  const parts = area.toLowerCase().trim().split(/\s+/);
-  // Axes that aren't mentioned default to center, like CSS ("top" = "top center")
-  let vertical: PositionVertical = "center";
-  let horizontal: PositionHorizontal = "center";
-
-  for (const part of parts) {
-    if (part === "top" || part === "bottom") vertical = part;
-    else if (part === "left" || part === "right") horizontal = part;
-  }
-
-  return { vertical, horizontal };
 }

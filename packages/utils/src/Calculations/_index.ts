@@ -1,1 +1,1 @@
-export * from "./calculateSafePosition";
+export * from "./calculateSafePosition/calculateSafePosition";
