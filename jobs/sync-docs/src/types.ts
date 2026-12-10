@@ -1,3 +1,4 @@
+import type { AttributeValue } from "@cubicsui/types";
 import type { Project } from "ts-morph";
 
 /** A leaf sidebar entry for a single component's doc page */
@@ -75,7 +76,7 @@ export type JSDocTagTransformer = (
  * Transforms MDX tag to what you want
  */
 export type MDXTagTransformer = (
-  attrs: Record<string, string | number | boolean>,
+  attrs: Record<string, AttributeValue>,
   mdxPath: string,
   context: Context,
 ) => string;

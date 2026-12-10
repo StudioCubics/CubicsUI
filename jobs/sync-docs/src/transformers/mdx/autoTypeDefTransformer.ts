@@ -1,7 +1,15 @@
 import path from "node:path";
+import type { AttributeValue } from "@cubicsui/types";
+import { clamp } from "@cubicsui/utils";
 import { ts } from "ts-morph";
-
 import type { Context, MDXTagTransformer } from "../../types.js";
+import { isExported } from "../../utils/isExported.js";
+
+interface AutoTypeDefAttrs {
+  path: string;
+  name: string;
+  level?: number;
+}
 
 interface PropEntry {
   name: string;
@@ -11,6 +19,29 @@ interface PropEntry {
   default: string;
   deprecated?: string;
 }
+
+interface ResolvedTypeProps {
+  mainDescription: string;
+  /** "interface" renders as a table, "type" renders as a code block */
+  kind: "interface" | "type";
+  /** Source text of the declaration, only set for kind "type" */
+  code: string;
+  result: PropEntry[];
+}
+
+/** Narrows parsed attrs to the shape `<auto-type-def/>` requires */
+function isAutoTypeDefAttrs(
+  attrs: Record<string, AttributeValue>,
+): attrs is Record<string, AttributeValue> & AutoTypeDefAttrs {
+  return (
+    typeof attrs.path === "string" &&
+    attrs.path !== "" &&
+    typeof attrs.name === "string" &&
+    attrs.name !== "" &&
+    (attrs.level === undefined || typeof attrs.level === "number")
+  );
+}
+
 /** Reads the leading JSDoc of a node as plain text, excluding @tags */
 function getLeadingJsDoc(node: ts.Node, sourceFile: ts.SourceFile): string {
   const ranges =
@@ -44,14 +75,6 @@ function extractJsDocTags(symbol: ts.Symbol): Record<string, string> {
 
   return tags;
 }
-interface ResolvedTypeProps {
-  mainDescription: string;
-  /** "interface" renders as a table, "type" renders as a code block */
-  kind: "interface" | "type";
-  /** Source text of the declaration, only set for kind "type" */
-  code: string;
-  result: PropEntry[];
-}
 /**
  * Resolves the props of a type by name from a TypeScript file.
  * Returns null if the type cannot be found.
@@ -75,8 +98,8 @@ export function resolveTypeProps(
     if (
       (ts.isInterfaceDeclaration(node) || ts.isTypeAliasDeclaration(node)) &&
       ts.isIdentifier(node.name) &&
-      node.name.text === typeName
-      // isExported(node)
+      node.name.text === typeName &&
+      isExported(node)
     ) {
       targetSymbol = checker.getSymbolAtLocation(node.name);
       targetNode = node;
@@ -90,7 +113,12 @@ export function resolveTypeProps(
       .trim() || getLeadingJsDoc(targetNode, sourceFile);
 
   // Only interfaces become a table, everything else is shown as source
-  if (ts.isTypeAliasDeclaration(targetNode)) {
+  // Interfaces and object literal aliases become a table, everything else is shown as source
+  const isTableable =
+    ts.isInterfaceDeclaration(targetNode) ||
+    ts.isTypeLiteralNode(targetNode.type);
+
+  if (!isTableable) {
     return {
       mainDescription,
       kind: "type",
@@ -161,16 +189,21 @@ export function resolveTypeProps(
 }
 
 /** Generate a markdown props table from TypeScript compiler API output */
-function buildPropsTable(
+function buildPropsDisplay(
   typesPath: string,
   typeName: string,
+  level: number,
   context: Context,
 ): string {
   try {
     const { mainDescription, result, kind, code } =
       resolveTypeProps(typesPath, typeName, context) ?? {};
+    const heading = `${"#".repeat(level)} ${typeName}\n`;
+
     if (kind === "type" && code) {
-      return [mainDescription, "```ts", code, "```"].join("\n");
+      return [heading, mainDescription, "```ts", code, "```", "\n"]
+        .filter(Boolean)
+        .join("\n");
     }
     if (!result || result.length === 0) return "";
 
@@ -181,11 +214,15 @@ function buildPropsTable(
     });
 
     return [
+      heading,
       mainDescription,
       "| Prop | Type | Default | Description |",
       "|------|------|---------|-------------|",
       ...rows,
-    ].join("\n");
+      "\n",
+    ]
+      .filter(Boolean)
+      .join("\n");
   } catch (e) {
     console.error("❌ buildPropsTable error:", e);
     return "";
@@ -200,14 +237,15 @@ export const autoTypeDefTransformer: MDXTagTransformer = (
   mdxPath,
   context,
 ) => {
-  const relativePath = attrs.path as string;
-  const typeName = attrs.name as string;
-
-  if (!relativePath || !typeName) {
-    console.warn(`<auto-type-def/> Missing required attrs in ${mdxPath}`);
+  if (!isAutoTypeDefAttrs(attrs)) {
+    console.warn(
+      `<auto-type-def/> Missing or invalid required attrs in ${mdxPath}: ${[!attrs.path && "path", !attrs.name && "name"].filter(Boolean).join()}`,
+    );
     return "";
   }
+  const { path: relativePath, name: typeName } = attrs;
+  const level = clamp(1, attrs.level ?? 3, 6);
 
   const absolutePath = path.resolve(path.dirname(mdxPath), relativePath);
-  return buildPropsTable(absolutePath, typeName, context);
+  return buildPropsDisplay(absolutePath, typeName, level, context);
 };

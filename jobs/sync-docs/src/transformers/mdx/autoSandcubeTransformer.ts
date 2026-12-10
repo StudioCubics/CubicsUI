@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import type { AttributeValue } from "@cubicsui/types";
 import {
   attrCodec,
   EXTENSION_TO_LANGUAGE_IDENTIFIER,
@@ -17,17 +18,35 @@ export interface ParsedFile {
   content: string;
 }
 
+export interface AutoSandcubeAttrs {
+  title: string;
+  src: string;
+  baseDir?: string;
+  [key: string]: AttributeValue;
+}
 const DEFAULTS: Required<SignatureOptions> = {
   start: "#@SANDCUBE_START",
   end: "#@SANDCUBE_END",
 };
 
+/** Narrows parsed attrs to the shape `<auto-sandcube/>` requires */
+function isAutoSandcubeAttrs(
+  attrs: Record<string, AttributeValue>,
+): attrs is AutoSandcubeAttrs {
+  return (
+    typeof attrs.src === "string" &&
+    attrs.src !== "" &&
+    typeof attrs.title === "string" &&
+    attrs.title !== "" &&
+    (attrs.baseDir === undefined || typeof attrs.baseDir === "string")
+  );
+}
 /**
  * Reads any file, finds the first start tag, takes everything up to the
- * end tag, and parses it as key/value pairs ("key: value" or "key = value").
- * Returns the meta object and the file content with the block removed.
+ * end tag, and parses it as key/value pairs
+ * Returns the meta object and the file content with the meta block removed.
  */
-export function readFrontMatter(
+export function readSandcubeFileMeta(
   text: string,
   opts: SignatureOptions = {},
 ): ParsedFile {
@@ -60,12 +79,6 @@ export function readFrontMatter(
   const removeTo = nl === -1 ? text.length : nl + 1;
 
   return { meta, content: text.slice(0, removeFrom) + text.slice(removeTo) };
-}
-
-export interface AutoSandcubeTransformerAttrs {
-  title: string;
-  src: string;
-  [key: string]: unknown;
 }
 
 function listFilesRecursive(
@@ -114,7 +127,7 @@ function listFilesRecursive(
  * </Sandcube>
  * ```
  *
- * Pass props to each SandcubeFile like this
+ * Pass props through a meta tag from the example file to each SandcubeFile like this
  * ```html
  * <!-- #@SANDCUBE_START
  * readOnly: true
@@ -128,17 +141,15 @@ function listFilesRecursive(
  * // #@SANDCUBE_END -->
  * const C=()=><div/>
  * ```
- * @param {AutoSandcubeTransformerAttrs} attrs requires src and title
- *
  */
 export const autoSandcubeTransformer: MDXTagTransformer = (
   attrs,
   mdxPath,
   _,
 ) => {
-  if (!attrs.src || !attrs.title) {
+  if (!isAutoSandcubeAttrs(attrs)) {
     console.warn(
-      `<auto-sandcube/> Missing required attrs in ${mdxPath}: ${[!attrs.src && "src", !attrs.title && "title"].join()}`,
+      `<auto-sandcube/> Missing or invalid required attrs in ${mdxPath}: ${[!attrs.src && "src", !attrs.title && "title"].filter(Boolean).join()}`,
     );
     return "";
   }
@@ -160,7 +171,7 @@ export const autoSandcubeTransformer: MDXTagTransformer = (
     const language =
       EXTENSION_TO_LANGUAGE_IDENTIFIER[ext] ?? ext.replace(".", "");
 
-    const { meta, content: cleanContent } = readFrontMatter(content);
+    const { meta, content: cleanContent } = readSandcubeFileMeta(content);
     const indentedContent = indentLines(cleanContent, "      ");
     const SCFileProps = attrCodec.stringify(
       {

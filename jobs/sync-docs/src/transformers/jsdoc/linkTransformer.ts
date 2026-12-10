@@ -3,36 +3,49 @@ import path from "node:path";
 import { toCamelCase } from "@cubicsui/utils";
 import { findUp } from "@cubicsui/utils-node";
 import { ts } from "ts-morph";
-
 import type { Context, JSDocTagTransformer } from "../../types.js";
 import { isExported } from "../../utils/isExported.js";
 
+// /** Finds the owning `@cubicsui` package of a file from its path (folder name === package name) */
+// function findScopeOwningPackage(
+//   filePath: string,
+//   context: Context,
+// ): { pkg: string; root: string } | null {
+//   const normalized = filePath.split(path.sep).join("/");
+//   const scopeDir = context.pkgScope; // "@cubicsui"
+
+//   // Matches `/packages/<name>/` or `/node_modules/@cubicsui/<name>/`
+//   const match = normalized.match(
+//     new RegExp(`^(.*?/(?:packages|node_modules/${scopeDir}))/([^/]+)/`),
+//   );
+//   if (!match?.[1] || !match[2]) return null;
+
+//   return { pkg: match[2], root: path.join(match[1], match[2]) };
+// }
+
 /** Finds the owning `@cubicsui` package of a file by walking up to the nearest package.json */
-function findOwningPackage(
+function findScopeOwningPackage(
   filePath: string,
   context: Context,
 ): { pkg: string; root: string } | null {
   const root = findUp(filePath, "package.json");
   if (!root) return null;
-
   const { name } = JSON.parse(
     fs.readFileSync(path.join(root, "package.json"), "utf8"),
   ) as { name?: string };
-
   const scope = `${context.pkgScope}/`;
   // Not a @cubicsui package (e.g. react, typescript), no docs page exists for it
   if (!name?.startsWith(scope)) return null;
   // "@cubicsui/types" -> "types"
   return { pkg: name.slice(scope.length), root };
 }
-
 function buildUrl(
   absFilePath: string,
   symbolName: string,
   context: Context,
 ): string {
   const { pkgDetails, docBasePath, pkg: currentPkg } = context;
-  const owner = findOwningPackage(absFilePath, context);
+  const owner = findScopeOwningPackage(absFilePath, context);
 
   // Relative to the owning package's src (or dist, for resolved .d.ts files)
   const rel = owner
@@ -40,8 +53,8 @@ function buildUrl(
     : path.relative(pkgDetails.pkgSrcPath, absFilePath);
 
   const withoutExt = rel
-    .replace(/\.d\.ts$/, "")
-    .replace(/\.(tsx?|jsx?|ts?|js?)$/, "")
+    .replace(/\.d\.[cm]?ts$/, "")
+    .replace(/\.[cm]?[jt]sx?$/, "")
     .replace(/\.types$/, "");
   const parts = withoutExt.split(path.sep);
   // Drop the last segment if it matches the parent folder (e.g. Ripple/Ripple → Ripple)
