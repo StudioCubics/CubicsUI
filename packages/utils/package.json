@@ -44,10 +44,12 @@
     "react": ">= 19",
     "react-dom": ">= 19"
   },
+  "dependencies": {
+    "@cubicsui/types": "workspace:^"
+  },
   "devDependencies": {
     "@cubicsui/biome": "workspace:^",
     "@cubicsui/tsconfig": "workspace:^",
-    "@cubicsui/types": "workspace:^",
     "@types/react": "^19",
     "typescript": "^7",
     "tsdown": "^0.23.7"

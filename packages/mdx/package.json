@@ -52,6 +52,7 @@
     "@cubicsui/components": "workspace:^",
     "@cubicsui/hooks": "workspace:^",
     "@cubicsui/icons": "workspace:^",
+    "@cubicsui/types": "workspace:^",
     "@cubicsui/utils": "workspace:^",
     "@monaco-editor/react": "^4.7.0",
     "@orama/orama": "^3.1.18",
@@ -68,7 +69,6 @@
   "devDependencies": {
     "@cubicsui/biome": "workspace:^",
     "@cubicsui/tsconfig": "workspace:^",
-    "@cubicsui/types": "workspace:^",
     "@types/hast": "^3.0.5",
     "@types/mdast": "^4.0.4",
     "@types/mdx": "^2.0.14",

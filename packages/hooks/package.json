@@ -38,6 +38,7 @@
     "clean": "rimraf dist node_modules"
   },
   "dependencies": {
+    "@cubicsui/types": "workspace:^",
     "@cubicsui/utils": "workspace:^"
   },
   "peerDependencies": {
@@ -47,7 +48,6 @@
   "devDependencies": {
     "@cubicsui/biome": "workspace:^",
     "@cubicsui/tsconfig": "workspace:^",
-    "@cubicsui/types": "workspace:^",
     "@types/node": "24.10.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",

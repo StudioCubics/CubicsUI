@@ -37,12 +37,12 @@
     "clean": "rimraf dist node_modules"
   },
   "dependencies": {
+    "@cubicsui/types": "workspace:^",
     "@cubicsui/utils": "workspace:^"
   },
   "devDependencies": {
     "@cubicsui/biome": "workspace:^",
     "@cubicsui/tsconfig": "workspace:^",
-    "@cubicsui/types": "workspace:^",
     "@types/node": "^26.6.2",
     "typescript": "^7",
     "tsdown": "^0.23.7"

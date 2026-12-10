@@ -22,8 +22,7 @@
   "license": "MIT",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "default": "./dist/index.d.ts"
+      "types": "./dist/index.d.ts"
     }
   },
   "scripts": {
@@ -33,13 +32,13 @@
     "check": "biome check --write",
     "clean": "rimraf dist node_modules"
   },
+  "peerDependencies": {
+    "react": ">= 19"
+  },
   "devDependencies": {
     "@cubicsui/tsconfig": "workspace:^",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "typescript": "^7"
-  },
-  "peerDependencies": {
-    "react": ">= 19"
   }
 }

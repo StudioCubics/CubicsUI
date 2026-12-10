@@ -45,12 +45,12 @@
   "dependencies": {
     "@cubicsui/hooks": "workspace:^",
     "@cubicsui/icons": "workspace:^",
+    "@cubicsui/types": "workspace:^",
     "@cubicsui/utils": "workspace:^"
   },
   "devDependencies": {
     "@cubicsui/biome": "workspace:^",
     "@cubicsui/tsconfig": "workspace:^",
-    "@cubicsui/types": "workspace:^",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "glob": "^15.0.0",
