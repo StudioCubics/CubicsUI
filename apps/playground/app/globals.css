@@ -1,7 +1,8 @@
 /* ______ Custom properties ______ */
 :root {
   /* Spacing */
-  --gap: 4px;
+  --gap: 4px; /* gap base */
+  --gap-1: calc(1 * var(--gap));
   --gap-2: calc(2 * var(--gap));
   --gap-3: calc(3 * var(--gap));
   --gap-4: calc(4 * var(--gap));
