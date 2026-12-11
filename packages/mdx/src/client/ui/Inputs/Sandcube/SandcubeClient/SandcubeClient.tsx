@@ -52,7 +52,7 @@ export function SandcubeClient(props: SandcubeClientProps): ReactElement {
             [activeFile]: { ...prev[activeFile], code: value ?? "" },
           }))
         }
-        loading={
+        fallback={
           <MonacoEditorFallback>{files[activeFile].code}</MonacoEditorFallback>
         }
         options={{

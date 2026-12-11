@@ -1,8 +1,28 @@
+/* SandcubeRunner.module.css */
 .root {
+  --br: initial;
   height: 100%;
   overflow: auto;
   background: white;
+
+  & :where(code) {
+    letter-spacing: revert;
+    background: revert;
+    padding: revert;
+    line-height: revert;
+    border-radius: revert;
+  }
+
+  & :where(strong) {
+    font-weight: revert;
+  }
+
+  & :where(img) {
+    max-width: revert;
+    border-radius: revert;
+  }
 }
-[data-theme="dark"] .root {
+
+:global([data-theme="dark"]) .root {
   background: black;
 }

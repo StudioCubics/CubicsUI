@@ -1,7 +1,10 @@
 "use client";
 
-import * as CubicsUI from "@cubicsui/components";
+import * as PKG_components from "@cubicsui/components";
 import { ErrorBoundary } from "@cubicsui/components";
+import * as PKG_hooks from "@cubicsui/hooks";
+import * as PKG_icons from "@cubicsui/icons";
+import * as PKG_utils from "@cubicsui/utils";
 import * as React from "react";
 import { type ComponentType, useMemo } from "react";
 import { transform } from "sucrase";
@@ -11,7 +14,10 @@ import styles from "./SandcubeRunner.module.css";
 // Packages available to every demo by default
 const baseImports: Record<string, unknown> = {
   react: React,
-  "@cubicsui/components": CubicsUI,
+  "@cubicsui/components": PKG_components,
+  "@cubicsui/hooks": PKG_hooks,
+  "@cubicsui/icons": PKG_icons,
+  "@cubicsui/utils": PKG_utils,
 };
 
 const EXTENSIONS = [

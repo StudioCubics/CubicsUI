@@ -17,7 +17,7 @@ export function Sandcube(props: SandcubeProps): ReactElement {
     if (!props.path) return;
     files.push({
       path: props.path,
-      code: extractText(props.children).trim(),
+      code: extractText(props.children),
       hidden: props.hidden,
       readOnly: props.readOnly,
     });
