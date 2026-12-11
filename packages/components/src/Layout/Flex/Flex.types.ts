@@ -4,6 +4,8 @@ import type { CSSProperties, ElementType } from "react";
 import type { BoxBaseProps } from "../Box/Box.types";
 
 export interface FlexBaseProps extends BoxBaseProps {
+  /** Makes the flexbox direction column, there is no row as row is default*/
+  column?: boolean;
   /** Uses `display: inline-flex` instead of `display: flex` when set to true. */
   inline?: boolean;
   /** Center the content inside the flexbox in both axis */

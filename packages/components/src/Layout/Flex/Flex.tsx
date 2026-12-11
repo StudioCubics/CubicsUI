@@ -12,6 +12,7 @@ function FlexBase<C extends ElementType = "div">(
   const {
     style,
     className,
+    column,
     inline,
     centerContent,
     justify,
@@ -35,6 +36,7 @@ function FlexBase<C extends ElementType = "div">(
       className={cn(
         className,
         styles.root,
+        column && styles.column,
         inline && styles.inline,
         centerContent && styles.centerContent,
       )}
@@ -59,4 +61,4 @@ function FlexBase<C extends ElementType = "div">(
 
 FlexBase.displayName = "Flex";
 
-export const Flex = FlexBase as PolymorphicComponentType<FlexBaseProps>;
+export const Flex = FlexBase as PolymorphicComponentType<FlexBaseProps, "div">;
