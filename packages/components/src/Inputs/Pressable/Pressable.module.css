@@ -3,8 +3,8 @@
   overflow: hidden;
   cursor: pointer;
   isolation: isolate;
-  max-width: fit-content;
-  max-height: fit-content;
+  width: fit-content;
+  height: fit-content;
   border-radius: var(--br-md);
 }
 

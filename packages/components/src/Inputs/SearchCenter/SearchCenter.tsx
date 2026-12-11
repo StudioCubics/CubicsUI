@@ -65,6 +65,7 @@ export function SearchCenter<
     <>
       <Pressable
         {...slotProps.trigger}
+        className={cn(slotProps.trigger?.className, styles.trigger)}
         onClick={mergeEvents(slotProps.trigger?.onClick, handleDialogOpen)}
       >
         {trigger}

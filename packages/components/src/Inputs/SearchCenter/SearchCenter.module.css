@@ -7,7 +7,9 @@
   max-height: 60svh;
   gap: var(--gap-4);
 }
-
+.trigger {
+  width: 100%;
+}
 .error {
   color: var(--color-error);
 }
