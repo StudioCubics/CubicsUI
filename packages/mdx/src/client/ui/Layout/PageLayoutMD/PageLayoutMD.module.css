@@ -1,19 +1,20 @@
-.root {
+:where(.root) {
   --br: var(--br-md);
   container-type: inline-size;
 
   /* Headings: large space above, so sections separate clearly */
   & > :where(h1) {
-    margin-block: calc(var(--PageLayout-size) * 3);
+    margin-block: calc(var(--PageLayout-size) * 6);
   }
   & > :where(h2) {
-    margin-block: calc(var(--PageLayout-size) * 2);
+    margin-block: calc(var(--PageLayout-size) * 4)
+      calc(var(--PageLayout-size) * 2);
   }
   & > :where(h3) {
-    margin-block: calc(var(--PageLayout-size) * 1.5);
+    margin-block: calc(var(--PageLayout-size) * 2);
   }
   & > :where(h4, h5, h6) {
-    margin-block: calc(var(--PageLayout-size) * 1.25);
+    margin-block: calc(var(--PageLayout-size) * 1.5);
   }
   & > :where(p) {
     line-height: var(--lh-relaxed);
@@ -28,23 +29,12 @@
   }
 
   /* Lists: spacing between items only */
-  & :where(li + li) {
+  & > :where(ul > li + li, ol > li + li) {
     margin-block: calc(var(--PageLayout-size) * 0.5); /* 8px */
   }
-  & :where(li > ul, li > ol) {
+  & > :where(li > ul, li > ol) {
     margin-block: calc(var(--PageLayout-size) * 0.5);
-  }
-
-  & :where(ul, ol) {
     padding-left: calc(var(--PageLayout-size) * 2);
-  }
-
-  /* Lists: spacing between items only, nested lists inherit the same rhythm */
-  & :where(li + li) {
-    margin-block: calc(var(--PageLayout-size) * 0.75);
-  }
-  & :where(li > ul, li > ol) {
-    margin-block: calc(var(--PageLayout-size) * 0.75);
   }
 
   & > :where(blockquote) {
@@ -58,9 +48,6 @@
     background: var(--color-surface-highest);
     padding: 0.01em 0.15em;
     line-height: var(--lh-relaxed);
-  }
-
-  & :where(p code, li code) {
     border-radius: var(--br);
   }
 
@@ -69,13 +56,16 @@
     text-underline-offset: 2px;
   }
 
-  & :where(strong) {
+  & > :where(strong) {
     font-weight: 600;
   }
 
-  & :where(img) {
+  & > :where(img) {
     max-width: 100%;
     border-radius: var(--br);
+  }
+  & > :where(table) {
+    margin-block: calc(var(--PageLayout-size) * 2);
   }
 
   & :global(.codeblock) {

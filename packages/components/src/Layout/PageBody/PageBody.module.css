@@ -6,10 +6,8 @@
 .root:where(:not(.disablePadding)) {
   padding-block: calc(var(--PageLayout-size, var(--PageBody-size)) * 2.5);
 }
-.root {
-  & > :where(:not(:global(.escapeGap)) + :not(:global(.escapeGap))) {
-    margin-top: var(--PageLayout-size, var(--PageBody-size));
-  }
+:where(.root > *:not(:global(.escapeGap)) + :not(:global(.escapeGap))) {
+  margin-top: var(--PageLayout-size, var(--PageBody-size));
 }
 .root.disableGap {
   & > :where(:not(:global(.escapeGap)) + :not(:global(.escapeGap))) {
