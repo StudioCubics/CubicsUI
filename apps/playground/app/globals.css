@@ -359,212 +359,269 @@
   direction: rtl;
 }
 
-/* ______ Reset ______ */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  scrollbar-width: thin;
-  scrollbar-color: var(--color-surface);
-}
+@layer reset, base, utilities;
 
-/* ______ Element defaults ______ */
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: var(--font-h);
-  font-weight: 500;
-}
-h1 {
-  font-size: var(--fs-h1);
-}
-h2 {
-  font-size: var(--fs-h2);
-}
-h3 {
-  font-size: var(--fs-h3);
-}
-h4 {
-  font-size: var(--fs-h4);
-}
-h5 {
-  font-size: var(--fs-h5);
-}
-h6 {
-  font-size: var(--fs-h6);
-}
-p {
-  font-family: var(--font-p);
-  font-size: var(--fs-body);
-}
-strong {
-  font-family: inherit;
-  font-size: inherit;
-}
-body {
-  font-family: var(--font-p);
-  background: var(--color-background);
-  color: var(--color-on-background);
-}
-body:has(dialog[open]) {
-  overflow: hidden;
-  scrollbar-gutter: stable both-edges;
-}
-a {
-  text-decoration: none;
-  font-family: inherit;
-  font-size: inherit;
-  color: inherit;
-  transition: all var(--transition-time) var(--transition-tf);
-}
-p a:hover {
-  text-decoration: underline;
-}
-hr {
-  border-style: solid;
-  border-color: var(--color-outline);
-}
-button {
-  background: none;
-  border: none;
-  &:focus-visible {
+@layer reset {
+  /* 1. Universal rules that are safe everywhere */
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-surface) var(--color-background);
+  }
+
+  ::highlight(text-highlight),
+  ::selection {
+    background-color: var(--color-primary-container);
+    color: var(--color-on-primary-container);
+  }
+  /* 2. Remove UA margins/paddings ONLY from elements that actually have annoying defaults */
+  body,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  p,
+  figure,
+  blockquote,
+  dl,
+  dd,
+  fieldset,
+  hr,
+  pre {
+    margin: 0;
+  }
+
+  /* Strip padding/bullets only on lists with classes, leaving plain prose lists intact */
+  ul[class],
+  ol[class] {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  fieldset {
+    padding: 0;
+    border: 0;
+  }
+
+  /* 3. Interactive & form elements */
+  button,
+  input,
+  select,
+  textarea {
+    margin: 0;
+    font: inherit;
+    color: inherit;
+  }
+
+  button {
+    background: none;
+    border: none;
+  }
+
+  button:focus-visible {
     outline: var(--focus-ring);
   }
-}
-dialog {
-  background: none;
-  border: none;
+
+  input[type="password"] {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  dialog {
+    padding: 0;
+    background: none;
+    border: none;
+    color: inherit;
+  }
+
+  details > summary {
+    list-style-type: none;
+  }
+
+  details > summary::-webkit-details-marker {
+    display: none;
+  }
 }
 
-input[type="password"] {
-  -webkit-appearance: none;
-  appearance: none;
-}
-fieldset {
-  border: 0;
-}
-details > summary {
-  list-style-type: none;
-}
-details > summary::-webkit-details-marker {
-  display: none;
-}
-code {
-  font-family: var(--font-c);
-  font-size: inherit;
-}
+@layer base {
+  /* ______ Element defaults ______ */
+  body {
+    font-family: var(--font-p);
+    background: var(--color-background);
+    color: var(--color-on-background);
+  }
 
-/* ______ Custom classes ______ */
-.display,
-.display-lg {
-  font-family: var(--font-h);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-.display {
-  font-size: var(--fs-display);
-  line-height: var(--lh-tight);
-}
-.display-lg {
-  font-size: var(--fs-hero);
-  line-height: var(--lh-none);
-}
-.h1 {
-  font-family: var(--font-h);
-  font-weight: 500;
-  font-size: var(--fs-h1);
-  line-height: var(--lh-tight);
-}
-.h2 {
-  font-family: var(--font-h);
-  font-weight: 500;
-  font-size: var(--fs-h2);
-  line-height: var(--lh-tight);
-}
-.h3 {
-  font-family: var(--font-h);
-  font-weight: 500;
-  font-size: var(--fs-h3);
-  line-height: var(--lh-snug);
-}
-.h4 {
-  font-family: var(--font-h);
-  font-weight: 500;
-  font-size: var(--fs-h4);
-  line-height: var(--lh-snug);
-}
-.h5 {
-  font-family: var(--font-h);
-  font-weight: 500;
-  font-size: var(--fs-h5);
-  line-height: var(--lh-normal);
-}
-.h6 {
-  font-family: var(--font-h);
-  font-weight: 500;
-  font-size: var(--fs-h6);
-  line-height: var(--lh-normal);
-}
-.subtitle {
-  font-size: var(--fs-subtitle);
-  line-height: var(--lh-normal);
-  font-weight: 500;
-}
-.body {
-  font-size: var(--fs-body);
-  line-height: var(--lh-relaxed);
-}
-.body2 {
-  font-size: var(--fs-body2);
-  line-height: var(--lh-relaxed);
-}
-.caption {
-  font-size: var(--fs-caption);
-  line-height: var(--lh-normal);
-  color: var(--color-on-background-low);
-}
-.code {
-  font-family: var(--font-c);
-  font-size: var(--fs-code);
-  line-height: var(--lh-normal);
-}
-.lucide {
-  stroke-width: var(--icon-stroke-width);
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  /* shape-rendering: geometricPrecision; */
-}
-.animatedPath {
-  transition: d var(--transition-time-fast) var(--transition-time);
-  /* shape-rendering: geometricPrecision; */
-  will-change: transform;
-}
+  body:has(dialog[open]) {
+    overflow: hidden;
+    scrollbar-gutter: stable both-edges;
+  }
 
-/* ______ Scroll Bar Styles(not mozilla) ______ */
-::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-h);
+    font-weight: 500;
+  }
+  h1 {
+    font-size: var(--fs-h1);
+  }
+  h2 {
+    font-size: var(--fs-h2);
+  }
+  h3 {
+    font-size: var(--fs-h3);
+  }
+  h4 {
+    font-size: var(--fs-h4);
+  }
+  h5 {
+    font-size: var(--fs-h5);
+  }
+  h6 {
+    font-size: var(--fs-h6);
+  }
+
+  p {
+    font-family: var(--font-p);
+    font-size: var(--fs-body);
+  }
+
+  strong {
+    font-family: inherit;
+    font-size: inherit;
+  }
+
+  a {
+    text-decoration: none;
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+    transition: color var(--transition-time) var(--transition-tf);
+  }
+
+  p a:hover {
+    text-decoration: underline;
+  }
+
+  hr {
+    border-style: solid;
+    border-color: var(--color-outline);
+  }
+
+  code {
+    font-family: var(--font-c);
+    font-size: inherit;
+  }
 }
-::-webkit-scrollbar-track {
-  -webkit-box-shadow: inset 0 0 6px var(--color-shadow);
-  -webkit-border-radius: var(--br-xs);
-  border-radius: var(--br-xs);
-  background: var(--color-background);
+@layer utilities {
+  /* ______ Custom classes ______ */
+  .display,
+  .display-lg {
+    font-family: var(--font-h);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .display {
+    font-size: var(--fs-display);
+    line-height: var(--lh-tight);
+  }
+  .display-lg {
+    font-size: var(--fs-hero);
+    line-height: var(--lh-none);
+  }
+  .h1 {
+    font-family: var(--font-h);
+    font-weight: 500;
+    font-size: var(--fs-h1);
+    line-height: var(--lh-tight);
+  }
+  .h2 {
+    font-family: var(--font-h);
+    font-weight: 500;
+    font-size: var(--fs-h2);
+    line-height: var(--lh-tight);
+  }
+  .h3 {
+    font-family: var(--font-h);
+    font-weight: 500;
+    font-size: var(--fs-h3);
+    line-height: var(--lh-snug);
+  }
+  .h4 {
+    font-family: var(--font-h);
+    font-weight: 500;
+    font-size: var(--fs-h4);
+    line-height: var(--lh-snug);
+  }
+  .h5 {
+    font-family: var(--font-h);
+    font-weight: 500;
+    font-size: var(--fs-h5);
+    line-height: var(--lh-normal);
+  }
+  .h6 {
+    font-family: var(--font-h);
+    font-weight: 500;
+    font-size: var(--fs-h6);
+    line-height: var(--lh-normal);
+  }
+  .subtitle {
+    font-size: var(--fs-subtitle);
+    line-height: var(--lh-normal);
+    font-weight: 500;
+  }
+  .body {
+    font-size: var(--fs-body);
+    line-height: var(--lh-relaxed);
+  }
+  .body2 {
+    font-size: var(--fs-body2);
+    line-height: var(--lh-relaxed);
+  }
+  .caption {
+    font-size: var(--fs-caption);
+    line-height: var(--lh-normal);
+    color: var(--color-on-background-low);
+  }
+  .code {
+    font-family: var(--font-c);
+    font-size: var(--fs-code);
+    line-height: var(--lh-normal);
+  }
+  .lucide {
+    stroke-width: var(--icon-stroke-width);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .animatedPath {
+    transition: d var(--transition-time-fast) var(--transition-tf);
+  }
 }
-::-webkit-scrollbar-thumb {
-  -webkit-border-radius: var(--br-xs);
-  border-radius: var(--br-xs);
-  background: var(--color-background);
-  -webkit-box-shadow: inset 0 0 6px var(--color-shadow);
-}
-::-webkit-scrollbar-thumb:window-inactive {
-  background: transparent;
-}
-::highlight(text-highlight),
-::selection {
-  background-color: var(--color-primary-container);
-  color: var(--color-on-primary-container);
+/* Fallback only for older browsers without standard scrollbar support */
+@supports not (scrollbar-width: thin) {
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+  ::-webkit-scrollbar-track {
+    box-shadow: inset 0 0 6px var(--color-shadow);
+    border-radius: var(--br-xs);
+    background: var(--color-background);
+  }
+  ::-webkit-scrollbar-thumb {
+    border-radius: var(--br-xs);
+    background: var(--color-surface);
+    box-shadow: inset 0 0 6px var(--color-shadow);
+  }
+  ::-webkit-scrollbar-thumb:window-inactive {
+    background: transparent;
+  }
 }
