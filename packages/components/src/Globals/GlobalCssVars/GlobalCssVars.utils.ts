@@ -138,7 +138,7 @@ export const THEME_ATTRS: ReadonlySet<DataAttributeName> = new Set([
 ]);
 
 /** Resolves a CSS variable name from a group + key */
-const toVarName = (prefix: string, key: string) => {
+export const toVarName = (prefix: string, key: string): string => {
   // gap 1 is declared as --gap (the base unit), the rest as --gap-N
   if (prefix === "gap" && key === "1") return "--gap";
   const name = toKebabCase(key);

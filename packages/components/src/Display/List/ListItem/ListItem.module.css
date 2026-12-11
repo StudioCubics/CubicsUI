@@ -26,9 +26,11 @@
   border-radius: var(--br);
 }
 .dropdownToggle {
-  width: fit-content;
-  height: min-content;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   cursor: pointer;
+  padding-inline: 0;
   border-radius: inherit;
   color: var(--color);
   font-size: var(--fs);

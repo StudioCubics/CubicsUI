@@ -36,7 +36,7 @@ export function mdxLoader(props: MDXLoaderProps): MDXLoaderReturn {
     contentRoot,
     remarkPlugins,
     rehypePlugins,
-    unsafeAllowScripts,
+    unsafeAllowScripts = true,
     readSource,
     readMeta,
     embed,
