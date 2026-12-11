@@ -16,7 +16,7 @@
     "@cubicsui/hooks": "workspace:^",
     "@cubicsui/icons": "workspace:^",
     "@cubicsui/utils": "workspace:^",
-    "next": "16.4.6",
+    "next": "16.5.1",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
@@ -25,8 +25,8 @@
     "@cubicsui/tsconfig": "workspace:^",
     "@cubicsui/types": "workspace:^",
     "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
     "babel-plugin-react-compiler": "1.0.0",
     "typescript": "^7"
   }
