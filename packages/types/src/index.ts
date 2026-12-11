@@ -13,3 +13,4 @@ export * from "./PositionString/PositionString";
 export * from "./SetState/SetState";
 export * from "./TypeUtils/TypeUtils";
 export * from "./UnionElementProps/UnionElementProps";
+export * from "./WithCssProperties/WithCssProperties";
