@@ -6,14 +6,17 @@ import {
 import { registerJsxTokenizer } from "./monacoJSXTokenizer";
 
 // Register themes once before mount
-export function handleEditorBeforeMount(monaco: Monaco) {
+export function handleEditorBeforeMount(monaco: Monaco): void {
   // TODO change themes to get created from css vars
   monaco.editor.defineTheme("cubicsui-dark", cubicsuiDarkTheme);
   monaco.editor.defineTheme("cubicsui-light", cubicsuiLightTheme);
   registerJsxTokenizer(monaco);
 }
 
-export async function handleEditorOnMount(_: unknown, monaco: Monaco) {
+export async function handleEditorOnMount(
+  _: unknown,
+  monaco: Monaco,
+): Promise<void> {
   monaco.languages.typescript.typescriptDefaults.setCompilerOptions({
     target: monaco.languages.typescript.ScriptTarget.Latest,
     allowNonTsExtensions: true,

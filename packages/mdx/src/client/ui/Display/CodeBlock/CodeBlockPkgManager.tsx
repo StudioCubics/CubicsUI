@@ -35,7 +35,7 @@ export function CodeBlockPkgManager(
         language="shell"
         defaultValue={activeCode}
         height={getCodeHeight(activeCode)}
-        loading={<MonacoEditorFallback>{activeCode}</MonacoEditorFallback>}
+        fallback={<MonacoEditorFallback>{activeCode}</MonacoEditorFallback>}
         tabsMgr={{
           activeFile: active,
           visibleFiles: [...PACKAGE_MANAGERS],

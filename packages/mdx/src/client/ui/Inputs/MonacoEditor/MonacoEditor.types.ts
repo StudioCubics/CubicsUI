@@ -1,6 +1,6 @@
 import type { TabProps, TabsBarProps, TabsProps } from "@cubicsui/components";
 import type { EditorProps } from "@monaco-editor/react";
-import type { ComponentProps, CSSProperties } from "react";
+import type { ComponentProps, CSSProperties, ReactNode } from "react";
 
 export type MonacoEditorProps = {
   name?: string;
@@ -21,6 +21,15 @@ export type MonacoEditorProps = {
     tabs?: TabsProps;
     tabsBar?: TabsBarProps;
     tab?: TabProps;
-    monacoWrapper?: EditorProps["wrapperProps"];
   };
+  /** Replaces `@monaco-editor/react`s dumb loading prop which injects a problematic div with inline styles
+   * ```html
+   * <section> <!--wrapper can be accessed with wrapperProps-->
+   *   <div> <!--but this problematic div cant be styled.-->
+   *    {loading}
+   *   </div>
+   * </section>
+   * ```
+   */
+  fallback?: ReactNode;
 } & EditorProps;

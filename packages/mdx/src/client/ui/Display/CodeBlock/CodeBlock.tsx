@@ -52,7 +52,7 @@ export function CodeBlock(props: CodeBlockProps): ReactElement {
         defaultValue={code}
         height={getCodeHeight(code)}
         className={styles.editor}
-        loading={<MonacoEditorFallback>{code}</MonacoEditorFallback>}
+        fallback={<MonacoEditorFallback>{code}</MonacoEditorFallback>}
         options={{
           ...monacoCodeblockOptions,
           lineNumbers: isSingleLine ? "off" : "on",
