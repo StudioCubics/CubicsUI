@@ -21,6 +21,7 @@
     "clean": "rimraf node_modules"
   },
   "devDependencies": {
+    "@cubicsui/components": "workspace:^",
     "@cubicsui/types": "workspace:^",
     "@cubicsui/tsconfig": "workspace:^",
     "@cubicsui/utils": "workspace:^",
