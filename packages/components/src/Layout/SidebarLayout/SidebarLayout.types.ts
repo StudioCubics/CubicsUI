@@ -70,10 +70,8 @@ export type SidebarProps = ComponentProps<"aside"> & {
   children: ReactNode;
 } & SidebarBgProps;
 
-export interface SidebarHeaderProps extends Omit<
-  ComponentProps<"div">,
-  "title" | "children"
-> {
+export interface SidebarHeaderProps
+  extends Omit<ComponentProps<"div">, "title" | "children"> {
   /** Brand logo or title of the sidebar */
   title?: ReactNode;
   /** Custom sidebar toggle */

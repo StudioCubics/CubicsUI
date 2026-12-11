@@ -44,7 +44,7 @@ export function ListItemTypeCollapsible<H extends string = string>(
     size,
   } = useList();
   const Component = (href ? (_LinkComponent ?? LinkComponent) : "div") as "a";
-  const isClickable = (!!href || !!onClick) && !disabled;
+  const isClickable = !disabled;
   const ListComponent: "ol" | "ul" = ordered ? "ol" : "ul";
   const active = _selected || selectedWhen?.(props);
   const collapsed = getCollapsed(id, defaultCollapsed);
@@ -63,7 +63,6 @@ export function ListItemTypeCollapsible<H extends string = string>(
   function handleSurfaceClick(
     e: MouseEvent<HTMLAnchorElement> | MouseEvent<HTMLDivElement>,
   ) {
-    if (!isClickable) return;
     if (href || onClick) {
       onClick?.(e);
     } else {

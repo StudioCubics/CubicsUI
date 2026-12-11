@@ -13,7 +13,7 @@ function ColorPatch({
 }) {
   return (
     <Card
-      centered
+      centerContent
       fixedWidth="40%"
       fixedHeight="90px"
       style={{

@@ -105,25 +105,25 @@
     box-shadow:
       /* sharp highlight on the side facing the pointer */
       inset calc(var(--nx) * 2px) calc(var(--ny) * 2px) 3px
-        color-mix(
-          in srgb,
-          var(--tint) min(100%, calc(75% * var(--reflection-intensity))),
-          transparent
-        ),
+      color-mix(
+        in srgb,
+        var(--tint) min(100%, calc(75% * var(--reflection-intensity))),
+        transparent
+      ),
       /* softer shadow on the opposite side */ inset calc(var(--nx) * -2px)
-        calc(var(--ny) * -2px) 5px
-        color-mix(
-          in srgb,
-          var(--tint) min(100%, calc(35% * var(--reflection-intensity))),
-          transparent
-        ),
+      calc(var(--ny) * -2px) 5px
+      color-mix(
+        in srgb,
+        var(--tint) min(100%, calc(35% * var(--reflection-intensity))),
+        transparent
+      ),
       /* even glow around the whole bevel */ inset 0 0
-        calc(var(--bevel-width) * 0.9)
-        color-mix(
-          in srgb,
-          var(--tint) min(100%, calc(14% * var(--reflection-intensity))),
-          transparent
-        );
+      calc(var(--bevel-width) * 0.9)
+      color-mix(
+        in srgb,
+        var(--tint) min(100%, calc(14% * var(--reflection-intensity))),
+        transparent
+      );
   }
 }
 

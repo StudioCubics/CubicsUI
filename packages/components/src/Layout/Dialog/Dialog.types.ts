@@ -2,10 +2,8 @@ import type { ComponentProps } from "react";
 
 type OmittedProps = "onClose" | "onCancel";
 
-export interface DialogBaseProps extends Omit<
-  ComponentProps<"dialog">,
-  OmittedProps
-> {
+export interface DialogBaseProps
+  extends Omit<ComponentProps<"dialog">, OmittedProps> {
   /** Runs when dialog is closed */
   onClose?: (event: Event | MouseEvent) => void;
   /** Makes the dialog be the width of the viewport */

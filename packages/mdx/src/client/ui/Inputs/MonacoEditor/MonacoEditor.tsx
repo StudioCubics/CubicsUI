@@ -82,7 +82,6 @@ export function MonacoEditor(props: MonacoEditorProps): ReactElement {
             fontSize: 14,
             fontLigatures: true,
             ...rest.options,
-            lineNumbers: "off",
             padding: {
               top: 12,
               ...rest.options?.padding,

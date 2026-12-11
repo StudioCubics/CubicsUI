@@ -1,10 +1,11 @@
 import { Button, type ButtonProps } from "@cubicsui/components";
+
+const variants: ButtonProps["variant"][] = [
+  undefined, // This is the default
+  "outlined",
+  "contained",
+];
 export default function App() {
-  const variants: ButtonProps["variant"][] = [
-    undefined, // This is the default
-    "outlined",
-    "contained",
-  ];
   return (
     <div>
       {variants.map((v) => (

@@ -12,9 +12,7 @@ export async function embedDocs(texts: string[]): Promise<number[][]> {
     (pipeline("feature-extraction", "Xenova/all-MiniLM-L6-v2", {
       dtype: "fp32", // must match embedQuery
     }) as unknown as Promise<FeatureExtractionPipeline>);
-  const out = await (
-    await extractor
-  )(texts, {
+  const out = await (await extractor)(texts, {
     pooling: "mean",
     normalize: true,
   });

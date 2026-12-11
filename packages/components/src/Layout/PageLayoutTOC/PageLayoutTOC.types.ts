@@ -13,10 +13,8 @@ import type {
   SidebarViewportProps,
 } from "../SidebarLayout/SidebarLayout.types";
 
-export interface PageLayoutTOCProps extends Omit<
-  PageLayoutProps,
-  "slotProps" | "disableBodyWrapper"
-> {
+export interface PageLayoutTOCProps
+  extends Omit<PageLayoutProps, "slotProps" | "disableBodyWrapper"> {
   /** The table of contents flat tree */
   tree?: TableOfContentsProps["tree"];
   /** @default "a" */

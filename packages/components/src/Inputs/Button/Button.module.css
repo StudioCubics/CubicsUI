@@ -27,6 +27,7 @@
   font-size: var(--fs);
   font-weight: bold;
   transition: all var(--transition-time) var(--transition-tf);
+  backdrop-filter: blur(var(--blur-light));
 }
 /* Variant styles */
 .root.variant_contained {

@@ -12,4 +12,4 @@ function BoxBase<C extends ElementType = "div">(props: BoxProps<C>) {
 }
 
 BoxBase.displayName = "Box";
-export const Box = BoxBase as PolymorphicComponentType<BoxBaseProps>;
+export const Box = BoxBase as PolymorphicComponentType<BoxBaseProps, "div">;

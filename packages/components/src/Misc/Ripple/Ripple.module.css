@@ -23,9 +23,9 @@
   /* expansion decelerates (fast start, slow settle), fade is independent */
   animation:
     ripple-expand var(--ripple-duration, var(--transition-time))
-      cubic-bezier(0, 1, 1, 0) forwards,
+    cubic-bezier(0, 1, 1, 0) forwards,
     ripple-fade var(--ripple-duration, var(--transition-time-slow)) linear
-      forwards;
+    forwards;
   pointer-events: none;
 }
 @keyframes ripple-expand {

@@ -21,7 +21,6 @@ export function Hybrid() {
       </Button>
       <Popover
         positionArea="center left"
-        
         anchorEl={anchorEl}
         open={open}
         onClose={handleClose}

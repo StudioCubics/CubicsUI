@@ -14,10 +14,8 @@ export type SplitPanelMinSize =
       stacked?: number;
     };
 
-export interface SplitPanelsBaseProps extends Pick<
-  ResizeHandleProps,
-  "color" | "size"
-> {
+export interface SplitPanelsBaseProps
+  extends Pick<ResizeHandleProps, "color" | "size"> {
   /** Optional min size of the first panel. Row applies to width, stacked applies to height */
   minFirstSize?: SplitPanelMinSize;
   /** Optional min size of the second panel. Row applies to width, stacked applies to height */

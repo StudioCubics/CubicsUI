@@ -1,1 +1,1 @@
-export * from "./encodeTextFragment"
+export * from "./encodeTextFragment";

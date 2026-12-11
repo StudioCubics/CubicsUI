@@ -1,4 +1,4 @@
-import { Button, type ButtonProps } from "@cubicsui/components";
+import { Button } from "@cubicsui/components";
 export default function App() {
   return (
     <div>

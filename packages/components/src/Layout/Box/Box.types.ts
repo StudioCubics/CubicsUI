@@ -12,8 +12,7 @@ import type {
 } from "../../Globals/GlobalCssVars/GlobalCssVars.types";
 
 export interface BoxBaseProps
-  extends
-    SizeStyleProps,
+  extends SizeStyleProps,
     FontStyleProps,
     BackgroundStyleProps,
     ColorStyleProps,

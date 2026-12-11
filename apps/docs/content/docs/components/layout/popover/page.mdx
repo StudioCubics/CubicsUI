@@ -5,9 +5,7 @@ id: popover
 packageVersion: 0.0.0
 toc: true
 breadcrumbs: true
-description: >-
-  A polymorphic popover built on the native Popover API, with controlled and
-  uncontrolled modes.
+description: A polymorphic popover built on top of the native Popover API
 ---
 
 {/* 
@@ -19,7 +17,7 @@ will be replaced whenever sync-docs job runs.
 
 ## Usage
 
-The `Popover` component should be used in scenarios where you want to bind a dialog to a trigger instead of opening in the center of the screen, for that check out (Dialog)[/docs/components/layout/dialog]  
+The `Popover` component should be used in scenarios where you want to bind a dialog to a trigger instead of opening in the center of the screen like a modal, for that check out [`<Dialog/>`](/docs/components/layout/dialog)
 
 ## Hybrid
 
@@ -28,13 +26,13 @@ The `Popover` component should be used in scenarios where you want to bind a dia
 Pass an `id` and point a trigger at it with `popoverTarget`. The browser handles opening, closing, light dismiss and anchoring through CSS anchor positioning, so no state is needed.
 
 <Sandcube title="Uncontrolled Popover">
-    <SandcubeFile path="/App.tsx">
-      ```tsx
+  <SandcubeFile path="/App.tsx">
+    ```tsx
       import { Button, Card, Flex, Popover } from "@cubicsui/components";
 
       export default function App() {
         return (
-          <Flex centerContent w={"full"}>
+          <Flex centerContent w={"full"} h={"full"}>
             <Button popoverTarget="example_uncontrolled_poopover">
               Toggle uncontrolled Popover
             </Button>
@@ -45,30 +43,30 @@ Pass an `id` and point a trigger at it with `popoverTarget`. The browser handles
         );
       }
 
-      ```
-    </SandcubeFile>
+    ```
+  </SandcubeFile>
 </Sandcube>
 
 ### Controlled
 
-Pass `open` and `anchorEl`. The popover is placed against the anchor with `top` and `left`, so the anchor can also be a virtual element (see `AnchorLike`), like a cursor position for a context menu. `onClose` runs when the popover closes itself, e.g. on light dismiss, so use it to sync your state.
+Pass `open` and `anchorEl`. The anchor can also be a virtual element as it is an [`AnchorLike`](/docs/types/anchorLike), So a cursor position can also be an `anchorEl`. `onClose` runs when the popover closes itself, So during light dismiss.  
 
 > [!NOTE]
-> `unmountOnExit` only works in controlled mode, as the lifecycle of the component isnt controlled by react.
+> `unmountOnExit` only works in controlled mode, as the lifecycle of the component isnt "controlled" by react in uncontrolled mode.
 
 <Sandcube title="Controlled Popover">
-    <SandcubeFile path="/App.tsx">
-      ```tsx
+  <SandcubeFile path="/App.tsx">
+    ```tsx
       "use client"; // Dont forget use client, thank you react!
 
       import { Button, Card, Flex, Popover } from "@cubicsui/components";
-      import { useAnchorElement, useDisclosure } from "@cubicsui/hooks";
+      import { useAnchorElement } from "@cubicsui/hooks";
 
       export default function App() {
         const { open, anchorEl, handleClick, handleClose } = useAnchorElement();
         return (
-          <Flex centerContent w={"full"}>
-            <Button onClick={handleClick}>Toggle uncontrolled Popover</Button>
+          <Flex centerContent w={"full"} h={"full"}>
+            <Button onClick={handleClick}>Toggle controlled Popover</Button>
             <Popover
               open={open}
               anchorEl={anchorEl}
@@ -81,38 +79,114 @@ Pass `open` and `anchorEl`. The popover is placed against the anchor with `top` 
         );
       }
 
-      ```
-    </SandcubeFile>
+    ```
+  </SandcubeFile>
 </Sandcube>
 
 ## Positioning
 
-`positionArea` and `offset` control where the popover sits relative to the anchor. The position is kept inside the viewport (see `SafePositionOptions`).
+`positionArea` and `offset` control where the popover sits relative to the anchor. Use `transformOrigin` to change where the point of origin for the popover is.
+By default `positionArea` is `"bottom center"` and `transformOrigin` is `"top center"` 
 
 <Sandcube title="Positioning">
-    <SandcubeFile path="/App.tsx">
-      ```tsx
+  <SandcubeFile path="/App.tsx">
+    ```tsx
+      "use client";
 
-      ```
-    </SandcubeFile>
+      import { Button, Card, Flex, Popover, Select } from "@cubicsui/components";
+      import type { PositionString } from "@cubicsui/types";
+      import { useState } from "react";
+
+      const positions: PositionString[] = [
+        "bottom center",
+        "bottom left",
+        "bottom right",
+        "center center",
+        "center left",
+        "center right",
+        "top center",
+        "top left",
+        "top right",
+      ];
+      export default function App() {
+        const [currentP, setCurrentP] = useState(positions[0]);
+        const [currentTO, setCurrentTO] = useState(positions[0]);
+        return (
+          <Flex column w={"full"} gap={3} p={3}>
+            <Select
+              label={"Select transformOrigin"}
+              onChange={(e) => setCurrentTO(e.target.value as PositionString)}
+              value={currentTO}
+              fullWidth
+            >
+              {positions.map((p) => (
+                <option key={p} value={p}>
+                  {p}
+                </option>
+              ))}
+            </Select>
+            <Flex centerContent w={"full"} h={"full"} wrap={"wrap"}>
+              {positions.map((p) => (
+                <Button
+                  key={p}
+                  popoverTarget="example_positioning_poopover"
+                  onClick={() => setCurrentP(p)}
+                >
+                  Toggle {p} popover
+                </Button>
+              ))}
+              <Popover
+                id="example_positioning_poopover"
+                transformOrigin={currentTO}
+                positionArea={currentP}
+              >
+                <Card centerContent>This will be on {currentP}</Card>
+              </Popover>
+            </Flex>
+          </Flex>
+        );
+      }
+
+    ```
+  </SandcubeFile>
 </Sandcube>
-{/* 
 
-## Transform origin
-
-`transformOrigin` sets the point the popover animates in and out from. Match it to `positionArea` so it grows out of the anchor.
-
-<auto-sandcube src="./examples/transformOrigin" title="Transform Origin"/>
 
 ## Anchor width
 
 Use `anchorWidth` to make the popover as wide as its anchor instead of fitting its content. This is useful for selects and comboboxes.
 
-<auto-sandcube src="./examples/anchorWidth" title="Anchor Width"/>
+<Sandcube title="Anchor Width">
+  <SandcubeFile path="/App.tsx">
+    ```tsx
+      import { Button, Card, Flex, Popover } from "@cubicsui/components";
+
+      export default function App() {
+        return (
+          <Flex centerContent w={"full"} h={"full"}>
+            <Button variant="outlined" popoverTarget="example_anchorWidth_poopover">
+              Toggle anchorWidth Popover
+            </Button>
+            <Popover id="example_anchorWidth_poopover">
+              <Card centerContent>
+                This popover should be the width of the anchor
+              </Card>
+            </Popover>
+          </Flex>
+        );
+      }
+
+    ```
+  </SandcubeFile>
+</Sandcube>
 
 ## Portal
 
 By default the popover renders in a portal on `document.body`. Use `disablePortal` to render it in place.
+
+```tsx
+<Popover disablePortal/>
+```
 
 ## Popover type
 
@@ -129,7 +203,7 @@ Use `as` to change the rendered element. Element props are typed accordingly.
 <Popover as="article" id="menu">
   Content
 </Popover>
-``` */}
+```
 
 ## Accessibility
 
@@ -139,62 +213,49 @@ Use `as` to change the rendered element. Element props are typed accordingly.
 
 ## API
 
-### Props
-
-### PopoverProps
-
+### `PopoverProps`
+Props for the `<Popover/>` component. A popover is either **controlled** or **uncontrolled**,
+and the props you pass decide which one you get:
 ```ts
 type PopoverProps<C extends ElementType = "div"> =
-  PolymorphicComponentProps<C, PopoverBaseProps>;
+  PolymorphicComponentProps<
+    C,
+    PopoverControlledProps | PopoverUncontrolledProps
+  >;
 ```
 
 
-### PopoverBaseProps
+### `PopoverBaseProps`
+extends  [`SafePositionOptions`](/docs/utils/calculations/calculateSafePosition#safepositionoptions)
 
-```ts
-type PopoverBaseProps = PopoverHybridProps &
-  SafePositionOptions & {
-    /** Runs when popover closes */
-    onClose?: () => void;
-    /** Origin of where the popover should animate out from
-     * @default "top center" */
-    transformOrigin?: PositionString;
-    /** Makes the popover be the width of the anchor instead of getting its width set by the content */
-    anchorWidth?: boolean;
-    /** Doesnt use a portal to render but renders in place instead */
-    disablePortal?: boolean;
-    /** Removes the node from the dom when `open={false}` */
-    unmountOnExit?: boolean;
-  };
-```
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| **onClose** | `() => void` | `—` | Runs when popover closes |
+| **transformOrigin** | `PositionString` | `"top center"` | Origin of where the popover should animate out from |
+| **anchorWidth** | `boolean` | `—` | Makes the popover be the width of the anchor instead of getting its width set by the content |
+| **disablePortal** | `boolean` | `—` | Doesnt use a portal to render but renders in place instead |
+| **unmountOnExit** | `boolean` | `—` | Removes the node from the dom when `open={false}` |
+| **open** | `boolean` | `—` | Controls the open state, required for `unmountOnExit` to work, you can pass `open` from `useAnchorElement` here |
+| **anchorEl** | `AnchorLike \| null` | `—` | The element or virtual anchor the popover is positioned against |
+| **id** | `string` | `—` | Pass the id that was set in the triggers `popoverTarget` attribute |
 
 
 
-### Modes
-
-### PopoverHybridProps
-
-```ts
-type PopoverHybridProps =
-  | PopoverControlledProps
-  | PopoverUncontrolledProps;
-```
-
-
-### PopoverControlledProps
+### `PopoverControlledProps`
+extends  [`PopoverBaseProps`](/docs/components/layout/popover#popoverbaseprops)
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | **open** | `boolean` | `—` | Controls the open state, required for `unmountOnExit` to work, you can pass `open` from `useAnchorElement` here |
 | **anchorEl** | `AnchorLike \| null` | `—` | The element or virtual anchor the popover is positioned against |
-| **id** | `string` | `—` | — |
 
 
-### PopoverUncontrolledProps
+### `PopoverUncontrolledProps`
+extends  [`PopoverBaseProps`](/docs/components/layout/popover#popoverbaseprops)
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | **id** | `string` | `—` | Pass the id that was set in the triggers `popoverTarget` attribute |
-| **open** | `never` | `—` | — |
-| **anchorEl** | `never` | `—` | — |
+| **open** | `never` | `—` | Controls the open state, required for `unmountOnExit` to work, you can pass `open` from `useAnchorElement` here |
+| **anchorEl** | `never` | `—` | The element or virtual anchor the popover is positioned against |
 

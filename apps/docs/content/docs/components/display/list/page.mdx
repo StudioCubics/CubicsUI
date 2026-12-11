@@ -1,0 +1,146 @@
+---
+title: List
+category: Display
+id: list
+packageVersion: 0.0.0
+toc: true
+breadcrumbs: true
+description: >-
+  A List is a configurable ordered or unordered container that manages shared
+  styling, selection, and collapsible state
+---
+
+{/* 
+-----------------------------IMPORTANT:-----------------------------
+This was automatically generated, dont modify any code here, as this
+will be replaced whenever sync-docs job runs.
+*/}
+
+
+<Sandcube title="Sample usage" height="600px">
+  <SandcubeFile path="/App.tsx">
+    ```tsx
+      import {
+        Button,
+        Card,
+        CardContent,
+        Flex,
+        List,
+        ListItem,
+      } from "@cubicsui/components";
+      import { nestedItems } from "./nestedItems";
+
+      export default function App() {
+        return (
+          <Flex paddingTop={5} align="start" justify="center" h={"full"}>
+            <Card fixedWidth="320px" elevation="high">
+              <CardContent>
+                <List>
+                  <ListItem type="header" renderLine>
+                    Account Settings
+                  </ListItem>
+                  <ListItem href={"#"}>Profile</ListItem>
+                  <ListItem href={"#"}>Security</ListItem>
+                  <ListItem href={"#"}>Notifications</ListItem>
+                  <ListItem
+                    type="collapsible"
+                    id="files"
+                    nodes={nestedItems("files")}
+                  >
+                    Files
+                  </ListItem>
+                </List>
+                <Button variant="contained" fullWidth>
+                  Log Out
+                </Button>
+              </CardContent>
+            </Card>
+          </Flex>
+        );
+      }
+
+    ```
+  </SandcubeFile>
+  <SandcubeFile path="/nestedItems.ts">
+    ```ts
+      import type { ListItemProps } from "@cubicsui/components";
+
+      export const nestedItems = (id: string): ListItemProps[] => {
+        return [
+          { children: "File item one" },
+          {
+            type: "collapsible",
+            id: `${id}-File-2`,
+            children: "File item two",
+            nodes: [
+              {
+                children: "File item two one",
+              },
+              {
+                type: "separator",
+              },
+              {
+                children: "File item two two",
+              },
+              {
+                type: "collapsible",
+                id: `${id}-File-2-3`,
+                children: "File item two three",
+                defaultCollapsed: true,
+                nodes: [
+                  {
+                    children: "File item two three one",
+                  },
+                  {
+                    type: "header",
+                    children: "Header with line",
+                    renderLine: true,
+                  },
+                  {
+                    children: "File item two three two",
+                  },
+                ],
+              },
+            ],
+          },
+          { type: "separator" },
+          {
+            children: "File item three",
+            disabled: true,
+          },
+        ] as ListItemProps[];
+      };
+
+    ```
+  </SandcubeFile>
+</Sandcube>
+
+<br/>
+
+## API
+
+### `ListBaseProps`
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| **ordered** | `boolean` | `—` | If ordered is set to true list uses ol instead of ul |
+| **children** | `ReactNode` | `—` | The list items or any ReactNode |
+| **id** | `string` | `—` | — |
+| **renderGlider** | `boolean` | `—` | — |
+| **persist** | `boolean` | `—` | — |
+| **GliderComponent** | `ElementType` | `—` | — |
+| **nonce** | `string` | `—` | — |
+| **scriptProps** | `ComponentProps` | `—` | — |
+| **slotProps** | `{ glider?: GlassCardProps; }` | `—` | — |
+
+
+### `ListProps`
+```ts
+type ListProps<C extends ListElementType = "ul"> =
+  PolymorphicComponentProps<
+    C,
+    ListContextSharedProps &
+      Omit<UseDisclosureGroupProps, "fallbackCollapsed" | "save-only"> &
+      ListBaseProps
+  >;
+```
+

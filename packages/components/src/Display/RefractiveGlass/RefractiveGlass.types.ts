@@ -33,10 +33,8 @@ export interface UseRefractiveGlassReturn {
   /** Inline styles for the glass element */
   glassStyle: RefractiveGlassCSSVars;
 }
-export interface RefractiveGlassBaseProps extends Omit<
-  UseRefractiveGlassProps,
-  "glassStyle"
-> {
+export interface RefractiveGlassBaseProps
+  extends Omit<UseRefractiveGlassProps, "glassStyle"> {
   /** Content rendered inside the refractive glass container */
   children?: ReactNode;
   /** Optional additional class name for the outer glass wrapper */

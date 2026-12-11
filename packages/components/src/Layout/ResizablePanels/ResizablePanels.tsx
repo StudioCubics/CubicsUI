@@ -165,8 +165,7 @@ function ResizablePanelsBase<C extends ElementType>(
               ...getPanelStyle(rect, viewport, panelGap, touchTolerance),
             }}
           >
-            
-              {panel}
+            {panel}
             {RESIZABLE_PANELS_EDGES.filter(
               (edge) =>
                 !disableEdgeHandles ||

@@ -36,11 +36,11 @@
     calc(var(--kbd-base) * 0.6),
     calc(
       (var(--kbd-size-x) * var(--kbd-base) - 2 * var(--kbd-pad)) /
-        (var(--kbd-chars) * var(--kbd-char-w))
+      (var(--kbd-chars) * var(--kbd-char-w))
     ),
     calc(
       (var(--kbd-size-y) * var(--kbd-base) - 2 * var(--kbd-pad)) /
-        (var(--kbd-lines) * var(--kbd-line-h))
+      (var(--kbd-lines) * var(--kbd-line-h))
     )
   );
 }
@@ -111,7 +111,8 @@
 
       z-index: -1;
       /* fixed lengths so the top corners stay round at any width */
-      border-radius: var(--kbd-r) var(--kbd-r) calc(var(--kbd-base) * 0.4)
+      border-radius:
+        var(--kbd-r) var(--kbd-r) calc(var(--kbd-base) * 0.4)
         calc(var(--kbd-base) * 0.4) / var(--kbd-r) var(--kbd-r)
         calc(var(--kbd-base) * 0.1) calc(var(--kbd-base) * 0.1);
     }

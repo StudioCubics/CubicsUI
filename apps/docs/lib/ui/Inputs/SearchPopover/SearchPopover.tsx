@@ -1,11 +1,12 @@
 "use client";
+
 import {
-  Button,
   Kbd,
   SearchCenter,
   TextInput,
   useSidebarLayout,
 } from "@cubicsui/components";
+import { useMounted } from "@cubicsui/hooks";
 import { SearchIcon } from "@cubicsui/icons";
 import { useSearch } from "@cubicsui/mdx/client";
 import Link from "next/link";
@@ -23,6 +24,7 @@ export function SearchPopover() {
     indexUrl: "/api/search",
     embedQuery,
   });
+  const { mounted } = useMounted();
   const [modelStatus, setModelStatus] = useState<ModelStatus>(
     isModelReady() ? "ready" : "idle",
   );
@@ -50,9 +52,11 @@ export function SearchPopover() {
       ]}
       slotProps={{ trigger: { onPointerEnter: warmup, onClick: warmup } }}
       trigger={
-        sidebarOpen ? (
+        mounted &&
+        (sidebarOpen ? (
           <TextInput
             size="sm"
+            fullWidth
             placeholder="Search documentation"
             startAdornment={<SearchIcon />}
             endAdornment={
@@ -66,10 +70,8 @@ export function SearchPopover() {
             }
           />
         ) : (
-          <Button icon>
-            <SearchIcon />
-          </Button>
-        )
+          <SearchIcon />
+        ))
       }
       hits={results?.hits ?? []}
       renderHit={(hit) => {

@@ -3,12 +3,10 @@
 import { useMounted } from "@cubicsui/hooks";
 import type { Point2D } from "@cubicsui/types";
 import { calculateSafePosition } from "@cubicsui/utils";
-import { type ElementType, useLayoutEffect, useRef, useState } from "react";
-import type { PopoverProps, UsePopoverReturn } from "./Popover.types";
+import { useLayoutEffect, useRef, useState } from "react";
+import type { UsePopoverProps, UsePopoverReturn } from "./Popover.types";
 
-export function usePopover<C extends ElementType = "div">(
-  props: PopoverProps<C>,
-): UsePopoverReturn {
+export function usePopover(props: UsePopoverProps): UsePopoverReturn {
   const {
     open,
     anchorEl,

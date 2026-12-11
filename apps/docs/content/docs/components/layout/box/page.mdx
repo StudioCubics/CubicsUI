@@ -38,8 +38,8 @@ will be replaced whenever sync-docs job runs.
 Props are applied as inline styles. 
 
 <Sandcube title="Usage">
-    <SandcubeFile path="/App.tsx">
-      ```tsx
+  <SandcubeFile path="/App.tsx">
+    ```tsx
       import { Box } from "@cubicsui/components";
 
       export default function App() {
@@ -50,8 +50,8 @@ Props are applied as inline styles.
         );
       }
 
-      ```
-    </SandcubeFile>
+    ```
+  </SandcubeFile>
 </Sandcube>
 
 ## Tokens
@@ -86,8 +86,8 @@ Every property has a full name and an alias. The full name wins if both are set.
 Negative numbers that match a gap step are negated.
 
 <Sandcube title="Negative Values">
-    <SandcubeFile path="/App.tsx">
-      ```tsx
+  <SandcubeFile path="/App.tsx">
+    ```tsx
       import { Box } from "@cubicsui/components";
 
       export default function App() {
@@ -107,8 +107,8 @@ Negative numbers that match a gap step are negated.
         );
       }
 
-      ```
-    </SandcubeFile>
+    ```
+  </SandcubeFile>
 </Sandcube>
 
 
@@ -117,8 +117,8 @@ Negative numbers that match a gap step are negated.
 Use `gap`, `gx` and `gy` when the box is a flex or grid container.
 
 <Sandcube title="Gap">
-    <SandcubeFile path="/App.tsx">
-      ```tsx
+  <SandcubeFile path="/App.tsx">
+    ```tsx
       import { Box } from "@cubicsui/components";
 
       export default function App() {
@@ -151,8 +151,8 @@ Use `gap`, `gx` and `gy` when the box is a flex or grid container.
         );
       }
 
-      ```
-    </SandcubeFile>
+    ```
+  </SandcubeFile>
 </Sandcube>
 
 
@@ -163,8 +163,8 @@ Use `gap`, `gx` and `gy` when the box is a flex or grid container.
 A token is only mapped when it is the whole value. `bg="surface"` becomes `var(--color-surface)`, but `bg="surface url(...)"` is passed through unchanged.
 
 <Sandcube title="Color and background">
-    <SandcubeFile path="/App.tsx">
-      ```tsx
+  <SandcubeFile path="/App.tsx">
+    ```tsx
       import { Box } from "@cubicsui/components";
 
       export default function App() {
@@ -183,8 +183,8 @@ A token is only mapped when it is the whole value. `bg="surface"` becomes `var(-
         );
       }
 
-      ```
-    </SandcubeFile>
+    ```
+  </SandcubeFile>
 </Sandcube>
 
 ## Border radius
@@ -196,8 +196,8 @@ A token is only mapped when it is the whole value. `bg="surface"` becomes `var(-
 - Strings are split per value, so tokens, numbers and CSS values can be mixed: `br="md 0"`, `br="md / 50%"`.
 
 <Sandcube title="Border radius">
-    <SandcubeFile path="/App.tsx">
-      ```tsx
+  <SandcubeFile path="/App.tsx">
+    ```tsx
       import { Box } from "@cubicsui/components";
 
       export default function App() {
@@ -222,8 +222,8 @@ A token is only mapped when it is the whole value. `bg="surface"` becomes `var(-
         );
       }
 
-      ```
-    </SandcubeFile>
+    ```
+  </SandcubeFile>
 </Sandcube>
 
 ## Size
@@ -232,31 +232,41 @@ A token is only mapped when it is the whole value. `bg="surface"` becomes `var(-
 
 - A number becomes `px`.
 - Strings pass through: `50%`, `auto`, `fit-content`, `calc(...)`.
-- `maxWidth` and `maxHeight` accept `none` instead of `auto`.
+- `full` represents `100%`.
 
 <Sandcube title="Size">
-    <SandcubeFile path="/App.tsx">
-      ```tsx
+  <SandcubeFile path="/App.tsx">
+    ```tsx
       import { Box } from "@cubicsui/components";
 
       export default function App() {
         return (
           <Box p={4}>
-            <Box bg="primary" w={200} h={50} p={2}>
+            <Box bg="primary" color="onPrimary" w={200} h={50} p={2}>
               200 x 50
             </Box>
-            <Box bg="secondary" w="50%" minh={50} p={2} mt={2}>
+            <Box bg="secondary" color="onSecondary" w="50%" minh={50} p={2} mt={2}>
               50% wide
             </Box>
-            <Box bg="tertiary" w="fit-content" maxw={300} p={2} mt={2}>
+            <Box
+              bg="tertiary"
+              color="onTertiary"
+              w="fit-content"
+              maxw={300}
+              p={2}
+              mt={2}
+            >
               Fits the content, 300px max
+            </Box>
+            <Box bg="error" color="onError" w="full" p={2} mt={2}>
+              Fills the container
             </Box>
           </Box>
         );
       }
 
-      ```
-    </SandcubeFile>
+    ```
+  </SandcubeFile>
 </Sandcube>
 
 ## Font
@@ -268,8 +278,8 @@ A token is only mapped when it is the whole value. `bg="surface"` becomes `var(-
 - `fontWeight`: no tokens. Keywords (`bold`) and numbers (`600`) are applied as written.
 
 <Sandcube title="Font">
-    <SandcubeFile path="/App.tsx">
-      ```tsx
+  <SandcubeFile path="/App.tsx">
+    ```tsx
       import { Box } from "@cubicsui/components";
 
       export default function App() {
@@ -291,8 +301,8 @@ A token is only mapped when it is the whole value. `bg="surface"` becomes `var(-
         );
       }
 
-      ```
-    </SandcubeFile>
+    ```
+  </SandcubeFile>
 </Sandcube>
 
 ## Polymorphic
@@ -322,8 +332,7 @@ Use `as` to change the rendered element. Element props are typed accordingly.
 
 ## API
 
-### BoxProps
-
+### `BoxProps`
 Props of `Box`, merged with the props of the element set by `as`, defaults to a `<div/>`
 ```ts
 type BoxProps<C extends ElementType = "div"> = PolymorphicComponentProps<
@@ -333,73 +342,7 @@ type BoxProps<C extends ElementType = "div"> = PolymorphicComponentProps<
 ```
 
 
-### BoxBaseProps
+### `BoxBaseProps`
+extends  [`SizeStyleProps`](/docs/components/globals/globalCssVars#sizestyleprops),  [`FontStyleProps`](/docs/components/globals/globalCssVars#fontstyleprops),  [`BackgroundStyleProps`](/docs/components/globals/globalCssVars#backgroundstyleprops),  [`ColorStyleProps`](/docs/components/globals/globalCssVars#colorstyleprops),  [`BorderRadiiStyleProps`](/docs/components/globals/globalCssVars#borderradiistyleprops),  [`GapStyleProps`](/docs/components/globals/globalCssVars#gapstyleprops),  [`MarginStyleProps`](/docs/components/globals/globalCssVars#marginstyleprops),  [`PaddingStyleProps`](/docs/components/globals/globalCssVars#paddingstyleprops)
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| **minWidth** | `CSSProperties["minWidth"]` | `—` | Minimum width, numbers are `px` `min-width` |
-| **width** | `CSSProperties["width"]` | `—` | Width, numbers are `px` `width` |
-| **maxWidth** | `CSSProperties["maxWidth"]` | `—` | Maximum width, numbers are `px` `max-width` |
-| **minHeight** | `CSSProperties["minHeight"]` | `—` | Minimum height, numbers are `px` `min-height` |
-| **height** | `CSSProperties["height"]` | `—` | Height, numbers are `px` `height` |
-| **maxHeight** | `CSSProperties["maxHeight"]` | `—` | Maximum height, numbers are `px` `max-height` |
-| **minw** | `CSSProperties["minWidth"]` | `—` | Alias for `minWidth` |
-| **w** | `CSSProperties["width"]` | `—` | Alias for `width` |
-| **maxw** | `CSSProperties["maxWidth"]` | `—` | Alias for `maxWidth` |
-| **minh** | `CSSProperties["minHeight"]` | `—` | Alias for `minHeight` |
-| **h** | `CSSProperties["height"]` | `—` | Alias for `height` |
-| **maxh** | `CSSProperties["maxHeight"]` | `—` | Alias for `maxHeight` |
-| **fontSize** | `FontSizeToken \| CSSProperties["fontSize"]` | `—` | Font size, a font size token name or any CSS value, numbers are `px` `font-size` |
-| **fontFamily** | `keyof FontFamilyTokens \| CSSProperties["fontFamily"]` | `—` | Font family, a font family token name or any CSS value `font-family` |
-| **fontWeight** | `CSSProperties["fontWeight"]` | `—` | Font weight `font-weight` |
-| **fs** | `FontSizeToken \| CSSProperties["fontSize"]` | `—` | Alias for `fontSize` |
-| **ff** | `keyof FontFamilyTokens \| CSSProperties["fontFamily"]` | `—` | Alias for `fontFamily` |
-| **fw** | `CSSProperties["fontWeight"]` | `—` | Alias for `fontWeight` |
-| **background** | `keyof ColorTokens \| CSSProperties["background"]` | `—` | Background of the box, a color token name or any CSS value `background` |
-| **bg** | `keyof ColorTokens \| CSSProperties["background"]` | `—` | Alias for `background` |
-| **color** | `keyof ColorTokens \| CssColor` | `—` | Text color, a color token name or any CSS color `color` |
-| **borderRadius** | `keyof BorderRadiusTokens \| CSSProperties["borderRadius"]` | `—` | Border radii for all the corners `border-radius` |
-| **borderRadiusTopLeft** | `\| keyof BorderRadiusTokens \| CSSProperties["borderTopLeftRadius"]` | `—` | Border radii for top-left corners `border-radius-top-left` |
-| **borderRadiusTopRight** | `\| keyof BorderRadiusTokens \| CSSProperties["borderTopRightRadius"]` | `—` | Border radii for top-right corners `border-radius-top-right` |
-| **borderRadiusBottomRight** | `\| keyof BorderRadiusTokens \| CSSProperties["borderBottomRightRadius"]` | `—` | Border radii for bottom-right corners `border-radius-bottom-right` |
-| **borderRadiusBottomLeft** | `\| keyof BorderRadiusTokens \| CSSProperties["borderBottomLeftRadius"]` | `—` | Border radii for bottom-left corners `border-radius-bottom-left` |
-| **br** | `keyof BorderRadiusTokens \| CSSProperties["borderRadius"]` | `—` | Alias for `borderRadius` |
-| **brtl** | `keyof BorderRadiusTokens \| CSSProperties["borderTopLeftRadius"]` | `—` | Alias for `borderRadiusTopLeft` |
-| **brtr** | `keyof BorderRadiusTokens \| CSSProperties["borderTopRightRadius"]` | `—` | Alias for `borderRadiusTopRight` |
-| **brbr** | `keyof BorderRadiusTokens \| CSSProperties["borderBottomRightRadius"]` | `—` | Alias for `borderRadiusBottomRight` |
-| **brbl** | `keyof BorderRadiusTokens \| CSSProperties["borderBottomLeftRadius"]` | `—` | Alias for `borderRadiusBottomLeft` |
-| **gap** | `CSSProperties["gap"]` | `—` | Space between rows and columns, one or two values `gap` |
-| **rowGap** | `CSSProperties["rowGap"]` | `—` | Space between rows `row-gap` |
-| **columnGap** | `CSSProperties["columnGap"]` | `—` | Space between columns `column-gap` |
-| **g** | `CSSProperties["gap"]` | `—` | Alias for `gap` |
-| **gy** | `CSSProperties["rowGap"]` | `—` | Alias for `columnGap`, the vertical gap |
-| **gx** | `CSSProperties["columnGap"]` | `—` | Alias for `rowGap`, the horizontal gap |
-| **margin** | `GapToken \| CSSProperties["margin"]` | `—` | Space outside all four sides, one to four values `margin` |
-| **marginBlock** | `GapToken \| CSSProperties["marginBlock"]` | `—` | Space outside the block axis, top and bottom `margin-block` |
-| **marginInline** | `GapToken \| CSSProperties["marginInline"]` | `—` | Space outside the inline axis, left and right `margin-inline` |
-| **marginTop** | `GapToken \| CSSProperties["marginTop"]` | `—` | Space outside the top edge `margin-top` |
-| **marginLeft** | `GapToken \| CSSProperties["marginLeft"]` | `—` | Space outside the left edge `margin-left` |
-| **marginBottom** | `GapToken \| CSSProperties["marginBottom"]` | `—` | Space outside the bottom edge `margin-bottom` |
-| **marginRight** | `GapToken \| CSSProperties["marginRight"]` | `—` | Space outside the right edge `margin-right` |
-| **m** | `GapToken \| CSSProperties["margin"]` | `—` | Alias for `margin` |
-| **my** | `GapToken \| CSSProperties["marginBlock"]` | `—` | Alias for `marginBlock`, the vertical margin |
-| **mx** | `GapToken \| CSSProperties["marginInline"]` | `—` | Alias for `marginInline`, the horizontal margin |
-| **mt** | `GapToken \| CSSProperties["marginTop"]` | `—` | Alias for `marginTop` |
-| **ml** | `GapToken \| CSSProperties["marginLeft"]` | `—` | Alias for `marginLeft` |
-| **mb** | `GapToken \| CSSProperties["marginBottom"]` | `—` | Alias for `marginBottom` |
-| **mr** | `GapToken \| CSSProperties["marginRight"]` | `—` | Alias for `marginRight` |
-| **padding** | `GapToken \| CSSProperties["padding"]` | `—` | Space inside all four sides, one to four values `padding` |
-| **paddingBlock** | `GapToken \| CSSProperties["paddingBlock"]` | `—` | Space inside the block axis, top and bottom `padding-block` |
-| **paddingInline** | `GapToken \| CSSProperties["paddingInline"]` | `—` | Space inside the inline axis, left and right `padding-inline` |
-| **paddingTop** | `GapToken \| CSSProperties["paddingTop"]` | `—` | Space inside the top edge `padding-top` |
-| **paddingLeft** | `GapToken \| CSSProperties["paddingLeft"]` | `—` | Space inside the left edge `padding-left` |
-| **paddingBottom** | `GapToken \| CSSProperties["paddingBottom"]` | `—` | Space inside the bottom edge `padding-bottom` |
-| **paddingRight** | `GapToken \| CSSProperties["paddingRight"]` | `—` | Space inside the right edge `padding-right` |
-| **p** | `GapToken \| CSSProperties["padding"]` | `—` | Alias for `padding` |
-| **py** | `GapToken \| CSSProperties["paddingBlock"]` | `—` | Alias for `paddingBlock`, the vertical padding |
-| **px** | `GapToken \| CSSProperties["paddingInline"]` | `—` | Alias for `paddingInline`, the horizontal padding |
-| **pt** | `GapToken \| CSSProperties["paddingTop"]` | `—` | Alias for `paddingTop` |
-| **pl** | `GapToken \| CSSProperties["paddingLeft"]` | `—` | Alias for `paddingLeft` |
-| **pb** | `GapToken \| CSSProperties["paddingBottom"]` | `—` | Alias for `paddingBottom` |
-| **pr** | `GapToken \| CSSProperties["paddingRight"]` | `—` | Alias for `paddingRight` |
 

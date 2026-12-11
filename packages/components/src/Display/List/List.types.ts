@@ -2,7 +2,7 @@ import type {
   UseDisclosureGroupProps,
   UseDisclosureGroupReturn,
 } from "@cubicsui/hooks";
-import type { DefaultHref } from "@cubicsui/types";
+import type { DefaultHref, PolymorphicComponentProps } from "@cubicsui/types";
 import type {
   ComponentProps,
   CSSProperties,
@@ -12,16 +12,21 @@ import type {
 } from "react";
 import type { GlassCardProps } from "../GlassCard/GlassCard";
 
+export type ListElementType = "ul" | "ol";
+
 export interface ListScriptProps extends ComponentProps<"script"> {
+  /** The key used to store the collapsed state of the listitems */
   storageKey: string;
 }
 
-export type ListSharedProps = {
+type ListSharedProps = {
   /** The component to use for the href passed, something like the NextJS Link can be passed
    * @default "a"
    */
   LinkComponent?: ElementType;
+  /** The color theme of the list items */
   color?: "primary" | "secondary" | "tertiary" | "error" | "warn" | "success";
+  /** The spacing and font size of the list items */
   size?: "xs" | "sm" | "md" | "lg" | "xl";
 };
 
@@ -35,38 +40,28 @@ export type ListContextSharedProps = ListSharedProps & {
 export type ListContextProps = ListContextSharedProps &
   UseDisclosureGroupReturn;
 
-export interface ListUnorderedProps extends ComponentProps<"ul"> {
-  ordered?: false;
+export interface ListBaseProps {
+  /** If ordered is set to true list uses ol instead of ul */
+  ordered?: boolean;
+  /** The list items or any ReactNode */
+  children: ReactNode;
+  id?: string;
+  renderGlider?: boolean;
+  persist?: boolean;
+  GliderComponent?: ElementType;
+  nonce?: string;
+  scriptProps?: ComponentProps<"script">;
+  slotProps?: {
+    glider?: GlassCardProps;
+  };
 }
-export interface ListOrderedProps extends ComponentProps<"ol"> {
-  ordered: true;
-}
-export type ListProps = ListContextSharedProps &
-  Omit<UseDisclosureGroupProps, "fallbackCollapsed" | "save-only"> & {
-    children: ReactNode;
-    /** Unique id for this list, used as the localStorage key for collapsed state
-     * Providing an id enables persisting unless `persist` is set to false.
-     * If omitted, one is generated with React's useId()
-     */
-    id?: string;
-    /** Toggles rendering of indicator not yet implemented */
-    renderGlider?: boolean;
-    /** Persist collapsed state to localStorage.
-     * Defaults to true when an `id` is provided, false otherwise.
-     * Setting `persist` without an `id` falls back to a useId() key, which is
-     * not stable across client-side navigations, so pass an `id` as well.
-     */
-    persist?: boolean;
-    /** Component to use for the glider not yet implemented */
-    GliderComponent?: ElementType;
-    /** Pass nonce to save yourself from CORS issues */
-    nonce?: string;
-    /** Props of the script tag */
-    scriptProps?: ComponentProps<"script">;
-    slotProps?: {
-      glider?: GlassCardProps;
-    };
-  } & (ListOrderedProps | ListUnorderedProps);
+export type ListProps<C extends ListElementType = "ul"> =
+  PolymorphicComponentProps<
+    C,
+    ListContextSharedProps &
+      Omit<UseDisclosureGroupProps, "fallbackCollapsed" | "save-only"> &
+      ListBaseProps
+  >;
 
 // ListItemProps --------------------------------
 
@@ -117,34 +112,32 @@ export type ListItemTypeItemProps<H extends DefaultHref = DefaultHref> =
         action?: ComponentProps<"span">;
       };
     };
-export type ListItemTypeCollapsibleProps<H extends DefaultHref = string> = Omit<
-  ListItemTypeItemProps<H>,
-  "action" | "type" | "slotProps"
-> & {
-  type: "collapsible";
-  /** A unique id in the whole list; used as the Set entry the parent List
-   * persists to localStorage, and as the DOM id the expanded script targets */
-  id: string;
-  /** If the sublist should be expanded initially or not */
-  defaultCollapsed?: boolean;
-  /** When the sublist is expanded this will fire */
-  onCollapsed?: () => void;
-  /** Custom drop down icon */
-  dropdownIcon?: ReactNode;
-  /** The sublist will be ordered `<ol/>` or unordered `<ul/>` */
-  ordered?: boolean;
-  /** the nested listitems */
-  nodes?: ListItemProps<H>[];
-  /** Type of list to be used for the sublist */
-  listType?: CSSProperties["listStyleType"];
-  /** Slots available to ListItemTypeCollapsible */
-  slotProps?: ListItemTypeItemProps["slotProps"] & {
-    /** The dropdown toggle button */
-    dropdownToggle?: ComponentProps<"button">;
-    /** The list rendering the nodes its an `<ol/>` because `<ol/>` has more attributes than `<ul/>` */
-    sublist?: ComponentProps<"ol">;
+export type ListItemTypeCollapsibleProps<H extends DefaultHref = DefaultHref> =
+  Omit<ListItemTypeItemProps<H>, "action" | "type" | "slotProps"> & {
+    type: "collapsible";
+    /** A unique id in the whole list; used as the Set entry the parent List
+     * persists to localStorage, and as the DOM id the expanded script targets */
+    id: string;
+    /** If the sublist should be expanded initially or not */
+    defaultCollapsed?: boolean;
+    /** When the sublist is expanded this will fire */
+    onCollapsed?: () => void;
+    /** Custom drop down icon */
+    dropdownIcon?: ReactNode;
+    /** The sublist will be ordered `<ol/>` or unordered `<ul/>` */
+    ordered?: boolean;
+    /** the nested listitems */
+    nodes?: ListItemProps<H>[];
+    /** Type of list to be used for the sublist */
+    listType?: CSSProperties["listStyleType"];
+    /** Slots available to ListItemTypeCollapsible */
+    slotProps?: ListItemTypeItemProps["slotProps"] & {
+      /** The dropdown toggle button */
+      dropdownToggle?: ComponentProps<"button">;
+      /** The list rendering the nodes its an `<ol/>` because `<ol/>` has more attributes than `<ul/>` */
+      sublist?: ComponentProps<"ol">;
+    };
   };
-};
 /** @template H - This is for making the href types so pathnames can be autocompleted if the types are passed. */
 export type ListItemProps<H extends DefaultHref = DefaultHref> =
   | ListItemTypeItemProps<H>

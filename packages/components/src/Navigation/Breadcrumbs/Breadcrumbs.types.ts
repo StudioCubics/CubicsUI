@@ -9,9 +9,8 @@ import type {
 export type BreadcrumbsItemProps<C extends ElementType = "span"> =
   PolymorphicComponentProps<C, object>;
 
-export interface BreadcrumbsProps<
-  H extends DefaultHref = DefaultHref,
-> extends Omit<ComponentProps<"div">, "children" | "onChange"> {
+export interface BreadcrumbsProps<H extends DefaultHref = DefaultHref>
+  extends Omit<ComponentProps<"div">, "children" | "onChange"> {
   children: BreadcrumbCrumbComponent<H>[];
   /** For controlled Breadcrumbs pass the onChange function */
   onChange?: (pageNumber: number) => void;

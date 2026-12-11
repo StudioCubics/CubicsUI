@@ -1,4 +1,4 @@
-import type { CssColor, CssLength } from "@cubicsui/types";
+import type { CssColor, CssLength, WithCSSProperties } from "@cubicsui/types";
 import type { CSSProperties } from "react";
 export interface BorderRadiusTokens {
   /** Smallest border radius */
@@ -103,7 +103,8 @@ export interface FontSizeResponsiveTokens {
 export type FontSizeResponsiveToken = keyof FontSizeResponsiveTokens;
 
 export interface FontSizeTokens
-  extends FontSizeResponsiveTokens, FontSizeStaticTokens {}
+  extends FontSizeResponsiveTokens,
+    FontSizeStaticTokens {}
 export type FontSizeToken = keyof FontSizeTokens;
 export interface LineHeightTokens {
   /** Line height of 1 */
@@ -277,35 +278,35 @@ export interface GlobalCssVars {
   };
 }
 export type SizeToken = "full";
+
 /** Props that control the size of the box */
 export type SizeStyleProps = {
   /** Minimum width, numbers are `px` `min-width` */
-  minWidth?: SizeToken | CSSProperties["minWidth"];
+  minWidth?: WithCSSProperties<SizeToken, "minWidth">;
   /** Width, numbers are `px` `width` */
-  width?: SizeToken | CSSProperties["width"];
+  width?: WithCSSProperties<SizeToken, "width">;
   /** Maximum width, numbers are `px` `max-width` */
-  maxWidth?: SizeToken | CSSProperties["maxWidth"];
+  maxWidth?: WithCSSProperties<SizeToken, "maxWidth">;
   /** Minimum height, numbers are `px` `min-height` */
-  minHeight?: SizeToken | CSSProperties["minHeight"];
+  minHeight?: WithCSSProperties<SizeToken, "minHeight">;
   /** Height, numbers are `px` `height` */
-  height?: SizeToken | CSSProperties["height"];
+  height?: WithCSSProperties<SizeToken, "height">;
   /** Maximum height, numbers are `px` `max-height` */
-  maxHeight?: SizeToken | CSSProperties["maxHeight"];
+  maxHeight?: WithCSSProperties<SizeToken, "maxHeight">;
 
   /** Alias for `minWidth` */
-  minw?: SizeToken | CSSProperties["minWidth"];
+  minw?: WithCSSProperties<SizeToken, "minWidth">;
   /** Alias for `width` */
-  w?: SizeToken | CSSProperties["width"];
+  w?: WithCSSProperties<SizeToken, "width">;
   /** Alias for `maxWidth` */
-  maxw?: SizeToken | CSSProperties["maxWidth"];
+  maxw?: WithCSSProperties<SizeToken, "maxWidth">;
   /** Alias for `minHeight` */
-  minh?: SizeToken | CSSProperties["minHeight"];
+  minh?: WithCSSProperties<SizeToken, "minHeight">;
   /** Alias for `height` */
-  h?: SizeToken | CSSProperties["height"];
+  h?: WithCSSProperties<SizeToken, "height">;
   /** Alias for `maxHeight` */
-  maxh?: SizeToken | CSSProperties["maxHeight"];
+  maxh?: WithCSSProperties<SizeToken, "maxHeight">;
 };
-
 /** Props that control the font of the box */
 export type FontStyleProps = {
   /** Font size, a font size token name or any CSS value, numbers are `px` `font-size` */

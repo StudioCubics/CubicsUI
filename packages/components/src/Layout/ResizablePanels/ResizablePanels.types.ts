@@ -6,10 +6,8 @@ export type PanelElement = ReactElement<{ id: string }>;
 export type PanelResizeMode = "independent" | "linked";
 export type PanelLayout = "row" | "column" | "grid";
 
-export interface ResizablePanelsBaseProps extends Pick<
-  ResizeHandleProps,
-  "color" | "size"
-> {
+export interface ResizablePanelsBaseProps
+  extends Pick<ResizeHandleProps, "color" | "size"> {
   /** Any valid CSS width value, e.g. "100%", "800px", "80vw" */
   width: CssLength;
   /** Any valid CSS height value, e.g. "100%", "600px", "70vh" */

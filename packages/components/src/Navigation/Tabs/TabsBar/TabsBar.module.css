@@ -14,6 +14,7 @@
   display: flex;
   margin-inline: auto;
   max-width: 100%;
+  flex-shrink: 0;
   border-radius: var(--br);
   backdrop-filter: blur(var(--blur-light));
   isolation: isolate;

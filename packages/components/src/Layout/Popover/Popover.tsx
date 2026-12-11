@@ -16,9 +16,10 @@ function PopoverBase<C extends ElementType = "div">(props: PopoverProps<C>) {
     className,
     style,
     popover = "auto",
-    offset,
-    positionArea,
-    transformOrigin,
+    positionArea = "bottom center",
+    offset = 0,
+    viewportPadding = 0,
+    transformOrigin = "top center",
     anchorWidth,
     disablePortal,
     unmountOnExit,
@@ -28,10 +29,22 @@ function PopoverBase<C extends ElementType = "div">(props: PopoverProps<C>) {
     ...rest
   } = props as PopoverProps<"div">;
 
-  const Component = as || "div";
+  const { popoverRef, uncontrolled, position, width, mounted } = usePopover({
+    ...props,
+    positionArea,
+    offset,
+    viewportPadding,
+    transformOrigin,
+  });
 
-  const { popoverRef, uncontrolled, position, width, mounted } =
-    usePopover(props);
+  const Component = (as || "div") as "div";
+
+  // Controlled + unmountOnExit: the node only exists while open
+  const unmounted = !uncontrolled && unmountOnExit && !open;
+  // The portal needs `document`, which isn't available during SSR
+  const canRender = disablePortal || mounted;
+
+  if (unmounted || !canRender) return null;
 
   const popoverContent = (
     <Component
@@ -71,13 +84,6 @@ function PopoverBase<C extends ElementType = "div">(props: PopoverProps<C>) {
     </Component>
   );
 
-  // Controlled + unmountOnExit: the node only exists while open
-  const unmounted = !uncontrolled && unmountOnExit && !open;
-  // The portal needs `document`, which isn't available during SSR
-  const canRender = disablePortal || mounted;
-
-  if (unmounted || !canRender) return null;
-
   return disablePortal
     ? popoverContent
     : createPortal(popoverContent, document.body);
@@ -95,5 +101,5 @@ PopoverBase.displayName = "Popover";
  */
 export const Popover = PopoverBase as PolymorphicComponentType<
   PopoverBaseProps,
-  ElementType
+  "div"
 >;

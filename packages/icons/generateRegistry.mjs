@@ -17,7 +17,9 @@ const entries = groups
       .map((d) => {
         const name = d.isDirectory() ? d.name : d.name.replace(/\.tsx$/, "");
         // Folder icons are imported from "./Group/Name/Name"
-        const path = d.isDirectory() ? `${group}/${name}/${name}` : `${group}/${name}`;
+        const path = d.isDirectory()
+          ? `${group}/${name}/${name}`
+          : `${group}/${name}`;
         // BrushIcon -> ["BrushIcon", "Brush"]; CubicsUIFavicon -> ["CubicsUIFavicon"]
         const short = name.replace(/Icon$/, "");
         const keys = short !== name ? [name, short] : [name];

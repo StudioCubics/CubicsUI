@@ -20,8 +20,7 @@ will be replaced whenever sync-docs job runs.
 
 ## API
 
-### KbdKeyProps
-
+### `KbdKeyProps`
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | **content** | `string` | `—` | The content of the key in string |
@@ -29,22 +28,21 @@ will be replaced whenever sync-docs job runs.
 | **sizeY** | `number` | `1` | The height of the key |
 
 
-### KbdKey
-
+### `KbdKey`
 Check  [KeyboardEventKeyValue](/docs/types/keyboardEventKey#keyboardeventkeyvalue) for a list of values that can be passed, a random string can also be passed
 ```ts
 type KbdKey = KbdKeyProps | KeyboardEventKeyValue | (string & {});
 ```
 
 
-### KbdKeys
-
+### `KbdKeys`
 ```ts
 type KbdKeys = KeyboardInput<KbdKey>;
 ```
 
 
-### KbdProps
+### `KbdProps`
+extends  [`Omit`](#omit)
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|

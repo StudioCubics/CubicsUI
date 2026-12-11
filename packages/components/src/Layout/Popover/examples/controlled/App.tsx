@@ -1,13 +1,13 @@
 "use client"; // Dont forget use client, thank you react!
 
 import { Button, Card, Flex, Popover } from "@cubicsui/components";
-import { useAnchorElement, useDisclosure } from "@cubicsui/hooks";
+import { useAnchorElement } from "@cubicsui/hooks";
 
 export default function App() {
   const { open, anchorEl, handleClick, handleClose } = useAnchorElement();
   return (
-    <Flex centerContent w={"full"}>
-      <Button onClick={handleClick}>Toggle uncontrolled Popover</Button>
+    <Flex centerContent w={"full"} h={"full"}>
+      <Button onClick={handleClick}>Toggle controlled Popover</Button>
       <Popover
         open={open}
         anchorEl={anchorEl}
