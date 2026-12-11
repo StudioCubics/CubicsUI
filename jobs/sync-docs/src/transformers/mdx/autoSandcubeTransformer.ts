@@ -28,6 +28,8 @@ const DEFAULTS: Required<SignatureOptions> = {
   start: "#@SANDCUBE_START",
   end: "#@SANDCUBE_END",
 };
+const META_LINE_RE = /^\s*(?:[^\w\s]+\s*)?([\w.-]+)\s*[:=]\s*(.*?)\s*$/;
+const WRAP_QUOTES_RE = /^(["'])(.*)\1$/;
 
 /** Narrows parsed attrs to the shape `<auto-sandcube/>` requires */
 function isAutoSandcubeAttrs(
@@ -48,9 +50,10 @@ function isAutoSandcubeAttrs(
  */
 export function readSandcubeFileMeta(
   text: string,
-  opts: SignatureOptions = {},
+  opts?: SignatureOptions,
 ): ParsedFile {
-  const { start, end } = { ...DEFAULTS, ...opts };
+  const start = opts?.start ?? DEFAULTS.start;
+  const end = opts?.end ?? DEFAULTS.end;
 
   const startIdx = text.indexOf(start);
   if (startIdx === -1) return { meta: null, content: text };
@@ -59,16 +62,13 @@ export function readSandcubeFileMeta(
   const endIdx = text.indexOf(end, bodyStart);
   if (endIdx === -1) return { meta: null, content: text };
 
-  // Parse everything between the tags
   const meta: Record<string, string | boolean> = {};
   for (const line of text.slice(bodyStart, endIdx).split(/\r?\n/)) {
-    // optional leading non-word prefix (//, #, *, --) is skipped, key must be an identifier-like token
-    const m = line.match(/^\s*(?:[^\w\s]+\s*)?([\w.-]+)\s*[:=]\s*(.*?)\s*$/);
-    const key = m?.[1];
-    const raw = m?.[2];
-    if (key === undefined || raw === undefined) continue;
+    const m = META_LINE_RE.exec(line);
+    if (!m?.[1] || !m[2]) continue;
 
-    const value = raw.replace(/^(["'])(.*)\1$/, "$2"); // strip wrapping quotes
+    const key = m[1];
+    const value = m[2].replace(WRAP_QUOTES_RE, "$2");
     meta[key] = value === "true" ? true : value === "false" ? false : value;
   }
 
@@ -153,12 +153,9 @@ export const autoSandcubeTransformer: MDXTagTransformer = (
     );
     return "";
   }
-  const { src, title, baseDir } = attrs;
-  const absoluteSrcPath = path.resolve(path.dirname(mdxPath), src as string);
-  if (
-    !fs.existsSync(absoluteSrcPath) ||
-    !fs.statSync(absoluteSrcPath).isDirectory()
-  ) {
+  const { src, title, baseDir, ...rest } = attrs;
+  const absoluteSrcPath = path.resolve(path.dirname(mdxPath), src);
+  if (!fs.statSync(absoluteSrcPath, { throwIfNoEntry: false })?.isDirectory()) {
     console.warn(`<auto-sandcube/> Source not found: ${absoluteSrcPath}`);
     return "";
   }
@@ -180,11 +177,11 @@ export const autoSandcubeTransformer: MDXTagTransformer = (
       },
       { syntax: "jsx" },
     );
-    return `    <SandcubeFile ${SCFileProps}>
-      \`\`\`${language}
+    return `  <SandcubeFile ${SCFileProps}>
+    \`\`\`${language}
 ${indentedContent}
-      \`\`\`
-    </SandcubeFile>`;
+    \`\`\`
+  </SandcubeFile>`;
   }
 
   const children = listFilesRecursive(absoluteSrcPath, baseDir as string)
@@ -195,6 +192,7 @@ ${indentedContent}
   const SCProps = attrCodec.stringify(
     {
       title,
+      ...rest,
     },
     { syntax: "jsx" },
   );

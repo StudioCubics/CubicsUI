@@ -1,6 +1,6 @@
-import { jsdocTagRegex } from "../constants/global.js";
-import { KNOWN_JSDOC_TAGS } from "../constants/knownTags.js";
-import type { Context } from "../types.js";
+import { jsdocTagRegex } from "../../constants/global.js";
+import { KNOWN_JSDOC_TAGS } from "../../constants/knownTags.js";
+import type { Context } from "../../types.js";
 
 export function transformKnownJSDocTags(
   content: string,
@@ -22,19 +22,13 @@ export function transformKnownJSDocTags(
           bareTarget: string | undefined,
         ) => {
           const tagName = inlineTag ?? bareTag;
-          const target = inlineTarget ?? bareTarget;
-          if (!tagName || !target) return original;
+          const text = (inlineTarget ?? bareTarget)?.trim();
+          if (!tagName || !text) return original;
 
           const knownTag = KNOWN_JSDOC_TAGS.find((t) => t.name === tagName);
           if (!knownTag) return original;
 
-          const [symbolName, ...labelParts] = target.trim().split(/\s+/);
-          const label =
-            labelParts.length > 0 ? labelParts.join(" ") : symbolName;
-
-          if (!symbolName) return label ?? "";
-
-          return knownTag.transformer(symbolName, label ?? symbolName, context);
+          return knownTag.transformer(text, context);
         },
       )
   );

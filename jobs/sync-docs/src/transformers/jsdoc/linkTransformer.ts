@@ -5,6 +5,7 @@ import { findUp } from "@cubicsui/utils-node";
 import { ts } from "ts-morph";
 import type { Context, JSDocTagTransformer } from "../../types.js";
 import { isExported } from "../../utils/isExported.js";
+import { splitLinkText } from "./transformKnownJSDocTags.utils.js";
 
 // /** Finds the owning `@cubicsui` package of a file from its path (folder name === package name) */
 // function findScopeOwningPackage(
@@ -124,13 +125,8 @@ export function resolveSymbolToDocsUrl(
 
   return null;
 }
-export const linkTransformer: JSDocTagTransformer = (
-  symbolName,
-  label,
-  context,
-) => {
-  const url = resolveSymbolToDocsUrl(symbolName, context);
-  return url
-    ? ` [${label}](${url})`
-    : ` [${label}](#${symbolName.toLowerCase()})`;
+export const linkTransformer: JSDocTagTransformer = (text, context) => {
+  const { target, label } = splitLinkText(text);
+  const url = resolveSymbolToDocsUrl(target, context);
+  return url ? ` [${label}](${url})` : ` [${label}](#${target.toLowerCase()})`;
 };

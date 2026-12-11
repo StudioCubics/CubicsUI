@@ -7,6 +7,19 @@ import { routeMDXFile } from "./utils/routeMDXFile.js";
 
 const PKGS = ["components", "hooks", "icons", "mdx", "types", "utils"] as const;
 
+// Maps <Component>/examples/<name>/App.tsx -> the .mdx files sitting next to the examples folder
+async function getMDXForExample(filePath: string): Promise<string[]> {
+  if (path.basename(filePath) !== "App.tsx") return [];
+  const parts = filePath.split(path.sep);
+  const idx = parts.lastIndexOf("examples");
+  if (idx === -1) return [];
+  const componentDir = parts.slice(0, idx).join(path.sep);
+  return glob("**/*.mdx", {
+    cwd: componentDir,
+    absolute: true,
+  });
+}
+
 async function syncPackage(context: Context) {
   const { pkgDetails, docBaseUrl } = context;
   console.log(`\nSyncing the following docs -> ${docBaseUrl}\n`);
@@ -30,38 +43,54 @@ async function startWatcher(contexts: Map<string, Context>) {
 
     const sub = await watcher.subscribe(
       srcPath,
-      (err, events) => {
+      async (err, events) => {
         if (err) {
           console.error(`[${pkg}] Watcher error:`, err);
           return;
         }
 
-        // If a .ts/.tsx file changed, refresh only that file in the existing Project so autoTypeTable stays accurate
-        for (const event of events) {
-          if (!event.path.endsWith(".ts") && !event.path.endsWith(".tsx")) {
-            continue;
-          }
+        try {
+          // If a .ts/.tsx file changed, refresh only that file in the existing Project so autoTypeTable stays accurate
+          for (const event of events) {
+            if (!event.path.endsWith(".ts") && !event.path.endsWith(".tsx")) {
+              continue;
+            }
 
-          if (event.type === "delete") {
-            tsProject.getSourceFile(event.path)?.forget();
-          } else {
-            const sf = tsProject.getSourceFile(event.path);
-            if (sf) {
-              sf.refreshFromFileSystemSync(); // re-read only the changed file
+            if (event.type === "delete") {
+              tsProject.getSourceFile(event.path)?.forget();
             } else {
-              tsProject.addSourceFileAtPath(event.path); // new file
+              const sf = tsProject.getSourceFile(event.path);
+              if (sf) {
+                sf.refreshFromFileSystemSync(); // re-read only the changed file
+              } else {
+                tsProject.addSourceFileAtPath(event.path); // new file
+              }
             }
           }
-        }
 
-        // Process only changed .mdx files
-        for (const event of events) {
-          if (event.path.endsWith(".mdx")) {
-            console.log(
-              `[${pkg}] ${event.type.toUpperCase()} -> ${path.basename(event.path)}`,
-            );
-            routeMDXFile(event.type, event.path, context);
+          // Collect .mdx files to process: changed ones, plus ones owning a changed example App.tsx
+          const mdxToProcess = new Map<string, watcher.EventType>();
+          for (const event of events) {
+            if (event.path.endsWith(".mdx")) {
+              mdxToProcess.set(event.path, event.type);
+              continue;
+            }
+            const mdxPaths = await getMDXForExample(event.path);
+            for (const mdxPath of mdxPaths) {
+              // A direct mdx event wins; example changes (even deletes) just re-sync the doc
+              if (!mdxToProcess.has(mdxPath))
+                mdxToProcess.set(mdxPath, "update");
+            }
           }
+
+          for (const [mdxPath, type] of mdxToProcess) {
+            console.log(
+              `[${pkg}] ${type.toUpperCase()} -> ${path.basename(mdxPath)}`,
+            );
+            routeMDXFile(type, mdxPath, context);
+          }
+        } catch (e) {
+          console.error(`[${pkg}] Failed processing events:`, e);
         }
       },
       {

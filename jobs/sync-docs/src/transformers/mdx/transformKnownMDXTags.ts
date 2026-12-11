@@ -1,7 +1,7 @@
 import { attrCodec } from "@cubicsui/utils";
-import { KNOWN_TAGS } from "../constants/knownTags.js";
-import type { Context } from "../types.js";
-import { getMDXCommentRanges } from "./getMDXCommentRanges.js";
+import { KNOWN_TAGS } from "../../constants/knownTags.js";
+import type { Context } from "../../types.js";
+import { getMDXCommentRanges } from "../../utils/getMDXCommentRanges.js";
 
 export function transformKnownMDXTags(
   mdxContent: string,

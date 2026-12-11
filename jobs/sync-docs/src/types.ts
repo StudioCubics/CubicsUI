@@ -63,18 +63,10 @@ export interface Context {
    */
   tsProject: Project;
 }
-/**
- * Transforms JSDoc tags to what you want
- */
-export type JSDocTagTransformer = (
-  symbolName: string,
-  label: string,
-  context: Context,
-) => string;
+/** Receives the raw text after the tag name, each tag parses it with its own JSDoc rules */
+export type JSDocTagTransformer = (text: string, context: Context) => string;
 
-/**
- * Transforms MDX tag to what you want
- */
+/** Transforms MDX tag to what you want*/
 export type MDXTagTransformer = (
   attrs: Record<string, AttributeValue>,
   mdxPath: string,

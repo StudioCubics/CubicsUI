@@ -5,11 +5,20 @@ import { ts } from "ts-morph";
 import type { Context, MDXTagTransformer } from "../../types.js";
 import { isExported } from "../../utils/isExported.js";
 
-interface AutoTypeDefAttrs {
+type HeadingLevels = 1 | 2 | 3 | 4 | 5 | 6;
+const headingLevels = [1, 2, 3, 4, 5, 6];
+
+type HeadingFlags = {
+  /** Setting a heading level uses that heading element for the heading of the types  */
+  [K in HeadingLevels as `h${K}`]?: boolean;
+};
+interface AutoTypeDefAttrsBase {
+  /** The path to the file containing the type */
   path: string;
+  /** The name of the type  */
   name: string;
-  level?: number;
 }
+type AutoTypeDefAttrs = AutoTypeDefAttrsBase & HeadingFlags;
 
 interface PropEntry {
   name: string;
@@ -26,6 +35,8 @@ interface ResolvedTypeProps {
   kind: "interface" | "type";
   /** Source text of the declaration, only set for kind "type" */
   code: string;
+  /** Types this interface extends, with the file they are declared in */
+  extendsTypes: { name: string; path?: string | undefined }[];
   result: PropEntry[];
 }
 
@@ -38,10 +49,27 @@ function isAutoTypeDefAttrs(
     attrs.path !== "" &&
     typeof attrs.name === "string" &&
     attrs.name !== "" &&
-    (attrs.level === undefined || typeof attrs.level === "number")
+    // every provided h1..h6 flag must be a boolean
+    headingLevels.every(
+      (l) =>
+        attrs[`h${l}`] === undefined || typeof attrs[`h${l}`] === "boolean",
+    )
   );
 }
 
+/** Resolves the heading level from h1..h6 flags, the last one provided wins */
+function getHeadingLevel(
+  attrs: Record<string, AttributeValue>,
+): HeadingLevels | undefined {
+  let level: HeadingLevels | undefined;
+  for (const key of Object.keys(attrs)) {
+    const match = /^h([1-6])$/.exec(key);
+    if (match && attrs[key] === true) {
+      level = Number(match[1]) as HeadingLevels;
+    }
+  }
+  return level;
+}
 /** Reads the leading JSDoc of a node as plain text, excluding @tags */
 function getLeadingJsDoc(node: ts.Node, sourceFile: ts.SourceFile): string {
   const ranges =
@@ -122,14 +150,41 @@ export function resolveTypeProps(
     return {
       mainDescription,
       kind: "type",
+      extendsTypes: [],
       code: targetNode.getText().replace(/^export\s+/, ""),
       result: [],
     };
   }
 
-  const type = checker.getDeclaredTypeOfSymbol(targetSymbol);
-  const props = type.getProperties();
-
+  // Only the members declared on this node, so inherited ones aren't merged in
+  const members = ts.isInterfaceDeclaration(targetNode)
+    ? targetNode.members
+    : (targetNode.type as ts.TypeLiteralNode).members;
+  const props = members
+    .map((m) => (m.name ? checker.getSymbolAtLocation(m.name) : undefined))
+    .filter((s): s is ts.Symbol => !!s);
+  // Resolve each `extends` to the file declaring it
+  const extendsTypes = ts.isInterfaceDeclaration(targetNode)
+    ? (targetNode.heritageClauses ?? [])
+        .filter((h) => h.token === ts.SyntaxKind.ExtendsKeyword)
+        .flatMap((h) =>
+          h.types.map((t) => {
+            let sym = checker.getSymbolAtLocation(t.expression);
+            // follow imports to the real declaration
+            if (sym && sym.flags & ts.SymbolFlags.Alias) {
+              sym = checker.getAliasedSymbol(sym);
+            }
+            const file = sym?.getDeclarations()?.[0]?.getSourceFile().fileName;
+            const rel = file
+              ? path.relative(path.dirname(typesPath), file).replace(/\\/g, "/")
+              : undefined;
+            return {
+              name: t.expression.getText(),
+              ...(rel && { path: rel.startsWith(".") ? rel : `./${rel}` }),
+            };
+          }),
+        )
+    : [];
   const entries = props
     .filter((prop) => {
       const decls = prop.getDeclarations();
@@ -184,6 +239,7 @@ export function resolveTypeProps(
     mainDescription,
     kind: "interface",
     code: "",
+    extendsTypes,
     result,
   };
 }
@@ -192,22 +248,34 @@ export function resolveTypeProps(
 function buildPropsDisplay(
   typesPath: string,
   typeName: string,
-  level: number,
+  headingLevel: number,
   context: Context,
 ): string {
   try {
-    const { mainDescription, result, kind, code } =
-      resolveTypeProps(typesPath, typeName, context) ?? {};
-    const heading = `${"#".repeat(level)} ${typeName}\n`;
+    const {
+      mainDescription,
+      result,
+      kind,
+      code,
+      extendsTypes = [],
+    } = resolveTypeProps(typesPath, typeName, context) ?? {};
+    // Links resolve through {@link}, kept out of the heading so its anchor stays clean
+    const extendsLine = extendsTypes.length
+      ? `extends ${extendsTypes.map((e) => `{@link ${e.name} \`${e.name}\`}`).join(", ")}\n`
+      : "";
+    // Heading stays just the type name so its anchor is `#typename`, which links target
+    const heading = `${"#".repeat(headingLevel)} \`${typeName}\``;
 
     if (kind === "type" && code) {
-      return [heading, mainDescription, "```ts", code, "```", "\n"]
+      return [heading, extendsLine, mainDescription, "```ts", code, "```", "\n"]
         .filter(Boolean)
         .join("\n");
     }
-    if (!result || result.length === 0) return "";
+    if ((!result || result.length === 0) && extendsTypes.length === 0) {
+      return "";
+    }
 
-    const rows = result.map((p) => {
+    const rows = (result ?? []).map((p) => {
       const type = p.type.replace(/\|/g, "\\|"); // escape pipes in MDX tables
       // const required = p.required ? "✓" : "";
       return `| **${p.name}** | \`${type}\` | \`${p.default}\` | ${p.description} |`;
@@ -215,10 +283,16 @@ function buildPropsDisplay(
 
     return [
       heading,
+      extendsLine,
       mainDescription,
-      "| Prop | Type | Default | Description |",
-      "|------|------|---------|-------------|",
-      ...rows,
+      // skip the table when the interface only extends other types
+      ...(rows.length
+        ? [
+            "| Prop | Type | Default | Description |",
+            "|------|------|---------|-------------|",
+            ...rows,
+          ]
+        : []),
       "\n",
     ]
       .filter(Boolean)
@@ -244,8 +318,8 @@ export const autoTypeDefTransformer: MDXTagTransformer = (
     return "";
   }
   const { path: relativePath, name: typeName } = attrs;
-  const level = clamp(1, attrs.level ?? 3, 6);
+  const headingLevel = clamp(1, getHeadingLevel(attrs) ?? 3, 6);
 
   const absolutePath = path.resolve(path.dirname(mdxPath), relativePath);
-  return buildPropsDisplay(absolutePath, typeName, level, context);
+  return buildPropsDisplay(absolutePath, typeName, headingLevel, context);
 };
