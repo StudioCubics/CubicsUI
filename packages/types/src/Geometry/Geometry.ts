@@ -26,26 +26,28 @@ export type Triangle<T = number> = {
   c: Point2D<T>;
 };
 
-/** Matrix stored as rows of values, e.g. Matrix<number>[row][col] */
+/** Direction/magnitude in 2D space in an array */
+export type Vector2DA<T = number> = [T, T];
+/** Direction/magnitude in 3D space in an array */
+export type Vector3DA<T = number> = [T, T, T];
+
+/** Matrix stored as rows of values `Matrix<number>[row][col]` */
 export type Matrix<T = number> = T[][];
 
 /** 2x2 matrix, row-major */
-export type Matrix2x2<T = number> = readonly [readonly [T, T], readonly [T, T]];
+export type Matrix2x2<T = number> = [[T, T], [T, T]];
 
 /** 3x3 matrix, row-major (2D transforms in homogeneous coordinates) */
-export type Matrix3x3<T = number> = readonly [
-  readonly [T, T, T],
-  readonly [T, T, T],
-  readonly [T, T, T],
-];
+export type Matrix3x3<T = number> = [[T, T, T], [T, T, T], [T, T, T]];
 
 /** 4x4 matrix, row-major (3D transforms in homogeneous coordinates) */
-export type Matrix4x4<T = number> = readonly [
-  readonly [T, T, T, T],
-  readonly [T, T, T, T],
-  readonly [T, T, T, T],
-  readonly [T, T, T, T],
+export type Matrix4x4<T = number> = [
+  [T, T, T, T],
+  [T, T, T, T],
+  [T, T, T, T],
+  [T, T, T, T],
 ];
+
 /** Cylinder defined by the center of its base, radius and height (axis along +z) */
 export type Cylinder<T = number> = {
   base: Point3D<T>;

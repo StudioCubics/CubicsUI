@@ -194,6 +194,91 @@ export type CssEasingFunction =
   | CssCubicBezierEasingFunction
   | CssStepEasingFunction;
 
+/** Every color space CSS can serialize to (color(), color-mix() and the color functions) */
+export type CssColorSpace =
+  | "srgb"
+  | "srgb-linear"
+  | "display-p3"
+  | "display-p3-linear"
+  | "a98-rgb"
+  | "prophoto-rgb"
+  | "rec2020"
+  | "xyz"
+  | "xyz-d50"
+  | "xyz-d65"
+  | "rgb" // legacy rgb() function
+  | "hsl"
+  | "hwb"
+  | "lab"
+  | "lch"
+  | "oklab"
+  | "oklch";
+
+/** Special color keywords: the inherited text color and fully transparent */
+export type CssSystemColor = "currentcolor" | "transparent";
+
+/** Hex color string */
+// Hex: #rgb, #rgba, #rrggbb, #rrggbbaa (shape only; hex digits aren't validated)
+export type CssHexColor = `#${string}`;
+
+// Legacy comma syntax and modern space/slash syntax
+/** Alpha channel as a percentage or a 0-1 number */
+type CssAlpha = CssPercentage | number;
+/** Color channel as a 0-255 number or a percentage */
+type CssChannel = number | CssPercentage;
+
+export type CssColorFunctionName =
+  | "rgb"
+  | "rgba"
+  | "hsl"
+  | "hsla"
+  | "hwb"
+  | "lab"
+  | "lch"
+  | "oklab"
+  | "oklch"
+  | "color";
+/** `rgb()` / `rgba()` color, in legacy comma or modern space/slash syntax */
+export type CssRgbColor =
+  | `rgb(${CssChannel}, ${CssChannel}, ${CssChannel})`
+  | `rgba(${CssChannel}, ${CssChannel}, ${CssChannel}, ${CssAlpha})`
+  | `rgb(${CssChannel} ${CssChannel} ${CssChannel})`
+  | `rgb(${CssChannel} ${CssChannel} ${CssChannel} / ${CssAlpha})`;
+
+/** An angle, unitless or in `deg`, `grad`, `rad` or `turn` */
+type CssAngle = `${number}${"deg" | "grad" | "rad" | "turn" | ""}`;
+
+/** `hsl()` / `hsla()` color, in legacy comma or modern space/slash syntax */
+export type CssHslColor =
+  | `hsl(${CssAngle}, ${CssPercentage}, ${CssPercentage})`
+  | `hsla(${CssAngle}, ${CssPercentage}, ${CssPercentage}, ${CssAlpha})`
+  | `hsl(${CssAngle} ${CssPercentage} ${CssPercentage})`
+  | `hsl(${CssAngle} ${CssPercentage} ${CssPercentage} / ${CssAlpha})`;
+
+/** `hwb()` color (hue, whiteness, blackness) with optional alpha */
+export type CssHwbColor =
+  | `hwb(${CssAngle} ${CssPercentage} ${CssPercentage})`
+  | `hwb(${CssAngle} ${CssPercentage} ${CssPercentage} / ${CssAlpha})`;
+
+/** `lab()` or `oklab()` color with optional alpha */
+export type CssLabColor =
+  | `lab(${CssPercentage | number} ${number} ${number})`
+  | `lab(${CssPercentage | number} ${number} ${number} / ${CssAlpha})`
+  | `oklab(${CssPercentage | number} ${number} ${number})`
+  | `oklab(${CssPercentage | number} ${number} ${number} / ${CssAlpha})`;
+
+/** `lch()` or `oklch()` color with optional alpha */
+export type CssLchColor =
+  | `lch(${CssPercentage | number} ${number} ${CssAngle})`
+  | `lch(${CssPercentage | number} ${number} ${CssAngle} / ${CssAlpha})`
+  | `oklch(${CssPercentage | number} ${number} ${CssAngle})`
+  | `oklch(${CssPercentage | number} ${number} ${CssAngle} / ${CssAlpha})`;
+
+/** Color functions that aren't validated beyond their name: `color()`, `color-mix()`, `light-dark()` */
+export type CssColorFunctionString =
+  | `color(${string})`
+  | `color-mix(${string})`
+  | `light-dark(${string})`;
 /** All CSS named colors, e.g. `rebeccapurple` */
 export type CssNamedColor =
   | "black"
@@ -345,61 +430,6 @@ export type CssNamedColor =
   | "whitesmoke"
   | "yellowgreen";
 
-/** Special color keywords: the inherited text color and fully transparent */
-export type CssSystemColor = "currentcolor" | "transparent";
-
-/** Hex color string */
-// Hex: #rgb, #rgba, #rrggbb, #rrggbbaa (shape only; hex digits aren't validated)
-export type CssHexColor = `#${string}`;
-
-// Legacy comma syntax and modern space/slash syntax
-/** Alpha channel as a percentage or a 0-1 number */
-type CssAlpha = CssPercentage | number;
-/** Color channel as a 0-255 number or a percentage */
-type CssChannel = number | CssPercentage;
-
-/** `rgb()` / `rgba()` color, in legacy comma or modern space/slash syntax */
-export type CssRgbColor =
-  | `rgb(${CssChannel}, ${CssChannel}, ${CssChannel})`
-  | `rgba(${CssChannel}, ${CssChannel}, ${CssChannel}, ${CssAlpha})`
-  | `rgb(${CssChannel} ${CssChannel} ${CssChannel})`
-  | `rgb(${CssChannel} ${CssChannel} ${CssChannel} / ${CssAlpha})`;
-
-/** An angle, unitless or in `deg`, `grad`, `rad` or `turn` */
-type CssAngle = `${number}${"deg" | "grad" | "rad" | "turn" | ""}`;
-
-/** `hsl()` / `hsla()` color, in legacy comma or modern space/slash syntax */
-export type CssHslColor =
-  | `hsl(${CssAngle}, ${CssPercentage}, ${CssPercentage})`
-  | `hsla(${CssAngle}, ${CssPercentage}, ${CssPercentage}, ${CssAlpha})`
-  | `hsl(${CssAngle} ${CssPercentage} ${CssPercentage})`
-  | `hsl(${CssAngle} ${CssPercentage} ${CssPercentage} / ${CssAlpha})`;
-
-/** `hwb()` color (hue, whiteness, blackness) with optional alpha */
-export type CssHwbColor =
-  | `hwb(${CssAngle} ${CssPercentage} ${CssPercentage})`
-  | `hwb(${CssAngle} ${CssPercentage} ${CssPercentage} / ${CssAlpha})`;
-
-/** `lab()` or `oklab()` color with optional alpha */
-export type CssLabColor =
-  | `lab(${CssPercentage | number} ${number} ${number})`
-  | `lab(${CssPercentage | number} ${number} ${number} / ${CssAlpha})`
-  | `oklab(${CssPercentage | number} ${number} ${number})`
-  | `oklab(${CssPercentage | number} ${number} ${number} / ${CssAlpha})`;
-
-/** `lch()` or `oklch()` color with optional alpha */
-export type CssLchColor =
-  | `lch(${CssPercentage | number} ${number} ${CssAngle})`
-  | `lch(${CssPercentage | number} ${number} ${CssAngle} / ${CssAlpha})`
-  | `oklch(${CssPercentage | number} ${number} ${CssAngle})`
-  | `oklch(${CssPercentage | number} ${number} ${CssAngle} / ${CssAlpha})`;
-
-/** Color functions that aren't validated beyond their name: `color()`, `color-mix()`, `light-dark()` */
-export type CssColorFunction =
-  | `color(${string})`
-  | `color-mix(${string})`
-  | `light-dark(${string})`;
-
 /** Any CSS color value */
 export type CssColor =
   | CssNamedColor
@@ -410,7 +440,7 @@ export type CssColor =
   | CssHwbColor
   | CssLabColor
   | CssLchColor
-  | CssColorFunction
+  | CssColorFunctionName
   | CssVar;
 
 /** `background-attachment` keyword, e.g. `fixed` */
