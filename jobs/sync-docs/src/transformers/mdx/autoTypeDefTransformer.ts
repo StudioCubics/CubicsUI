@@ -31,10 +31,13 @@ interface PropEntry {
 
 interface ResolvedTypeProps {
   mainDescription: string;
-  /** "interface" renders as a table, "type" renders as a code block */
-  kind: "interface" | "type";
+  /** "interface" renders as a table, "type" renders as a code block,
+   *  "function" renders a signature code block */
+  kind: "interface" | "type" | "function";
   /** Source text of the declaration, only set for kind "type" */
   code: string;
+  /** Function signature string, only set for kind "function" */
+  signature: string;
   /** Types this interface extends, with the file they are declared in */
   extendsTypes: { name: string; path?: string | undefined }[];
   result: PropEntry[];
@@ -72,8 +75,14 @@ function getHeadingLevel(
 }
 /** Reads the leading JSDoc of a node as plain text, excluding @tags */
 function getLeadingJsDoc(node: ts.Node, sourceFile: ts.SourceFile): string {
+  // JSDoc on `export const foo = ...` lives on the VariableStatement,
+  // not the VariableDeclaration.
+  const docNode = ts.isVariableDeclaration(node)
+    ? node.parent.parent // VariableDeclarationList -> VariableStatement
+    : node;
+
   const ranges =
-    ts.getLeadingCommentRanges(sourceFile.text, node.getFullStart()) ?? [];
+    ts.getLeadingCommentRanges(sourceFile.text, docNode.getFullStart()) ?? [];
   const range = ranges
     .filter((r) => sourceFile.text.startsWith("/**", r.pos))
     .pop();
@@ -106,6 +115,9 @@ function extractJsDocTags(symbol: ts.Symbol): Record<string, string> {
 /**
  * Resolves the props of a type by name from a TypeScript file.
  * Returns null if the type cannot be found.
+ *
+ * Handles interfaces, type aliases, type-literal aliases, function
+ * declarations, and const declarations (arrow/function-expression/callable).
  */
 export function resolveTypeProps(
   typesPath: string,
@@ -118,19 +130,40 @@ export function resolveTypeProps(
   const sourceFile = program.getSourceFile(typesPath);
   if (!sourceFile) return null;
 
-  // Walk top-level exports to find the named type/interface
+  // Walk top-level exports to find the named type/interface/function/const
   let targetSymbol: ts.Symbol | undefined;
-  let targetNode: ts.InterfaceDeclaration | ts.TypeAliasDeclaration | undefined;
+  let targetNode:
+    | ts.InterfaceDeclaration
+    | ts.TypeAliasDeclaration
+    | ts.FunctionDeclaration
+    | ts.VariableDeclaration
+    | undefined;
 
   ts.forEachChild(sourceFile, (node) => {
+    // Functions/types: pull the name out first so TS can narrow it cleanly
     if (
-      (ts.isInterfaceDeclaration(node) || ts.isTypeAliasDeclaration(node)) &&
-      ts.isIdentifier(node.name) &&
-      node.name.text === typeName &&
-      isExported(node)
+      (ts.isInterfaceDeclaration(node) ||
+        ts.isTypeAliasDeclaration(node) ||
+        ts.isFunctionDeclaration(node)) &&
+      node.name !== undefined
     ) {
-      targetSymbol = checker.getSymbolAtLocation(node.name);
-      targetNode = node;
+      const name = node.name; // type: Identifier (narrowed)
+      if (name.text === typeName && isExported(node)) {
+        targetSymbol = checker.getSymbolAtLocation(name);
+        targetNode = node;
+        return;
+      }
+    }
+
+    // export const foo = ...
+    if (ts.isVariableStatement(node) && isExported(node)) {
+      for (const decl of node.declarationList.declarations) {
+        if (ts.isIdentifier(decl.name) && decl.name.text === typeName) {
+          targetSymbol = checker.getSymbolAtLocation(decl.name);
+          targetNode = decl;
+          return;
+        }
+      }
     }
   });
 
@@ -140,18 +173,48 @@ export function resolveTypeProps(
       .displayPartsToString(targetSymbol.getDocumentationComment(checker))
       .trim() || getLeadingJsDoc(targetNode, sourceFile);
 
-  // Only interfaces become a table, everything else is shown as source
-  // Interfaces and object literal aliases become a table, everything else is shown as source
+  // ---- function / callable const branch ---------------------------------
+  // This covers:
+  //   export function clamp(...) {...}
+  //   export const clamp = (a, b) => ...
+  //   export const clamp = function (a, b) {...}
+  //   export const clamp: SomeFnType = ...
+  const type = checker.getTypeOfSymbolAtLocation(targetSymbol, targetNode);
+  const callSignatures = type.getCallSignatures();
+
+  const firstSignature = callSignatures[0];
+  if (firstSignature) {
+    const signature = checker.signatureToString(
+      firstSignature,
+      targetNode,
+      ts.TypeFormatFlags.NoTruncation,
+    );
+    return {
+      mainDescription,
+      kind: "function",
+      code: "",
+      signature: `function ${typeName}${signature}`,
+      extendsTypes: [],
+      result: [],
+    };
+  }
+  // ---- interface / type-literal branch ----------------------------------
+  // Only interfaces and object literal aliases become a table,
+  // everything else is shown as source
   const isTableable =
     ts.isInterfaceDeclaration(targetNode) ||
-    ts.isTypeLiteralNode(targetNode.type);
+    (ts.isTypeAliasDeclaration(targetNode) &&
+      ts.isTypeLiteralNode(targetNode.type));
 
   if (!isTableable) {
+    // Non-table type alias — render as source code
+    if (!ts.isTypeAliasDeclaration(targetNode)) return null;
     return {
       mainDescription,
       kind: "type",
       extendsTypes: [],
       code: targetNode.getText().replace(/^export\s+/, ""),
+      signature: "",
       result: [],
     };
   }
@@ -239,6 +302,7 @@ export function resolveTypeProps(
     mainDescription,
     kind: "interface",
     code: "",
+    signature: "",
     extendsTypes,
     result,
   };
@@ -257,6 +321,7 @@ function buildPropsDisplay(
       result,
       kind,
       code,
+      signature,
       extendsTypes = [],
     } = resolveTypeProps(typesPath, typeName, context) ?? {};
     // Links resolve through {@link}, kept out of the heading so its anchor stays clean
@@ -265,6 +330,20 @@ function buildPropsDisplay(
       : "";
     // Heading stays just the type name so its anchor is `#typename`, which links target
     const heading = `${"#".repeat(headingLevel)} \`${typeName}\``;
+
+    if (kind === "function" && signature) {
+      return [
+        heading,
+        extendsLine,
+        mainDescription,
+        "```ts",
+        signature,
+        "```",
+        "\n",
+      ]
+        .filter(Boolean)
+        .join("\n");
+    }
 
     if (kind === "type" && code) {
       return [heading, extendsLine, mainDescription, "```ts", code, "```", "\n"]
