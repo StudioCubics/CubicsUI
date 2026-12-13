@@ -1,4 +1,11 @@
-import { Table, TableCell } from "@cubicsui/components";
+import {
+  Card,
+  CardContent,
+  CardFooter,
+  CardHeader,
+  Table,
+  TableCell,
+} from "@cubicsui/components";
 import { cn } from "@cubicsui/utils";
 import type { MDXComponents } from "next-mdx-remote-client";
 import { Callout, CodeBlock, Sandcube, SandcubeFile } from "../client";
@@ -13,4 +20,9 @@ export const defaultComponents: MDXComponents = {
   Sandcube,
   SandcubeFile,
   Callout,
+  CodeBlock,
+  Card,
+  CardHeader,
+  CardContent,
+  CardFooter,
 };

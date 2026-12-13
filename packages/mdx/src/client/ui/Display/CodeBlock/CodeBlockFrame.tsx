@@ -15,14 +15,13 @@ export function CodeBlockFrame(props: CodeBlockFrameProps): ReactElement {
   return (
     <div className={cn(styles.root, "breakout", "codeblock")}>
       {/* Header div */}
-      {(icon || title) && (
-        <div className={cn(styles.header)}>
-          {icon && <span className={cn(styles.icon)}>{icon}</span>}
-          {title}
-        </div>
-      )}
+      <div className={cn(styles.header)}>
+        {icon && <span className={cn(styles.icon)}>{icon}</span>}
+        {title}
+      </div>
       {/* Main div */}
       <div className={cn(styles.main)}>
+        {children}
         {/* Overlay div */}
         <div className={cn(styles.overlay)}>
           <div className={cn(styles.overlayActions)}>
@@ -34,7 +33,6 @@ export function CodeBlockFrame(props: CodeBlockFrameProps): ReactElement {
             />
           </div>
         </div>
-        {children}
       </div>
     </div>
   );

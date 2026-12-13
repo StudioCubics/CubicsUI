@@ -54,6 +54,10 @@
   & :where(a) {
     text-decoration: underline;
     text-underline-offset: 2px;
+    color: var(--color-primary);
+    &:hover {
+      color: var(--color-on-primary-container);
+    }
   }
 
   & > :where(strong) {
@@ -70,6 +74,14 @@
 
   & :global(.codeblock) {
     margin-block: calc(var(--PageLayout-size) * 2);
+  }
+
+  /* Because td is dynamically sized codeblock grows but doesnt shrink, this is the fix for that */
+  & :where(td > :global(.codeblock)) {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    contain: inline-size;
   }
 
   /* Must stay last: the page never starts with a gap */
