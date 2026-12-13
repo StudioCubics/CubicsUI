@@ -3,26 +3,8 @@ import path from "node:path";
 import { toCamelCase } from "@cubicsui/utils";
 import { findUp } from "@cubicsui/utils-node";
 import { ts } from "ts-morph";
-import type { Context, JSDocTagTransformer } from "../../types.js";
-import { isExported } from "../../utils/isExported.js";
-import { splitLinkText } from "./transformKnownJSDocTags.utils.js";
-
-// /** Finds the owning `@cubicsui` package of a file from its path (folder name === package name) */
-// function findScopeOwningPackage(
-//   filePath: string,
-//   context: Context,
-// ): { pkg: string; root: string } | null {
-//   const normalized = filePath.split(path.sep).join("/");
-//   const scopeDir = context.pkgScope; // "@cubicsui"
-
-//   // Matches `/packages/<name>/` or `/node_modules/@cubicsui/<name>/`
-//   const match = normalized.match(
-//     new RegExp(`^(.*?/(?:packages|node_modules/${scopeDir}))/([^/]+)/`),
-//   );
-//   if (!match?.[1] || !match[2]) return null;
-
-//   return { pkg: match[2], root: path.join(match[1], match[2]) };
-// }
+import type { Context } from "../../../types.js";
+import { isExported } from "../../../utils/isExported.js";
 
 /** Finds the owning `@cubicsui` package of a file by walking up to the nearest package.json */
 function findScopeOwningPackage(
@@ -40,7 +22,8 @@ function findScopeOwningPackage(
   // "@cubicsui/types" -> "types"
   return { pkg: name.slice(scope.length), root };
 }
-function buildUrl(
+
+export function buildUrl(
   absFilePath: string,
   symbolName: string,
   context: Context,
@@ -73,6 +56,7 @@ function buildUrl(
   // Leading slash makes the link absolute to the site root instead of relative to the current page
   return `/${docBasePath}/${owner?.pkg ?? currentPkg}/${urlPath}#${symbolName.toLowerCase()}`;
 }
+
 /**
  * Resolves a symbol name to its source file path using the TS checker,
  * then maps it to a docs webapp URL.
@@ -125,8 +109,19 @@ export function resolveSymbolToDocsUrl(
 
   return null;
 }
-export const linkTransformer: JSDocTagTransformer = (text, context) => {
-  const { target, label } = splitLinkText(text);
-  const url = resolveSymbolToDocsUrl(target, context);
-  return url ? ` [${label}](${url})` : ` [${label}](#${target.toLowerCase()})`;
-};
+
+/** Splits `{@link}` text the way JSDoc does: first `|` wins, else first whitespace */
+export function splitLinkText(text: string): { target: string; label: string } {
+  const trimmed = text.trim();
+  let splitIndex = trimmed.indexOf("|");
+  if (splitIndex === -1) splitIndex = trimmed.search(/\s/);
+  if (splitIndex === -1) return { target: trimmed, label: trimmed };
+
+  const target = trimmed.slice(0, splitIndex).trim();
+  // Normalize newlines in the label to a single space
+  const label = trimmed
+    .slice(splitIndex + 1)
+    .replace(/\s+/g, " ")
+    .trim();
+  return { target, label: label || target };
+}

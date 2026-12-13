@@ -1,104 +1,22 @@
 import fs from "node:fs";
 import path from "node:path";
-import type { AttributeValue } from "@cubicsui/types";
 import {
   attrCodec,
   EXTENSION_TO_LANGUAGE_IDENTIFIER,
   indentLines,
 } from "@cubicsui/utils";
-import type { MDXTagTransformer } from "../../types.js";
-
-export interface SignatureOptions {
-  start?: string;
-  end?: string;
-}
-
-export interface ParsedFile {
-  meta: Record<string, unknown> | null;
-  content: string;
-}
-
-export interface AutoSandcubeAttrs {
-  title: string;
-  src: string;
-  baseDir?: string;
-  [key: string]: AttributeValue;
-}
-const DEFAULTS: Required<SignatureOptions> = {
-  start: "#@SANDCUBE_START",
-  end: "#@SANDCUBE_END",
-};
-const META_LINE_RE = /^\s*(?:[^\w\s]+\s*)?([\w.-]+)\s*[:=]\s*(.*?)\s*$/;
-const WRAP_QUOTES_RE = /^(["'])(.*)\1$/;
-
-/** Narrows parsed attrs to the shape `<auto-sandcube/>` requires */
-function isAutoSandcubeAttrs(
-  attrs: Record<string, AttributeValue>,
-): attrs is AutoSandcubeAttrs {
-  return (
-    typeof attrs.src === "string" &&
-    attrs.src !== "" &&
-    typeof attrs.title === "string" &&
-    attrs.title !== "" &&
-    (attrs.baseDir === undefined || typeof attrs.baseDir === "string")
-  );
-}
-/**
- * Reads any file, finds the first start tag, takes everything up to the
- * end tag, and parses it as key/value pairs
- * Returns the meta object and the file content with the meta block removed.
- */
-export function readSandcubeFileMeta(
-  text: string,
-  opts?: SignatureOptions,
-): ParsedFile {
-  const start = opts?.start ?? DEFAULTS.start;
-  const end = opts?.end ?? DEFAULTS.end;
-
-  const startIdx = text.indexOf(start);
-  if (startIdx === -1) return { meta: null, content: text };
-
-  const bodyStart = startIdx + start.length;
-  const endIdx = text.indexOf(end, bodyStart);
-  if (endIdx === -1) return { meta: null, content: text };
-
-  const meta: Record<string, string | boolean> = {};
-  for (const line of text.slice(bodyStart, endIdx).split(/\r?\n/)) {
-    const m = META_LINE_RE.exec(line);
-    if (!m?.[1] || !m[2]) continue;
-
-    const key = m[1];
-    const value = m[2].replace(WRAP_QUOTES_RE, "$2");
-    meta[key] = value === "true" ? true : value === "false" ? false : value;
-  }
-
-  // Remove whole lines from the start tag's line through the end tag's line,
-  // which also drops any comment opener/closer sitting on those lines
-  const removeFrom = text.lastIndexOf("\n", startIdx) + 1;
-  const nl = text.indexOf("\n", endIdx + end.length);
-  const removeTo = nl === -1 ? text.length : nl + 1;
-
-  return { meta, content: text.slice(0, removeFrom) + text.slice(removeTo) };
-}
-
-function listFilesRecursive(
-  dirPath: string,
-  baseDir: string = dirPath,
-): string[] {
-  const entries = fs.readdirSync(dirPath, { withFileTypes: true });
-  return entries.flatMap((entry) => {
-    const entryPath = path.join(dirPath, entry.name);
-    if (entry.isDirectory()) {
-      return listFilesRecursive(entryPath, baseDir);
-    }
-    return [path.relative(baseDir, entryPath).split(path.sep).join("/")];
-  });
-}
+import type { MDXTagTransformer } from "../../transformers.types.js";
+import {
+  isAutoSandcubeAttrs,
+  listFilesRecursive,
+  readSandcubeFileMeta,
+} from "./autoSandcube.utils.js";
 
 /**
  * Transforms this
  *
  * `<auto-sandcube src="./playground" title="Button Playground" />`
+ * make sure there is an `App.tsx` file with valid react code inside `"./playground"`, as that is used for entrypoint
  *
  * to this
  *

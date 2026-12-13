@@ -1,4 +1,3 @@
-import type { AttributeValue } from "@cubicsui/types";
 import type { Project } from "ts-morph";
 
 /** A leaf sidebar entry for a single component's doc page */
@@ -63,15 +62,6 @@ export interface Context {
    */
   tsProject: Project;
 }
-/** Receives the raw text after the tag name, each tag parses it with its own JSDoc rules */
-export type JSDocTagTransformer = (text: string, context: Context) => string;
-
-/** Transforms MDX tag to what you want*/
-export type MDXTagTransformer = (
-  attrs: Record<string, AttributeValue>,
-  mdxPath: string,
-  context: Context,
-) => string;
 
 /**
  * Resolved metadata for a package inside the monorepo.
@@ -98,3 +88,5 @@ export interface PackageDetails {
   /** Absolute path to the package tsconfig.json */
   tsConfigPath: string;
 }
+
+

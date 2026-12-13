@@ -16,10 +16,6 @@ will be replaced whenever sync-docs job runs.
 */}\n
 `;
 
-// Matches either `{@tag target label}` (groups 1-2) or bare `@tag target label` to end of line (groups 3-4)
-export const jsdocTagRegex =
-  /\{@(\w+)\s+([^}]+)\}|(?<![\w{])@(\w+)[ \t]+([^\n{}]+)/g;
-
 export const defaultTsCompilerConfig: CompilerOptions = {
   skipLibCheck: true,
   noEmit: true,
