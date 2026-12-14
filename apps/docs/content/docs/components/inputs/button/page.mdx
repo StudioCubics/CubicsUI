@@ -48,7 +48,7 @@ Buttons come with multiple variants, `contained` should be used when the user sh
 ## Colors
 
 There are multiple colors for you to chose from the main default color should be used wherever possible, for brand based theming the `primary`, `secondary` and `tertiary` colors can be used. The other color that will be used in a lot of cases is the `error` color, this can be used to potray danger or a higher level of seriousness and caution, to also allow the other states there is `success` and `warn`, which are present for design systems that have different colors associated with different states.
-<Sandcube title="Button Colors">
+<Sandcube title="Button Colors" height="400px">
   <SandcubeFile path="/App.tsx">
     ```tsx
       import { Button, type ButtonProps, Flex } from "@cubicsui/components";
@@ -93,7 +93,8 @@ There are multiple colors for you to chose from the main default color should be
 ## Sizes
 
 The button comes in five sizes: `xs`, `sm`, `md`, `lg` and `xl`. The size scales the font size, border radius and padding together, so the button always stays proportional. `md` is the default and should be used in most cases.
-<Sandcube title="Button Sizes">
+
+<Sandcube title="Button Sizes" height="400px">
   <SandcubeFile path="/App.tsx">
     ```tsx
       import { Button, type ButtonProps } from "@cubicsui/components";
@@ -230,28 +231,28 @@ Every button has a ripple effect on click. It can be configured through `slotPro
 
 ## API
 
-### `ButtonBaseProps`
+### ButtonBaseProps
 Props specific to the Button component.
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| **startIcon** | `ReactNode` | `—` | Renders an icon at the beginning of the button. |
+| **startIcon** | `ReactNode` | `-` | Renders an icon at the beginning of the button. |
 | **align** | `"left" \| "center" \| "right"` | `"center"` | Justifies the content of the button |
-| **endIcon** | `ReactNode` | `—` | Renders an icon at the end of the button. |
-| **selected** | `boolean` | `—` | Marks the button as selected. |
-| **variant** | `"contained" \| "outlined"` | `—` | Visual style variants of the Button. |
+| **endIcon** | `ReactNode` | `-` | Renders an icon at the end of the button. |
+| **selected** | `boolean` | `-` | Marks the button as selected. |
+| **variant** | `"contained" \| "outlined"` | `-` | Visual style variants of the Button. |
 | **fullWidth** | `boolean` | `false` | Expands width to 100%. |
 | **icon** | `boolean` | `false` | When button is supposed to be an icon button, make sure to pass a square icon to not mess up the button's size |
 | **size** | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"` | Button size. |
 | **disabled** | `boolean` | `false` | Adds disabled styles to the button. Added this to make `<Link/>` have disabled style in Next.js. |
-| **color** | `"primary" \| "secondary" \| "tertiary" \| "error" \| "warn" \| "success"` | `—` | Color theme of the button. |
-| **slotProps** | `ButtonSlotProps` | `—` | Slot props for customizing internal elements.  [ButtonSlotProps](/docs/components/inputs/button#buttonslotprops) |
+| **color** | `"primary" \| "secondary" \| "tertiary" \| "error" \| "warn" \| "success"` | `-` | Color theme of the button. |
+| **slotProps** | `ButtonSlotProps` | `-` | Slot props for customizing internal elements. [ButtonSlotProps](/docs/components/inputs/button#buttonslotprops) |
 
 
-### `ButtonSlotProps`
+### ButtonSlotProps
 The slot props for the button
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| **ripple** | `UseRippleProps` | `—` | Props for the useRipple component  [UseRippleProps](/docs/components/misc/ripple#userippleprops) |
-| **startIcon** | `ComponentProps` | `—` | Wrapper span for the start icon. |
-| **endIcon** | `ComponentProps` | `—` | Wrapper span for the end icon. |
+| **ripple** | `UseRippleProps` | `-` | Props for the useRipple component [UseRippleProps](/docs/components/misc/ripple#userippleprops) |
+| **startIcon** | `ComponentProps` | `-` | Wrapper span for the start icon. |
+| **endIcon** | `ComponentProps` | `-` | Wrapper span for the end icon. |
 

@@ -3,6 +3,9 @@ title: HtmlTypes
 category: HtmlTypes
 id: htmlTypes
 packageVersion: 0.0.0
+toc: true
+breadcrumbs: true
+description: Helper types related to HTML
 ---
 
 {/* 
@@ -10,4 +13,28 @@ packageVersion: 0.0.0
 This was automatically generated, dont modify any code here, as this
 will be replaced whenever sync-docs job runs.
 */}
+
+
+## API
+
+### AttributeValue
+Value of any html attribute
+```ts
+type AttributeValue = string | number | boolean | undefined;
+```
+
+
+### DataAttributeName
+`data-*` key type
+```ts
+type DataAttributeName = `data-${string}`;
+```
+
+
+
+### HeadingElementType
+ElementType but only for heading elements
+```ts
+type HeadingElementType = "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
+```
 

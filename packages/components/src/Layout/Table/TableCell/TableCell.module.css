@@ -1,6 +1,6 @@
 .root {
   padding: calc(var(--size) * 2) calc(var(--gr) * 2 * var(--size));
-  background: var(--color-background);
+  background: color-mix(in srgb, var(--color-background) 70%, transparent);
   text-overflow: ellipsis;
   font-size: var(--fs);
   font-family: var(--ff);
@@ -15,12 +15,6 @@
     outline: 2px solid var(--color-primary);
     outline-offset: -2px;
     z-index: 1;
-  }
-  & a {
-    color: var(--color-primary);
-    &:hover {
-      color: var(--color-on-primary-container);
-    }
   }
 }
 th.root {

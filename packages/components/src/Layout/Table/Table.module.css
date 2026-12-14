@@ -7,7 +7,6 @@
   max-height: 100%;
   overflow: hidden;
   border-radius: var(--br);
-  width: 100%;
   border-collapse: separate; /* required for border-spacing / radius */
   border-spacing: var(--border-width);
   /* border-collapse: collapse; */

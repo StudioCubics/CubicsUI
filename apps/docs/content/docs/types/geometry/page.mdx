@@ -15,117 +15,117 @@ will be replaced whenever sync-docs job runs.
 */}
 
 
-### `Size2D`
+### Size2D
 Width and height
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| **width** | `T` | `—` | — |
-| **height** | `T` | `—` | — |
+| **width** | `T` | `-` | - |
+| **height** | `T` | `-` | - |
 
 
-### `Size3D`
+### Size3D
 Width, height and depth
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| **width** | `T` | `—` | — |
-| **height** | `T` | `—` | — |
-| **depth** | `T` | `—` | — |
+| **width** | `T` | `-` | - |
+| **height** | `T` | `-` | - |
+| **depth** | `T` | `-` | - |
 
 
-### `Vector2D`
+### Vector2D
 Direction/magnitude in 2D space
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| **i** | `T` | `—` | — |
-| **j** | `T` | `—` | — |
+| **i** | `T` | `-` | - |
+| **j** | `T` | `-` | - |
 
 
-### `Vector3D`
+### Vector3D
 Direction/magnitude in 3D space
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| **i** | `T` | `—` | — |
-| **j** | `T` | `—` | — |
-| **k** | `T` | `—` | — |
+| **i** | `T` | `-` | - |
+| **j** | `T` | `-` | - |
+| **k** | `T` | `-` | - |
 
 
-### `Point2D`
+### Point2D
 Position in 2D space
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| **x** | `T` | `—` | — |
-| **y** | `T` | `—` | — |
+| **x** | `T` | `-` | - |
+| **y** | `T` | `-` | - |
 
 
-### `Point3D`
+### Point3D
 Position in 3D space
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| **x** | `T` | `—` | — |
-| **y** | `T` | `—` | — |
-| **z** | `T` | `—` | — |
+| **x** | `T` | `-` | - |
+| **y** | `T` | `-` | - |
+| **z** | `T` | `-` | - |
 
 
-### `Rect`
+### Rect
 Rectangle defined by its top-left origin and size
 ```ts
 type Rect<T = number> = Point2D<T> & Size2D<T>;
 ```
 
 
-### `Circle`
+### Circle
 Circle defined by its center and radius
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| **center** | `Point2D` | `—` | — |
-| **radius** | `T` | `—` | — |
+| **center** | `Point2D` | `-` | - |
+| **radius** | `T` | `-` | - |
 
 
-### `Triangle`
+### Triangle
 Triangle defined by its three vertices
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| **a** | `Point2D` | `—` | — |
-| **b** | `Point2D` | `—` | — |
-| **c** | `Point2D` | `—` | — |
+| **a** | `Point2D` | `-` | - |
+| **b** | `Point2D` | `-` | - |
+| **c** | `Point2D` | `-` | - |
 
 
-### `Vector2DA`
+### Vector2DA
 Direction/magnitude in 2D space in an array
 ```ts
 type Vector2DA<T = number> = [T, T];
 ```
 
 
-### `Vector3DA`
+### Vector3DA
 Direction/magnitude in 3D space in an array
 ```ts
 type Vector3DA<T = number> = [T, T, T];
 ```
 
 
-### `Matrix`
+### Matrix
 Matrix stored as rows of values `Matrix<number>[row][col]`
 ```ts
 type Matrix<T = number> = T[][];
 ```
 
 
-### `Matrix2x2`
+### Matrix2x2
 2x2 matrix, row-major
 ```ts
 type Matrix2x2<T = number> = [[T, T], [T, T]];
 ```
 
 
-### `Matrix3x3`
+### Matrix3x3
 3x3 matrix, row-major (2D transforms in homogeneous coordinates)
 ```ts
 type Matrix3x3<T = number> = [[T, T, T], [T, T, T], [T, T, T]];
 ```
 
 
-### `Matrix4x4`
+### Matrix4x4
 4x4 matrix, row-major (3D transforms in homogeneous coordinates)
 ```ts
 type Matrix4x4<T = number> = [
@@ -137,11 +137,11 @@ type Matrix4x4<T = number> = [
 ```
 
 
-### `Cylinder`
+### Cylinder
 Cylinder defined by the center of its base, radius and height (axis along +z)
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| **base** | `Point3D` | `—` | — |
-| **radius** | `T` | `—` | — |
-| **height** | `T` | `—` | — |
+| **base** | `Point3D` | `-` | - |
+| **radius** | `T` | `-` | - |
+| **height** | `T` | `-` | - |
 

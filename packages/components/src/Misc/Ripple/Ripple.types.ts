@@ -24,7 +24,9 @@ export interface UseRippleProps {
 }
 
 export type UseRippleReturn<C extends HTMLElement> = {
+  /** Function to trigger the ripple event */
   createRipple: (event: TouchEvent<C> | MouseEvent<C>) => void;
+  /** The ripple elements to be rendered inside the relative parent container*/
   rippleElements: ReactElement[];
 };
 export interface Ripple {

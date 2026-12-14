@@ -25,7 +25,7 @@ export interface KbdProps extends Omit<ComponentProps<"div">, "children"> {
   size?: "xs" | "sm" | "md" | "lg" | "xl";
   /** Color theme of the Kbd. */
   color?: "primary" | "secondary" | "tertiary" | "error" | "warn" | "success";
-  /** Renders a realistic keyboard key designed after one of my favourite logitech keyboard */
+  /** Renders a realistic keyboard key designed after one of my favourite logitech keyboards, @see {@link https://www.logitech.com/assets/50765/2/mk215-setup-guide.pdf **Logitech-MK215**} */
   realistic?: boolean;
   /** When true the key grows to fit its text, otherwise the text shrinks to fit the key */
   fitContent?: boolean;

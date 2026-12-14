@@ -1,0 +1,38 @@
+---
+title: TextInput
+category: Inputs
+id: textInput
+packageVersion: 0.0.0
+toc: true
+breadcrumbs: true
+description: 'A text input that accepts text, email, search, tel, url types'
+---
+
+{/* 
+-----------------------------IMPORTANT:-----------------------------
+This was automatically generated, dont modify any code here, as this
+will be replaced whenever sync-docs job runs.
+*/}
+
+
+
+
+
+## API
+
+### TextInputProps
+extends `Omit<ComponentProps<"input">, "size" | "type">`, [InputFieldSharedProps](/docs/components/inputs/inputField#inputfieldsharedprops)
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| **type** | `"text" \| "email" \| "search" \| "tel" \| "url"` | `-` | Only text type inputs are allowed here |
+| **htmlSize** | `ComponentProps["size"]` | `-` | size attribute of the html `<input size=""/>` element |
+| **slotProps** | `TextInputSlotProps` | `-` | The slot props for the `<TextInput/>` [TextInputSlotProps](/docs/components/inputs/textInput#textinputslotprops) <CodeBlock disableLineNumbers><code>{` root <div/>\n ├ label <label/>\n ├ {beforeSurface}\n ├ inputSurface <div/>\n ├ ├ startAdornment <span/>\n ├ ├ ├ {startAdornment}\n ├ ├ input <input/>\n ├ ├ endAdornment <span/>\n ├ ├ ├ {endAdornment}\n ├ ├ {ripple}\n ├ {afterSurface}\n ├ helperText <TextOrString/>`}</code></CodeBlock> |
+
+
+### TextInputSlotProps
+```ts
+type TextInputSlotProps = InputFieldSlotProps;
+```
+
+

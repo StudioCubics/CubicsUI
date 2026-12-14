@@ -1,6 +1,6 @@
 .root {
   --color: var(--color-on-background);
-  --bg: none;
+  --bg: transparent;
   --color-hover: var(--color-on-background);
   --bg-hover: color-mix(in srgb, var(--color-on-background) 10%, transparent);
 
@@ -26,8 +26,11 @@
   font-family: var(--ff);
   font-size: var(--fs);
   font-weight: bold;
-  transition: all var(--transition-time) var(--transition-tf);
-  backdrop-filter: blur(var(--blur-light));
+  transition:
+    color var(--transition-time) var(--transition-tf),
+    background-color var(--transition-time) var(--transition-tf),
+    border-color var(--transition-time) var(--transition-tf),
+    opacity var(--transition-time) var(--transition-tf);
 }
 /* Variant styles */
 .root.variant_contained {
@@ -98,7 +101,7 @@
 /* Variant colors */
 .root[data-color="primary"] {
   --color: var(--color-primary);
-  --bg: none;
+  --bg: transparent;
   --color-hover: var(--color-on-primary-container);
   --bg-hover: var(--color-primary-container);
   --border-color: var(--color-primary);
@@ -109,7 +112,7 @@
 }
 .root[data-color="secondary"] {
   --color: var(--color-secondary);
-  --bg: none;
+  --bg: transparent;
   --color-hover: var(--color-on-secondary-container);
   --bg-hover: var(--color-secondary-container);
   --border-color: var(--color-secondary);
@@ -120,7 +123,7 @@
 }
 .root[data-color="tertiary"] {
   --color: var(--color-tertiary);
-  --bg: none;
+  --bg: transparent;
   --color-hover: var(--color-on-tertiary-container);
   --bg-hover: var(--color-tertiary-container);
   --border-color: var(--color-tertiary);
@@ -131,7 +134,7 @@
 }
 .root[data-color="error"] {
   --color: var(--color-error);
-  --bg: none;
+  --bg: transparent;
   --color-hover: var(--color-on-error-container);
   --bg-hover: var(--color-error-container);
   --border-color: var(--color-error);
@@ -142,7 +145,7 @@
 }
 .root[data-color="warn"] {
   --color: var(--color-warn);
-  --bg: none;
+  --bg: transparent;
   --color-hover: var(--color-on-warn-container);
   --bg-hover: var(--color-warn-container);
   --border-color: var(--color-warn);
@@ -153,7 +156,7 @@
 }
 .root[data-color="success"] {
   --color: var(--color-success);
-  --bg: none;
+  --bg: transparent;
   --color-hover: var(--color-on-success-container);
   --bg-hover: var(--color-success-container);
   --border-color: var(--color-success);

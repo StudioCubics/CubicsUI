@@ -40,7 +40,10 @@ export type ListContextSharedProps = ListSharedProps & {
 export type ListContextProps = ListContextSharedProps &
   UseDisclosureGroupReturn;
 
-export interface ListBaseProps {
+export interface ListBaseProps extends Omit<
+  UseDisclosureGroupProps,
+  "fallbackCollapsed" | "save-only"
+> {
   /** If ordered is set to true list uses ol instead of ul */
   ordered?: boolean;
   /** The list items or any ReactNode */
@@ -56,12 +59,7 @@ export interface ListBaseProps {
   };
 }
 export type ListProps<C extends ListElementType = "ul"> =
-  PolymorphicComponentProps<
-    C,
-    ListContextSharedProps &
-      Omit<UseDisclosureGroupProps, "fallbackCollapsed" | "save-only"> &
-      ListBaseProps
-  >;
+  PolymorphicComponentProps<C, ListContextSharedProps & ListBaseProps>;
 
 // ListItemProps --------------------------------
 

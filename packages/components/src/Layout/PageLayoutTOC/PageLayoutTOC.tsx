@@ -30,9 +30,9 @@ export function PageLayoutTOC(props: PageLayoutTOCProps): ReactElement {
     slotProps = {},
     ...rest
   } = props;
-  const scrollContainerRef = useRef<HTMLDivElement>(null);
   const id = useId(_id);
   const [sidebarOpen, setSidebarOpen] = useState(true);
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
 
   return (
     <PageLayout

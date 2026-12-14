@@ -197,31 +197,31 @@ Use `as` to change the rendered element. Element props are typed accordingly.
 
 ## API
 
-### `FlexProps`
+### FlexProps
 ```ts
 type FlexProps<C extends ElementType = "div"> =
   PolymorphicComponentProps<C, FlexBaseProps>;
 ```
 
 
-### `FlexBaseProps`
-extends  [`BoxBaseProps`](/docs/components/layout/box#boxbaseprops)
+### FlexBaseProps
+extends [BoxBaseProps](/docs/components/layout/box#boxbaseprops)
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| **column** | `boolean` | `—` | Makes the flexbox direction column, there is no row as row is default |
-| **inline** | `boolean` | `—` | Uses `display: inline-flex` instead of `display: flex` when set to true. |
-| **centerContent** | `boolean` | `—` | Center the content inside the flexbox in both axis |
-| **justify** | `CSSProperties["justifyContent"]` | `—` | Main axis alignment `justify-content` |
-| **alignContent** | `CSSProperties["alignContent"]` | `—` | Cross axis alignment of wrapped lines `align-content` |
-| **alignSelf** | `CSSProperties["alignSelf"]` | `—` | Cross axis alignment of this item, overrides the parent's `align` `align-self` |
-| **align** | `CSSProperties["alignItems"]` | `—` | Cross axis alignment `align-items` |
-| **order** | `CSSProperties["order"]` | `—` | Visual order of the item among its siblings `order` |
-| **flex** | `CSSProperties["flex"]` | `—` | Shorthand for `grow`, `shrink` and `basis` `flex` |
-| **basis** | `CSSProperties["flexBasis"]` | `—` | Initial size of the item before growing or shrinking `flex-basis` |
-| **shrink** | `CSSProperties["flexShrink"]` | `—` | How much the item shrinks when space is limited `flex-shrink` |
-| **grow** | `CSSProperties["flexGrow"]` | `—` | How much the item grows to fill free space `flex-grow` |
-| **flow** | `CSSProperties["flexFlow"]` | `—` | Shorthand for `diection` and `wrap` flex-flow |
-| **direction** | `CSSProperties["flexDirection"]` | `—` | Direction the items will flow `flex-direction` |
-| **wrap** | `CSSProperties["flexWrap"]` | `—` | How the items will wrap when there is no space `flex-wrap` |
+| **column** | `boolean` | `-` | Makes the flexbox direction column, there is no row as row is default |
+| **inline** | `boolean` | `-` | Uses `display: inline-flex` instead of `display: flex` when set to true. |
+| **centerContent** | `boolean` | `-` | Center the content inside the flexbox in both axis |
+| **justify** | `CSSProperties["justifyContent"]` | `-` | Main axis alignment `justify-content` |
+| **alignContent** | `CSSProperties["alignContent"]` | `-` | Cross axis alignment of wrapped lines `align-content` |
+| **alignSelf** | `CSSProperties["alignSelf"]` | `-` | Cross axis alignment of this item, overrides the parent's `align` `align-self` |
+| **align** | `CSSProperties["alignItems"]` | `-` | Cross axis alignment `align-items` |
+| **order** | `CSSProperties["order"]` | `-` | Visual order of the item among its siblings `order` |
+| **flex** | `CSSProperties["flex"]` | `-` | Shorthand for `grow`, `shrink` and `basis` `flex` |
+| **basis** | `CSSProperties["flexBasis"]` | `-` | Initial size of the item before growing or shrinking `flex-basis` |
+| **shrink** | `CSSProperties["flexShrink"]` | `-` | How much the item shrinks when space is limited `flex-shrink` |
+| **grow** | `CSSProperties["flexGrow"]` | `-` | How much the item grows to fill free space `flex-grow` |
+| **flow** | `CSSProperties["flexFlow"]` | `-` | Shorthand for `diection` and `wrap` flex-flow |
+| **direction** | `CSSProperties["flexDirection"]` | `-` | Direction the items will flow `flex-direction` |
+| **wrap** | `CSSProperties["flexWrap"]` | `-` | How the items will wrap when there is no space `flex-wrap` |
 

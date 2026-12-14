@@ -5,7 +5,8 @@ import type {
 } from "../InputField/InputField.types";
 
 export interface TextInputProps
-  extends Omit<ComponentProps<"input">, "size" | "type">,
+  extends
+    Omit<ComponentProps<"input">, "size" | "type">,
     InputFieldSharedProps {
   /** Only text type inputs are allowed here */
   type?: "text" | "email" | "search" | "tel" | "url";
@@ -14,21 +15,23 @@ export interface TextInputProps
   htmlSize?: ComponentProps<"input">["size"];
 
   /**
-   * The slot props for the `<TextInput/>`
+   * The slot props for the `<TextInput/>` {@link TextInputSlotProps}
    * ```
-   *  `root <div/>
-   *   |label <label/>
-   *   |{beforeSurface}
-   *   |inputSurface <div/>
-   *   |   |startAdornment <span/>
-   *   |   |input <input/>
-   *   |   |endAdornment <span/>
-   *   |   |{ripple}
-   *   |{afterSurface}
-   *   |helperText <TextOrString/>`
+   *  root <div/>
+   *   ├ label <label/>
+   *   ├ {beforeSurface}
+   *   ├ inputSurface <div/>
+   *   ├    ├ startAdornment <span/>
+   *   ├    ├    ├ {startAdornment}
+   *   ├    ├ input <input/>
+   *   ├    ├ endAdornment <span/>
+   *   ├    ├    ├ {endAdornment}
+   *   ├    ├ {ripple}
+   *   ├ {afterSurface}
+   *   ├ helperText <TextOrString/>
    * ```
-   * @link TextInputSlotProps
    */
   slotProps?: TextInputSlotProps;
 }
+
 export type TextInputSlotProps = InputFieldSlotProps;

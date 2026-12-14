@@ -16,28 +16,31 @@ will be replaced whenever sync-docs job runs.
 
 ## Usage
 
-You can use the ripple on any surface that should convey a pressed or touched state to the user.
+You can use the ripple on any surface that should convey a **pressed** or **touched** state to the user.
+
 <Sandcube title="Usage">
   <SandcubeFile path="/App.tsx">
     ```tsx
       "use client";
 
-      import { Card, useRipple } from "@cubicsui/components";
+      import { Card, Flex, useRipple } from "@cubicsui/components";
 
       export default function App() {
         const { createRipple, rippleElements } = useRipple();
         return (
-          <Card
-            centerContent
-            fixedWidth="20ch"
-            fixedHeight="20ch"
-            style={{ position: "relative", userSelect: "none" }}
-            onClick={(e) => createRipple(e)}
-            onTouchStart={(e) => createRipple(e)}
-          >
-            Click or touch to see ripple
-            {rippleElements}
-          </Card>
+          <Flex w={"full"} h={"full"} centerContent>
+            <Card
+              centerContent
+              fixedWidth="20ch"
+              fixedHeight="20ch"
+              style={{ position: "relative", userSelect: "none" }}
+              onClick={(e) => createRipple(e)}
+              onTouchStart={(e) => createRipple(e)}
+            >
+              Click or touch to see ripple
+              {rippleElements}
+            </Card>
+          </Flex>
         );
       }
 
@@ -46,9 +49,8 @@ You can use the ripple on any surface that should convey a pressed or touched st
 </Sandcube>
 
 ## API
-### Props
-#### UseRippleProps
-### `UseRippleProps`
+
+### UseRippleProps
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | **duration** | `number` | `750` | duration of the ripple in miliseconds |
@@ -56,11 +58,9 @@ You can use the ripple on any surface that should convey a pressed or touched st
 | **disabled** | `boolean` | `false` | disabled ripple effect |
 
 
-
-#### UseRippleReturn
-### `UseRippleReturn`
+### UseRippleReturn
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| **createRipple** | `(event: TouchEvent \| MouseEvent) => void` | `—` | — |
-| **rippleElements** | `ReactElement[]` | `—` | — |
+| **createRipple** | `(event: TouchEvent \| MouseEvent) => void` | `-` | Function to trigger the ripple event |
+| **rippleElements** | `ReactElement[]` | `-` | The ripple elements to be rendered inside the relative parent container |
 

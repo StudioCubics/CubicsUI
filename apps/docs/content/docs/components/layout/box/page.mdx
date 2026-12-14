@@ -273,9 +273,9 @@ A token is only mapped when it is the whole value. `bg="surface"` becomes `var(-
 
 `fontSize` (`fs`), `fontFamily` (`ff`) and `fontWeight` (`fw`).
 
-- `fontSize`: a token name becomes `var(--fs-name)`, a number becomes `px`, other values pass through (`1.25rem`, `large`, `clamp(...)`).
-- `fontFamily`: `h`, `p` and `c` become `var(--font-name)`. Other values pass through (`"Inter, sans-serif"`).
-- `fontWeight`: no tokens. Keywords (`bold`) and numbers (`600`) are applied as written.
+- **fontSize** : a token name becomes `var(--fs-name)`, a number becomes `px`, other values pass through (`1.25rem`, `large`, `clamp(...)`).
+- **fontFamily** : `h`, `p` and `c` become `var(--font-name)`. Other values pass through (`"Inter, sans-serif"`).
+- **fontWeight** : no tokens. Keywords (`bold`) and numbers (`600`) are applied as written.
 
 <Sandcube title="Font">
   <SandcubeFile path="/App.tsx">
@@ -332,7 +332,7 @@ Use `as` to change the rendered element. Element props are typed accordingly.
 
 ## API
 
-### `BoxProps`
+### BoxProps
 Props of `Box`, merged with the props of the element set by `as`, defaults to a `<div/>`
 ```ts
 type BoxProps<C extends ElementType = "div"> = PolymorphicComponentProps<
@@ -342,7 +342,7 @@ type BoxProps<C extends ElementType = "div"> = PolymorphicComponentProps<
 ```
 
 
-### `BoxBaseProps`
-extends  [`SizeStyleProps`](/docs/components/globals/globalCssVars#sizestyleprops),  [`FontStyleProps`](/docs/components/globals/globalCssVars#fontstyleprops),  [`BackgroundStyleProps`](/docs/components/globals/globalCssVars#backgroundstyleprops),  [`ColorStyleProps`](/docs/components/globals/globalCssVars#colorstyleprops),  [`BorderRadiiStyleProps`](/docs/components/globals/globalCssVars#borderradiistyleprops),  [`GapStyleProps`](/docs/components/globals/globalCssVars#gapstyleprops),  [`MarginStyleProps`](/docs/components/globals/globalCssVars#marginstyleprops),  [`PaddingStyleProps`](/docs/components/globals/globalCssVars#paddingstyleprops)
+### BoxBaseProps
+extends [SizeStyleProps](/docs/components/globals/globalCssVars#sizestyleprops), [FontStyleProps](/docs/components/globals/globalCssVars#fontstyleprops), [BackgroundStyleProps](/docs/components/globals/globalCssVars#backgroundstyleprops), [ColorStyleProps](/docs/components/globals/globalCssVars#colorstyleprops), [BorderRadiiStyleProps](/docs/components/globals/globalCssVars#borderradiistyleprops), [GapStyleProps](/docs/components/globals/globalCssVars#gapstyleprops), [MarginStyleProps](/docs/components/globals/globalCssVars#marginstyleprops), [PaddingStyleProps](/docs/components/globals/globalCssVars#paddingstyleprops)
 
 
