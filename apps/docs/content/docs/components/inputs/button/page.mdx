@@ -231,6 +231,13 @@ Every button has a ripple effect on click. It can be configured through `slotPro
 
 ## API
 
+### ButtonProps
+```ts
+type ButtonProps<C extends ElementType = "button"> =
+  PolymorphicComponentProps<C, ButtonBaseProps>;
+```
+
+
 ### ButtonBaseProps
 Props specific to the Button component.
 | Prop | Type | Default | Description |

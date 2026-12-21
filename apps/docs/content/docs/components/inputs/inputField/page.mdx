@@ -1,0 +1,244 @@
+---
+title: InputField
+category: Inputs
+id: inputField
+packageVersion: 0.0.0
+toc: true
+breadcrumbs: true
+description: A Input base for all sorts of input
+---
+
+{/* 
+-----------------------------IMPORTANT:-----------------------------
+This was automatically generated, dont modify any code here, as this
+will be replaced whenever sync-docs job runs.
+*/}
+
+
+> [!NOTE]
+> This component is not supposed to be used by itself, it's supposed to be used only to make other input fields
+
+## Breakdown
+
+The `<InputField/>` component consists of slots that can be used to compose a new input field. See [`InputFieldSlotProps`](#inputfieldslotprops) to know about what each of the slot does.
+<Sandcube title="Breakdown" height="600px">
+  <SandcubeFile path="/App.tsx">
+    ```tsx
+      "use client"; // Doesnt have to be a client component
+      // im just using it for the useDisclosure and useState.
+
+      import {
+        Button,
+        Flex,
+        type FlexProps,
+        InputField,
+        TextInput,
+      } from "@cubicsui/components";
+      import { useDisclosure } from "@cubicsui/hooks";
+      import { cn } from "@cubicsui/utils";
+      import { useState } from "react";
+
+      export default function App() {
+        const { open: isError, handleToggle: handleErrToggle } = useDisclosure();
+        const { open: isFW, handleToggle: handleFWToggle } = useDisclosure();
+        const { open: isDP, handleToggle: handleDPToggle } = useDisclosure();
+        const [label, setLabel] = useState("This is the label");
+        return (
+          <Flex column p={3} gap={3}>
+            <Flex>
+              <InputField
+                label={label}
+                beforeSurface={<SlotIdentifier>beforeSurface</SlotIdentifier>}
+                afterSurface={<SlotIdentifier>afterSurface</SlotIdentifier>}
+                startAdornment={<SlotIdentifier>start</SlotIdentifier>}
+                endAdornment={<SlotIdentifier>end</SlotIdentifier>}
+                inputId="AUniqueIdMatchingTheInputElement"
+                error={cn(isError && "This is an error")}
+                helperText={cn(!isError && "This is a helper text")}
+                fullWidth={isFW}
+                disablePadding={isDP}
+              >
+                {({ createRipple }) => (
+                  <SlotIdentifier // This can be an <input/> element
+                    // or a wrapper containing the <input/> element
+                    bg={"secondaryAlpha"}
+                    onClick={createRipple}
+                    flex={"1"} //Make sure to set the children to grow
+                    // so that it works properly with fullWidth
+                  >
+                    Children triggers ripple
+                  </SlotIdentifier>
+                )}
+              </InputField>
+            </Flex>
+            <hr />
+            <Flex gap={3} wrap>
+              <TextInput
+                fullWidth
+                label={"Modify the label here"}
+                value={label}
+                onChange={(e) => setLabel(e.target.value)}
+              />
+              <Button variant="outlined" onClick={handleErrToggle}>
+                Show {isError ? "Helper Text" : "Error"}
+              </Button>
+              <Button
+                variant={isFW ? "contained" : "outlined"}
+                onClick={handleFWToggle}
+              >
+                fullWidth
+              </Button>
+              <Button
+                variant={isDP ? "contained" : "outlined"}
+                onClick={handleDPToggle}
+              >
+                disablePadding
+              </Button>
+            </Flex>
+          </Flex>
+        );
+      }
+
+      function SlotIdentifier(props: FlexProps) {
+        return <Flex bg={"primaryAlpha"} centerContent {...props} />;
+      }
+
+    ```
+  </SandcubeFile>
+</Sandcube>
+
+## Inherited by consumer
+
+Use the `fullWidth` prop to make the width of the component span the whole container.
+
+When using a `<Button/>` or anything that has its own padding in the `startAdornment` or `endAdornment`, use the `disablePadding` prop to remove the padding inside the inputSurface.
+
+> [!NOTE]
+> In this example [`<TextInput/>`](/docs/components/inputs/textInput) which is built using the `<InputField/>` is used to show the inherited props usage.
+
+<Sandcube title="Inherited">
+  <SandcubeFile path="/App.tsx">
+    ```tsx
+      import { Button, Flex, TextInput } from "@cubicsui/components";
+      import { CubicsUIFavicon as CUIF } from "@cubicsui/icons";
+
+      export default function App() {
+        return (
+          <Flex column gap={2} p={3}>
+            <TextInput label="TextInput with fullWidth" fullWidth />
+            <hr />
+            <TextInput
+              disablePadding
+              label="Without icon is not supposed to be used"
+            />
+            <TextInput
+              label="Normal Icon Without disable padding"
+              startAdornment={<CUIF />}
+            />
+            <TextInput
+              label="Button Icon Without disable padding"
+              startAdornment={
+                <Button icon>
+                  <CUIF />
+                </Button>
+              }
+            />
+            <TextInput
+              disablePadding
+              label="Button Start Icon with disable padding"
+              startAdornment={
+                <Button icon>
+                  <CUIF />
+                </Button>
+              }
+            />
+            <TextInput
+              disablePadding
+              label="Button End Icon with disable padding"
+              endAdornment={
+                <Button variant="outlined" icon>
+                  <CUIF />
+                </Button>
+              }
+            />
+            <TextInput
+              disablePadding
+              label="Button Both Icons with disable padding"
+              startAdornment={
+                <Button variant="contained" icon>
+                  <CUIF />
+                </Button>
+              }
+              endAdornment={
+                <Button variant="contained" icon>
+                  <CUIF />
+                </Button>
+              }
+            />
+          </Flex>
+        );
+      }
+
+    ```
+  </SandcubeFile>
+</Sandcube>
+
+
+
+## API
+
+### InputFieldSharedProps
+These props are extended by anything using InputField
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| **label** | `string` | `-` | Label for the input containing helpful info |
+| **error** | `TextOrListProps["text"]` | `-` | Text or array of text containing error info about the input if the input is errored |
+| **helperText** | `TextOrListProps["text"]` | `-` | Text or array of text containing info about the input |
+| **size** | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"` | Size of the input and its label, to use the html attribute `size` use `htmlSize` if the component allows it |
+| **beforeSurface** | `ReactNode` | `-` | Place to add anything that should go above the inputSurface and below the label |
+| **afterSurface** | `ReactNode` | `-` | Place to add anything that should go under the inputSurface and above the helperText |
+| **startAdornment** | `ReactNode` | `-` | Adornment at the start of the inputSurface |
+| **endAdornment** | `ReactNode` | `-` | Adornment at the end of the inputSurface |
+| **fullWidth** | `boolean` | `-` | Expands width to 100% of container. |
+| **disablePadding** | `boolean` | `-` | Removes padding around inputSurface, use when using a button for start or end icon. |
+| **disableRipple** | `boolean` | `-` | Removes ripple effect when clicking on the input |
+| **rootClass** | `string` | `-` | Additional classNames that get passed to the root |
+
+
+### InputFieldChildren
+```ts
+type InputFieldChildren = (props: {
+  /** Bind with onClick to trigger ripple on inputSurface */
+  createRipple: UseRippleReturn<HTMLElement>["createRipple"];
+}) => ReactNode;
+```
+
+
+### InputFieldOwnProps
+These are InputField's own props that needs to be passed a value when building a new component using `<InputField/>`
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| **inputId** | `string` | `-` | id of the input element |
+| **descriptionId** | `string` | `-` | Id of the helperText or error |
+| **children** | `InputFieldChildren` | `-` | The input element that will be wrapped by `inputSurface` |
+| **slotProps** | `InputFieldSlotProps` | `-` | The slotProps for the InputField these will also be inherited by components using InputField <CodeBlock disableLineNumbers><code>{` root <div/>\n ├ label <label/>\n ├ {beforeSurface}\n ├ inputSurface <div/>\n ├ ├ startAdornment <span/>\n ├ ├ ├ {startAdornment}\n ├ ├ {children}\n ├ ├ endAdornment <span/>\n ├ ├ ├ {endAdornment}\n ├ ├ {ripple}\n ├ {afterSurface}\n ├ helperText <TextOrString/>`}</code></CodeBlock> |
+
+
+### InputFieldProps
+```ts
+type InputFieldProps = InputFieldOwnProps & InputFieldSharedProps;
+```
+
+
+### InputFieldSlotProps
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| **root** | `Omit, "className">` | `-` | This is the root div of the InputField component, to pass a className to the root use `rootClass` prop |
+| **label** | `ComponentProps` | `-` | Contains the label text in a `<label/>`, The `<label/>` is styled to `overflowWrap: "break-word"` to be able to render long labels, It also gets a `*` rendered in the beginning if a required input exists inside the `inputSurface` |
+| **inputSurface** | `ComponentProps` | `-` | This is the visual surface of the input, when a ripple is triggered using this |
+| **startAdornment** | `ComponentProps` | `-` | Contains the startAdornment in a `<span/>` |
+| **endAdornment** | `ComponentProps` | `-` | Contains the endAdornment in a `<span/>` |
+| **ripple** | `UseRippleProps` | `-` | Props for the useRipple component. See [UseRippleProps](/docs/components/misc/ripple#userippleprops) |
+| **helperText** | `TextOrListProps` | `-` | Contains a `<p/>` or `<ul/>` tag with the helper text, this is used when error is passed and also when helperText is passed, error always takes precedence over helperText if both are passed. See [TextOrListProps](/docs/components/typography/textOrList#textorlistprops) |
+
+

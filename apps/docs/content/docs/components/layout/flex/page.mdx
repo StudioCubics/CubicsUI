@@ -205,7 +205,8 @@ type FlexProps<C extends ElementType = "div"> =
 
 
 ### FlexBaseProps
-extends [BoxBaseProps](/docs/components/layout/box#boxbaseprops)
+*extends*
+ - **[**BoxBaseProps**](/docs/components/layout/box#boxbaseprops)**
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -223,5 +224,5 @@ extends [BoxBaseProps](/docs/components/layout/box#boxbaseprops)
 | **grow** | `CSSProperties["flexGrow"]` | `-` | How much the item grows to fill free space `flex-grow` |
 | **flow** | `CSSProperties["flexFlow"]` | `-` | Shorthand for `diection` and `wrap` flex-flow |
 | **direction** | `CSSProperties["flexDirection"]` | `-` | Direction the items will flow `flex-direction` |
-| **wrap** | `CSSProperties["flexWrap"]` | `-` | How the items will wrap when there is no space `flex-wrap` |
+| **wrap** | `boolean \| CSSProperties["flexWrap"]` | `-` | How the items will wrap when there is no space `flex-wrap` |
 
