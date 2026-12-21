@@ -6,8 +6,8 @@ import type {
 
 export interface TextInputProps
   extends
-    Omit<ComponentProps<"input">, "size" | "type">,
-    InputFieldSharedProps {
+    InputFieldSharedProps,
+    Omit<ComponentProps<"input">, "size" | "type"> {
   /** Only text type inputs are allowed here */
   type?: "text" | "email" | "search" | "tel" | "url";
 

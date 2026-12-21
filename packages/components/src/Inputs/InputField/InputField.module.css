@@ -20,11 +20,12 @@
   font-size: var(--fs);
   width: fit-content;
 }
-.label {
+:where(.label) {
   font-size: 0.9em;
   width: 0;
   min-width: 100%;
   color: var(--label-color);
+  overflow-wrap: break-word;
 }
 .inputSurface {
   display: flex;
@@ -64,9 +65,12 @@
 
 .helperText {
   font-size: 0.8em;
-  margin-left: calc(var(--gap-2) + var(--size));
   width: 0;
   min-width: 100%;
+  &ul,
+  &ol {
+    margin-left: calc(var(--gap-2) + var(--size));
+  }
 }
 
 .root.fullWidth {

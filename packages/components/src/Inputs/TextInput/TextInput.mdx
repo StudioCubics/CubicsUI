@@ -4,6 +4,48 @@ breadcrumbs: true
 description: "A text input that accepts text, email, search, tel, url types"
 ---
 
+> [!NOTE]
+> This component is built on top of [`<InputField/>`](/docs/components/inputs/inputField), so it inherits styles and logic from `<InputField/>`
+
+## Usage
+
+A simple text input for users to input their first name and last name
+<auto-sandcube src="./examples/usage" title="Usage"/>
+
+## Inherited Props from `<InputField/>`
+
+See [Inherited by consumer](/docs/components/inputs/inputField#inherited-by-consumer) in [`<InputField/>`](/docs/components/inputs/inputField)
+
+## Label
+
+Labels need to passed through the `label` prop,The string passed to `label` will always be the width of the `inputSurface`
+<auto-sandcube src="./examples/label" title="Label"/>
+
+## Required
+
+A `*` is rendered in the beginning if the `required` prop is set to true
+<auto-sandcube src="./examples/required" title="Required"/>
+
+## Sizes
+
+The default size of the `<TextInput/>` and anything using `<InputField/>` is always `"md"`
+<auto-sandcube src="./examples/sizes" title="Sizes"/>
+
+## Helper Text
+### Normal
+
+`helperText` prop can be used to pass a single line or a list of instructions to the `<TextInput/>`
+<auto-sandcube src="./examples/helperText" title="Helper Text"/>
+
+### Error
+
+Passing a value to `error` will automatically style the `<TextInput/>` to show errored state and replace any `helperText` passed to it previously.
+<auto-sandcube src="./examples/error" title="Error"/>
+
+## Disabled
+
+Use the `disabled` prop to disable a `<TextInput/>`
+<auto-sandcube src="./examples/disabled" title="Disabled"/>
 
 
 
