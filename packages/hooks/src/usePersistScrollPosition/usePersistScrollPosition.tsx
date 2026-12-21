@@ -43,7 +43,8 @@ export function usePersistScrollPosition({
 
     let saved: string | null = null;
     try {
-      if (navType === "reload" || navType === "back_forward")
+      // A heading fragment (#...) takes priority over the saved position
+      if (!location.hash && (navType === "reload" || navType === "back_forward"))
         saved = sessionStorage.getItem(key());
     } catch (_) {}
 
