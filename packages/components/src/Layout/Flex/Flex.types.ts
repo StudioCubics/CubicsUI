@@ -33,7 +33,7 @@ export interface FlexBaseProps extends BoxBaseProps {
   /** Direction the items will flow `flex-direction`*/
   direction?: CSSProperties["flexDirection"];
   /** How the items will wrap when there is no space `flex-wrap`*/
-  wrap?: CSSProperties["flexWrap"];
+  wrap?: boolean | CSSProperties["flexWrap"];
 }
 
 export type FlexProps<C extends ElementType = "div"> =

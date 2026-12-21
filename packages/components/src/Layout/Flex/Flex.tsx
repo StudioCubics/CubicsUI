@@ -52,7 +52,7 @@ function FlexBase<C extends ElementType = "div">(
         flexShrink: shrink,
         flexFlow: flow,
         flexDirection: direction,
-        flexWrap: wrap,
+        flexWrap: typeof wrap === "boolean" ? "wrap" : wrap,
         ...style,
       }}
     />
