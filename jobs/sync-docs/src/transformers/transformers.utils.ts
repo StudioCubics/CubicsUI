@@ -70,11 +70,15 @@ export function wrapWithInlineCode(s: string): string {
   return `\`${s}\``;
 }
 
-/** Wraps a name in a `{@link}` tag with the name rendered as inline code. */
+/** Wraps a name in a `{@link}` tag with the name rendered as bold. */
 export function wrapWithLinkTag(name: string): string {
-  return `{@link ${name} \`${name}\`}`;
+  return `{@link ${name} ${wrapWithBold(name)}}`;
 }
 
+/** Wraps a string in `**` to render it as bold. */
+export function wrapWithBold(s: string): string {
+  return `**${s}**`;
+}
 /** Wraps content in a `<CodeBlock>` component with line numbers disabled. */
 export function wrapWithCodeBlock(inner: string): string {
   return `<CodeBlock disableLineNumbers>${inner}</CodeBlock>`;

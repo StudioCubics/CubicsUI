@@ -20,5 +20,5 @@ export const seeTransformer: JSDocTagTransformer = (text, context) => {
     RE_NAMEPATH.test(body) ||
     (RE_PROTOCOL.test(body) && !/\s/.test(body));
 
-  return `See${linkable ? linkTransformer(inner ?? body, context) : ` ${body}`}${pipe ? " |" : ""}`;
+  return `See ${linkable ? linkTransformer(inner ?? body, context) : body}${pipe ? " |" : ""}`;
 };

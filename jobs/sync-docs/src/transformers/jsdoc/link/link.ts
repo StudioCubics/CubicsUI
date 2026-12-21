@@ -9,7 +9,7 @@ import { resolveSymbolToDocsUrl, splitLinkText } from "./link.utils.js";
  */
 export const linkTransformer: JSDocTagTransformer = (text, context) => {
   const { target, label } = splitLinkText(text);
-  if (RE_PROTOCOL.test(target)) return ` [${label}](${target})`;
+  if (RE_PROTOCOL.test(target)) return `[${label}](${target})`;
   const url = resolveSymbolToDocsUrl(target, context);
-  return url ? ` [${label}](${url})` : ` [${label}](#${target.toLowerCase()})`;
+  return url ? `[${label}](${url})` : `[${label}](#${target.toLowerCase()})`;
 };

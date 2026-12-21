@@ -5,7 +5,7 @@ import {
   RE_PIPE,
   RE_WHITESPACE,
   TS_UTILITY_TYPES,
-  wrapWithInlineCode,
+  wrapWithBold,
   wrapWithLinkTag,
 } from "../../transformers.utils.js";
 import type {
@@ -34,7 +34,7 @@ export function renderExtends(
   extendsTypes: AutoTypeDefResolvedTypeProps["extendsTypes"],
 ): string {
   return extendsTypes.length
-    ? `extends ${extendsTypes.map((e) => e.rendered).join(", ")}\n`
+    ? `*extends*\n - ${extendsTypes.map((e) => e.rendered).join("\n - ")}\n`
     : "";
 }
 
@@ -87,28 +87,45 @@ export function renderExpressionWithTypeArgs(
   checker: ts.TypeChecker,
   context: Context,
 ): string {
-  const expr = node.expression;
-  const args = node.typeArguments ?? [];
-  // getText() keeps the source formatting (newlines/indent), collapse it so it stays on one line
-  const text = node
-    .getText()
-    .replace(RE_WHITESPACE, " ")
-    .replace(/<\s+/g, "<")
-    .replace(/\s+>/g, ">");
+  // Every local, non-utility type reference in the node, nested ones included
+  const ids: ts.Identifier[] = [];
+  const visit = (n: ts.Node) => {
+    const id = ts.isExpressionWithTypeArguments(n)
+      ? n.expression
+      : ts.isTypeReferenceNode(n)
+        ? n.typeName
+        : undefined;
+    if (
+      id &&
+      ts.isIdentifier(id) &&
+      !TS_UTILITY_TYPES.has(id.text) &&
+      isLocalSymbol(id, checker, context)
+    ) {
+      ids.push(id);
+    }
+    ts.forEachChild(n, visit);
+  };
+  visit(node);
 
-  // Utility wrapper  `extends Omit<...>`, `extends Pick<...>`, etc.
-  if (ts.isIdentifier(expr) && TS_UTILITY_TYPES.has(expr.text)) {
-    return wrapWithInlineCode(text);
+  // getText() keeps the source formatting (newlines/indent), collapse it so it stays on one line,
+  // then escape what MDX would parse as JSX/expressions now that it's not inside a code span
+  const clean = (s: string) =>
+    s
+      .replace(RE_WHITESPACE, " ")
+      .replace(/<\s+/g, "<")
+      .replace(/\s+>/g, ">")
+      .replace(/[<>{}]/g, "\\$&");
+
+  // Link tags go between the cleaned text: **Omit\<{@link Foo}, "a" | "b"\>**
+  const text = node.getText();
+  const offset = node.getStart();
+  let out = "";
+  let last = 0;
+  for (const id of ids) {
+    out +=
+      clean(text.slice(last, id.getStart() - offset)) +
+      wrapWithLinkTag(id.text);
+    last = id.getEnd() - offset;
   }
-
-  // Local named type link it
-  if (ts.isIdentifier(expr) && isLocalSymbol(expr, checker, context)) {
-    const argText = args.length
-      ? `<${args.map((a) => a.getText().replace(RE_WHITESPACE, " ")).join(", ")}>`
-      : "";
-    return `${wrapWithLinkTag(expr.text)}${argText}`;
-  }
-
-  // Qualified name or non-local   code
-  return wrapWithInlineCode(text);
+  return wrapWithBold(out + clean(text.slice(last)));
 }
