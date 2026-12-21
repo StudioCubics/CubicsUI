@@ -5,6 +5,7 @@ import { cn } from "@cubicsui/utils";
 import { Children, type ElementType, isValidElement } from "react";
 import styles from "./Card.module.css";
 import type { CardBaseProps, CardProps } from "./Card.types";
+import { CardFooter } from "./CardFooter/CardFooter";
 
 // CardBase.tsx
 function CardBase<C extends ElementType = "div">(props: CardProps<C>) {
@@ -36,7 +37,9 @@ function CardBase<C extends ElementType = "div">(props: CardProps<C>) {
   const footer = childArray.find(
     (child) =>
       isValidElement(child) &&
-      (child.props as { "data-slot"?: string })["data-slot"] === "card_footer",
+      (child.type === CardFooter ||
+        (child.props as { "data-slot"?: string })["data-slot"] ===
+          "card_footer"),
   );
   const rest = childArray.filter((child) => child !== footer);
 
