@@ -1,7 +1,6 @@
 "use client";
 
 import * as PKG_components from "@cubicsui/components";
-import { ErrorBoundary } from "@cubicsui/components";
 import * as PKG_hooks from "@cubicsui/hooks";
 import * as PKG_icons from "@cubicsui/icons";
 import * as PKG_utils from "@cubicsui/utils";
@@ -93,10 +92,12 @@ function runFiles(files: SandcubeFiles, entry: string) {
   if (!(entry in files)) throw new Error(`Entry file '${entry}' not found`);
   return load(entry);
 }
+
 export interface SandcubeRunnerProps {
   files: SandcubeFiles;
   entry: string;
 }
+
 export function SandcubeRunner(props: SandcubeRunnerProps): React.ReactElement {
   const { files, entry } = props;
 
@@ -118,7 +119,7 @@ export function SandcubeRunner(props: SandcubeRunnerProps): React.ReactElement {
 
   return (
     <div id="sandcube_runner" className={styles.root}>
-      <ErrorBoundary
+      <PKG_components.ErrorBoundary
         deps={[Demo]} // clears the error when the compiled demo changes
         fallback={({ error }) => (
           <pre style={{ color: "var(--color-error)" }}>{error.message}</pre>
@@ -128,7 +129,7 @@ export function SandcubeRunner(props: SandcubeRunnerProps): React.ReactElement {
         {compileError && (
           <pre style={{ color: "var(--color-error)" }}>{compileError}</pre>
         )}
-      </ErrorBoundary>
+      </PKG_components.ErrorBoundary>
     </div>
   );
 }
