@@ -18,7 +18,7 @@ import { useComboBox } from "./useComboBox";
 
 // TODO add overriding chips and options react nodes also add prop to handle if the items sorting should change or filtered as it currently is.
 // TODO Cleanup this garbage
-export function ComboBox<T, Multiple extends boolean | undefined = false>(
+export function ComboBox<T, Multiple extends boolean = false>(
   props: ComboBoxProps<T, Multiple>,
 ): ReactElement {
   const {
@@ -183,7 +183,7 @@ export function ComboBox<T, Multiple extends boolean | undefined = false>(
                 popoverActive && styles.popoverActive,
               )}
               type="button"
-              popoverTarget={`popover-${inputId}`}
+              // popoverTarget={`popover-${inputId}`}
               disabled={disabled}
               onClick={(e) => {
                 createRipple(e);
@@ -211,10 +211,11 @@ export function ComboBox<T, Multiple extends boolean | undefined = false>(
             <Popover
               anchorWidth
               onClose={() => setPopoverActive(false)}
-              id={`popover-${inputId}`}
+              open={popoverActive}
+              anchorEl={inputRef.current}
             >
-              <Card size="sm">
-                <List size="sm">
+              <Card>
+                <List>
                   {filterOptions(optionsToListItem).map((otli) => (
                     <ListItem
                       {...(otli as ListItemProps)}
