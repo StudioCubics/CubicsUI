@@ -1,5 +1,4 @@
-import type { Vector3DA } from "@cubicsui/types";
-import type { ColorCoords } from "../formatColor";
+import type { ColorCoords, Vector3DA } from "@cubicsui/types";
 import { wrapHue } from "../wrapHue";
 
 /** Tolerance for detecting achromatic RGB colors. */

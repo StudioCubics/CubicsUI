@@ -1,9 +1,13 @@
-import type { CssColorFunctionName, CssColorSpace } from "@cubicsui/types";
+import type {
+  ColorCoords,
+  CssColorFunctionName,
+  CssColorSpace,
+} from "@cubicsui/types";
 import { clampNullable } from "../../Math/clamp/clamp";
-import type { ColorCoords } from "../formatColor";
 import { wrapHue } from "../wrapHue";
 import { CSS_COLOR_FUNCTION_NAMES } from "./cssColorFunctionNames";
 import { CSS_COLORSPACES_COLOR_FN } from "./cssColorSpaces";
+import { HUE_PATTERN_REGEX, NUMBER_PATTERN_REGEX } from "./cssColorStringRegex";
 import { CSS_NAMED_COLORS_MAP } from "./cssNamedColors";
 
 /** Parsed object containing the color space the color coords and optional alpha value */
@@ -15,11 +19,6 @@ export type CssParsedColor = {
 
 const INV_ERR = new Error("Invalid color");
 
-const NUMBER_PATTERN = "[+-]?(?:\\d+(?:\\.\\d+)?|\\.\\d+)(?:e[+-]?\\d+)?";
-const NUMBER_PATTERN_REGEX = new RegExp(`^${NUMBER_PATTERN}$`);
-const HUE_PATTERN_REGEX = new RegExp(
-  `^(${NUMBER_PATTERN})(deg|grad|rad|turn)?$`,
-);
 const HUE_UNIT_TO_DEGREES: Record<string, number> = {
   deg: 1,
   grad: 0.9,

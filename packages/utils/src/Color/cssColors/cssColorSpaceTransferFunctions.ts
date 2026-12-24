@@ -21,7 +21,10 @@ function signedFn(f: ChannelTransformer) {
  * Each entry provides decoding and encoding functions for converting
  * between gamma-encoded RGB and linear-light RGB values.
  */
-export const transferFunction: Record<TransferFunctionKey, TransferCodec> = {
+export const cssColorSpaceTransferFunctions: Record<
+  TransferFunctionKey,
+  TransferCodec
+> = {
   linear: {
     decode: (v: number) => v, // as is
     encode: (v: number) => v, // as is

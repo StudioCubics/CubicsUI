@@ -1,6 +1,7 @@
 export * from "./API/_index";
 export * from "./Browser/_index";
 export * from "./Code/_index";
+export * from "./Color/_index";
 export * from "./Dates/_index";
 export * from "./Forms/_index";
 export * from "./HTML/_index";

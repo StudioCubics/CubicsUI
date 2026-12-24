@@ -1,12 +1,6 @@
 import type { Matrix3x3 as M3, Vector3DA as V3 } from "@cubicsui/types";
 import { invertMatrix, multiplyMatrixVector } from "../Math/matrix/matrix";
-
-/**
- * Converts CIE xy chromaticity coordinates to CIE XYZ coordinates.
- */
-export function xyToXyz(x: number, y: number): V3 {
-  return [x / y, 1, (1 - x - y) / y];
-}
+import { xyToXyz } from "./xyToXyz";
 
 /**
  * Builds a linear RGB-to-XYZ transformation matrix from RGB primaries
@@ -18,7 +12,7 @@ export function xyToXyz(x: number, y: number): V3 {
  * @param whitePoint - Reference white point in XYZ coordinates.
  * @returns A 3×3 linear RGB-to-XYZ transformation matrix.
  */
-export function rgbToXyzMatrix(
+export function rgbToXyz(
   red: [number, number],
   green: [number, number],
   blue: [number, number],

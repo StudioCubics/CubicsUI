@@ -4,7 +4,7 @@ import {
   multiplyMatrices,
   multiplyMatrixVector,
 } from "../Math/matrix/matrix";
-import { xyToXyz } from "./rgbToXyzMatrix";
+import { xyToXyz } from "./xyToXyz";
 
 /** Bradford chromatic adaptation transformation matrix. */
 export const BRADFORD: M3 = [

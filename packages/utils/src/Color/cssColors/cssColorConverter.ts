@@ -1,8 +1,18 @@
-import type { CssColor, CssColorSpace } from "@cubicsui/types";
-import { formatColor } from "../formatColor";
-import { convertCssColorCoords } from "./cssColorModels";
+import type {
+  ColorCoords,
+  CssColor,
+  CssColorSpace,
+  Vector3DA,
+} from "@cubicsui/types";
+import { clampNullable } from "../../Math/clamp/clamp";
+import { CSS_COLOR_MODELS, type CssColorModel } from "./cssColorModels";
 import { type CssParsedColor, cssColorParser } from "./cssColorParser";
 import { CSS_COLORSPACES_ALL } from "./cssColorSpaces";
+import { cssColorStringFormatter } from "./cssColorStringFormatter";
+import {
+  COLOR_MIX_ARGUMENT_PATTERN,
+  COLOR_MIX_METHOD_PATTERN,
+} from "./cssColorStringRegex";
 import { CSS_UNRESOLVABLE_COLORS } from "./cssUnresolvableColors";
 
 // ColorSpace  | Primaries | White point | Transfer function
@@ -13,16 +23,31 @@ import { CSS_UNRESOLVABLE_COLORS } from "./cssUnresolvableColors";
 // ProPhoto RGB| prophoto  | D50         | prophoto
 // Rec. 2020   | rec2020   | D65         | rec2020
 
-/** Valid `in <space> [<hue-method> hue]` argument of color-mix() */
-const COLOR_MIX_METHOD_PATTERN =
-  /^\s*in\s+(?:srgb|srgb-linear|display-p3|display-p3-linear|a98-rgb|prophoto-rgb|rec2020|lab|oklab|xyz|xyz-d50|xyz-d65|hsl|hwb|lch|oklch)(?:\s+(?:shorter|longer|increasing|decreasing|specified)\s+hue)?\s*$/i;
+function modelOf(s: CssColorSpace): CssColorModel {
+  return s === "rgb" ? "srgb" : s === "xyz" ? "xyz-d65" : s;
+}
 
-/** `[pct] <color> [pct]` inside a color-mix() argument */
-const COLOR_MIX_ARGUMENT_PATTERN =
-  /^(\s*(?:[\d.]+%\s+)?)([\s\S]*?)((?:\s+[\d.]+%)?\s*)$/;
+function inv(fragment: string) {
+  return new TypeError(`Invalid CSS color: "${fragment}"`);
+}
 
-const inv = (fragment: string) =>
-  new TypeError(`Invalid CSS color: "${fragment}"`);
+function convertCssColorCoords(
+  { space: from, coords }: CssParsedColor,
+  to: CssColorSpace,
+): ColorCoords {
+  const [a, b] = [modelOf(from), modelOf(to)];
+  // same model: keep the coordinates untouched (and the `none`s)
+  const out =
+    a === b
+      ? coords
+      : CSS_COLOR_MODELS[b].fromXyz(
+          CSS_COLOR_MODELS[a].toXyz(coords.map((v) => v ?? 0) as Vector3DA),
+        );
+  // legacy rgb() can't hold out of gamut values
+  return to === "rgb"
+    ? (out.map((v: number | null) => clampNullable(0, v, 1)) as ColorCoords)
+    : out;
+}
 
 /** Finds the matching closing parenthesis, index of the parenthesis closing the one at `open`, -1 if unbalanced */
 function findMatchingParenthesis(s: string, open: number): number {
@@ -60,7 +85,11 @@ function convertSingleCssColor(color: string, space: CssColorSpace): string {
   } catch {
     throw inv(color);
   }
-  return formatColor(space, convertCssColorCoords(parsed, space), parsed.alpha);
+  return cssColorStringFormatter(
+    space,
+    convertCssColorCoords(parsed, space),
+    parsed.alpha,
+  );
 }
 
 function convertCssColorExpression(expr: string, space: CssColorSpace): string {
