@@ -39,6 +39,6 @@
     "@cubicsui/tsconfig": "workspace:^",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "typescript": "^7"
+    "typescript": "^7.1.2"
   }
 }

@@ -52,6 +52,6 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "tsdown": "^0.23.7",
-    "typescript": "^7"
+    "typescript": "^7.1.2"
   }
 }

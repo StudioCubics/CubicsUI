@@ -78,6 +78,6 @@
     "glob": "^15.0.0",
     "monaco-editor": "^0.56.0",
     "tsdown": "^0.23.7",
-    "typescript": "^7"
+    "typescript": "^7.1.2"
   }
 }

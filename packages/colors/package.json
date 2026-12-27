@@ -68,7 +68,7 @@
     "@cubicsui/biome": "workspace:^",
     "@cubicsui/tsconfig": "workspace:^",
     "@types/react": "^19",
-    "typescript": "^7",
+    "typescript": "^7.1.2",
     "tsdown": "^0.23.7"
   }
 }
