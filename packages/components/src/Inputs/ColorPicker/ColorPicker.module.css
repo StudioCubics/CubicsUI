@@ -1,0 +1,13 @@
+.root {
+  --ColorPicker-size: var(--gap);
+  --ColorPicker-br: var(--br-md);
+}
+.surface {
+  width: clamp(310px, 20svw, 650px);
+}
+.content {
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ColorPicker-size);
+}

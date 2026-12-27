@@ -9,6 +9,9 @@ export * from "./Checkbox/CheckboxProvider";
 export * from "./CloseButton/CloseButton";
 export * from "./CloseButton/CloseButton.types";
 
+export * from "./ColorPicker/ColorPicker";
+export * from "./ColorPicker/ColorPicker.types";
+
 export * from "./ComboBox/ComboBox";
 export * from "./ComboBox/ComboBox.types";
 

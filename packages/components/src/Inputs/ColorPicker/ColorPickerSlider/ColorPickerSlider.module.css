@@ -1,0 +1,49 @@
+.root {
+  position: relative;
+  padding-block: calc(var(--ColorPicker-size) / 2);
+}
+.palette {
+  display: block;
+  width: 100%;
+  height: calc(var(--ColorPicker-size) * 4);
+  border-radius: var(--ColorPicker-br);
+}
+.crosshair {
+  --pos: 0;
+  pointer-events: none;
+  display: block;
+  position: absolute;
+  width: 5px;
+  height: 100%;
+  top: 0;
+  left: var(--pos);
+  translate: calc(-1 * var(--pos)) 0%;
+  z-index: 2;
+  border: var(--border-width) solid;
+  border-color: var(--color-on-background);
+  border-radius: var(--ColorPicker-br);
+  &:focus-visible {
+    outline: var(--focus-ring);
+  }
+}
+
+/* 2D area */
+.area {
+  padding-block: 0;
+  border-radius: var(--ColorPicker-br);
+  height: fit-content;
+  & .canvas {
+    height: auto;
+  }
+  & .crosshair {
+    --x: 0;
+    --y: 0;
+    width: clamp(8px, calc(var(--ColorPicker-size) * 3), 24px);
+    height: auto;
+    aspect-ratio: 1 / 1;
+    top: var(--y);
+    left: var(--x);
+    translate: -50% -50%;
+    border-radius: 50%;
+  }
+}
