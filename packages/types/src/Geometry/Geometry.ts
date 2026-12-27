@@ -30,6 +30,8 @@ export type Triangle<T = number> = {
 export type Vector2DA<T = number> = [T, T];
 /** Direction/magnitude in 3D space in an array */
 export type Vector3DA<T = number> = [T, T, T];
+/** Direction/magnitude in 4D space in an array */
+export type Vector4DA<T = number> = [T, T, T, T];
 
 /** Matrix stored as rows of values `Matrix<number>[row][col]` */
 export type Matrix<T = number> = T[][];

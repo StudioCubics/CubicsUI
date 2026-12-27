@@ -1,5 +1,6 @@
 export * from "./AnchorLike/AnchorLike";
 export * from "./ColorCoords/ColorCoords";
+export * from "./ColorSpace/ColorSpace";
 export * from "./CssTypes/CssTypes";
 export * from "./DataTree/DataTree";
 export * from "./DefaultHref/DefaultHref";
