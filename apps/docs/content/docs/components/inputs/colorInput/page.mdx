@@ -1,0 +1,37 @@
+---
+title: ColorInput
+category: Inputs
+id: colorInput
+packageVersion: 0.0.0
+toc: true
+breadcrumbs: true
+description: >-
+  An input field for inputting color values in the specified css color model,
+  defaults to sRGB.
+---
+
+{/* 
+-----------------------------IMPORTANT:-----------------------------
+This was automatically generated, dont modify any code here, as this
+will be replaced whenever sync-docs job runs.
+*/}
+
+
+## API
+
+### ColorInputProps
+*extends*
+ - **Omit\<ComponentProps\<"input"\>, "size" | "type"\>**
+ - **[**InputFieldSharedProps**](/docs/components/inputs/inputField#inputfieldsharedprops)**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| **htmlSize** | `ComponentProps["size"]` | `-` | size attribute of the html `<input />` element |
+| **slotProps** | `ColorInputSlotProps` | `-` | The slot props for the `<ColorInput/>` [ColorInputSlotProps](/docs/components/inputs/colorInput#colorinputslotprops) <CodeBlock disableLineNumbers><code>{` \`root <div/>\n \|label <label/>\n \|{beforeSurface}\n \|inputSurface <div/>\n \| \|startAdornment <span/>\n \| \|input <input/>\n \| \|endAdornment <span/>\n \| \|{ripple}\n \|{afterSurface}\n \|helperText <TextOrString/>\``}</code></CodeBlock> |
+
+
+### ColorInputSlotProps
+```ts
+type ColorInputSlotProps = InputFieldSlotProps;
+```
+

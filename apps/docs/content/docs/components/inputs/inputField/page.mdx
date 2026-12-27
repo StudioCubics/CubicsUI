@@ -201,6 +201,7 @@ These props are extended by anything using InputField
 | **endAdornment** | `ReactNode` | `-` | Adornment at the end of the inputSurface |
 | **fullWidth** | `boolean` | `-` | Expands width to 100% of container. |
 | **disablePadding** | `boolean` | `-` | Removes padding around inputSurface, use when using a button for start or end icon. |
+| **disableInputWidth** | `boolean` | `-` | Sizes the field from its label or helper text instead of the input's own width (`size`, `htmlSize`, content). The input stretches to fill that width |
 | **disableRipple** | `boolean` | `-` | Removes ripple effect when clicking on the input |
 | **rootClass** | `string` | `-` | Additional classNames that get passed to the root |
 
@@ -221,7 +222,7 @@ These are InputField's own props that needs to be passed a value when building a
 | **inputId** | `string` | `-` | id of the input element |
 | **descriptionId** | `string` | `-` | Id of the helperText or error |
 | **children** | `InputFieldChildren` | `-` | The input element that will be wrapped by `inputSurface` |
-| **slotProps** | `InputFieldSlotProps` | `-` | The slotProps for the InputField these will also be inherited by components using InputField <CodeBlock disableLineNumbers><code>{` root <div/>\n ├ label <label/>\n ├ {beforeSurface}\n ├ inputSurface <div/>\n ├ ├ startAdornment <span/>\n ├ ├ ├ {startAdornment}\n ├ ├ {children}\n ├ ├ endAdornment <span/>\n ├ ├ ├ {endAdornment}\n ├ ├ {ripple}\n ├ {afterSurface}\n ├ helperText <TextOrString/>`}</code></CodeBlock> |
+| **slotProps** | `InputFieldSlotProps` | `-` | The slotProps for the InputField these will also be inherited by components using InputField [InputFieldSlotProps](/docs/components/inputs/inputField#inputfieldslotprops) <CodeBlock disableLineNumbers><code>{` root <div/>\n ├ label <label/>\n ├ {beforeSurface}\n ├ inputSurface <div/>\n ├ ├ startAdornment <span/>\n ├ ├ ├ {startAdornment}\n ├ ├ {children}\n ├ ├ endAdornment <span/>\n ├ ├ ├ {endAdornment}\n ├ ├ {ripple}\n ├ {afterSurface}\n ├ helperText <TextOrString/>`}</code></CodeBlock> |
 
 
 ### InputFieldProps
