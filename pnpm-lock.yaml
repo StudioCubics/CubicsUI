@@ -90,6 +90,9 @@ importers:
 
   apps/playground:
     dependencies:
+      '@cubicsui/colors':
+        specifier: workspace:^
+        version: link:../../packages/colors
       '@cubicsui/components':
         specifier: workspace:^
         version: link:../../packages/components
@@ -180,8 +183,36 @@ importers:
         specifier: ^7
         version: 7.0.2
 
+  packages/colors:
+    dependencies:
+      '@cubicsui/types':
+        specifier: workspace:^
+        version: link:../types
+      '@cubicsui/utils':
+        specifier: workspace:^
+        version: link:../utils
+    devDependencies:
+      '@cubicsui/biome':
+        specifier: workspace:^
+        version: link:../../configs/biome
+      '@cubicsui/tsconfig':
+        specifier: workspace:^
+        version: link:../../configs/tsconfig
+      '@types/react':
+        specifier: ^19
+        version: 19.3.3
+      tsdown:
+        specifier: ^0.23.7
+        version: 0.23.7(tsx@4.23.13)(typescript@7.0.2)(unrun@0.2.39)
+      typescript:
+        specifier: ^7
+        version: 7.0.2
+
   packages/components:
     dependencies:
+      '@cubicsui/colors':
+        specifier: workspace:^
+        version: link:../colors
       '@cubicsui/hooks':
         specifier: workspace:^
         version: link:../hooks
@@ -2138,6 +2169,7 @@ packages:
   dts-resolver@3.0.0:
     resolution: {integrity: sha512-1T1f+z+4tl9XD+m+0HBgWoL/nm0bOIffyWaUuUSBlFg/86IWvfx+wjNaO/ybU0AJzG9/Mi5hBUgGV6zCmWEN7Q==}
     engines: {node: ^22.18.0 || >=24.0.0}
+    deprecated: 'Deprecated: oxc-resolver now has a built-in .d.ts resolver. Use ResolverFactory#resolveDtsSync from oxc-resolver >= 11.25.0 instead. See https://github.com/sxzz/dts-resolver#migration'
     peerDependencies:
       oxc-resolver: '>=11.0.0'
     peerDependenciesMeta:

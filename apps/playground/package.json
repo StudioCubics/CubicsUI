@@ -12,6 +12,7 @@
     "clean": "rimraf .next node_modules"
   },
   "dependencies": {
+    "@cubicsui/colors": "workspace:^",
     "@cubicsui/components": "workspace:^",
     "@cubicsui/hooks": "workspace:^",
     "@cubicsui/icons": "workspace:^",

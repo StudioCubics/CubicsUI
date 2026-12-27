@@ -53,6 +53,16 @@ export const componentsMeta: ListItemProps<Route>[] = [
       { children: "CloseButton", href: "/components/closeButton" },
       { children: "ComboBox", href: "/components/comboBox" },
       {
+        children: "ColorInput",
+        icon: "🚧",
+        disabled: true,
+      },
+      {
+        children: "ColorPicker",
+        icon: "🚧",
+        href: "/components/colorPicker",
+      },
+      {
         children: "CopyButton",
         disabled: true,
         icon: "🚧",
