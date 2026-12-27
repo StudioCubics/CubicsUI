@@ -12,10 +12,14 @@ export interface PageHeaderProps extends Omit<
   as?: HeadingElementType;
   /** A description for the Page rendered inside a `<p/>`*/
   desc?: ReactNode;
-  /** Action components that will be rendered to the top-right of the header in a `<div/>` @example actions={<CloseButton relative />} */
+  /** Action components that will be rendered to the top-right of the header in a `<div/>` 
+   * @example 
+   * ```tsx 
+   * actions={<CloseButton relative />} 
+   * ```
+   */
   actions?: ReactNode;
   /** The slotProps for the `<PageHeader/>` component {@link PageHeaderSlotProps}
-   *
    * ```
    * root <header/>
    *  ├ title <h1/>
