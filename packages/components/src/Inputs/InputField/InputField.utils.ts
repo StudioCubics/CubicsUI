@@ -11,6 +11,7 @@ const INPUT_FIELD_SHARED_KEYS: (keyof InputFieldSharedProps)[] = [
   "endAdornment",
   "fullWidth",
   "disablePadding",
+  "disableInputWidth",
   "disableRipple",
   "rootClass",
 ];

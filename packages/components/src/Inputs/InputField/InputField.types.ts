@@ -27,6 +27,8 @@ export interface InputFieldSharedProps {
   fullWidth?: boolean;
   /** Removes padding around inputSurface, use when using a button for start or end icon. */
   disablePadding?: boolean;
+  /** Sizes the field from its label or helper text instead of the input's own width (`size`, `htmlSize`, content). The input stretches to fill that width */
+  disableInputWidth?: boolean;
   /** Removes ripple effect when clicking on the input */
   disableRipple?: boolean;
   /** Additional classNames that get passed to the root */
@@ -47,7 +49,7 @@ export type InputFieldOwnProps = {
   /** The input element that will be wrapped by `inputSurface` */
   children: InputFieldChildren;
   /**
-   * The slotProps for the InputField these will also be inherited by components using InputField
+   * The slotProps for the InputField these will also be inherited by components using InputField {@link InputFieldSlotProps}
    * ```
    *  root <div/>
    *   ├ label <label/>

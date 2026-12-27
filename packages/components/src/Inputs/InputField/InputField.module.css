@@ -156,7 +156,21 @@
     padding: var(--size);
   }
 }
-
+/* Width comes from the label or helper text, the input only stretches to it */
+.root.disableInputWidth {
+  & .label,
+  & .helperText {
+    width: auto;
+    min-width: 0;
+  }
+  & .inputSurface {
+    width: 0;
+    min-width: 100%;
+  }
+  & .input {
+    min-width: 0; /* stops the input's intrinsic `size` from overflowing the surface */
+  }
+}
 /* Size styles  */
 .root[data-size="xs"] {
   --fs: var(--fs-xs);
