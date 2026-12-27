@@ -5,7 +5,16 @@ import type { Context } from "./types.js";
 import { createContext } from "./utils/createContext.js";
 import { routeMDXFile } from "./utils/routeMDXFile.js";
 
-const PKGS = ["components", "hooks", "icons", "mdx", "types", "utils"] as const;
+const PKGS = [
+  "components",
+  "hooks",
+  "icons",
+  "mdx",
+  "types",
+  "utils",
+  "utils-node",
+  "colors",
+] as const;
 
 // Maps <Component>/examples/<name>/App.tsx -> the .mdx files sitting next to the examples folder
 async function getMDXForExample(filePath: string): Promise<string[]> {

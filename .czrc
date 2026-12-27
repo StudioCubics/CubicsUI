@@ -8,6 +8,7 @@
         "icons",
         "mdx",
         "types",
+        "colors",
         "utils",
         "utils-node",
         "docs",

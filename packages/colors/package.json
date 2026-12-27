@@ -1,0 +1,74 @@
+{
+  "name": "@cubicsui/colors",
+  "description": "Package containing utility functions to handle colors and color conversions by Studio Cubics",
+  "publishConfig": {
+    "access": "public"
+  },
+  "private": false,
+  "version": "0.0.0",
+  "keywords": [
+    "@studiocubics",
+    "cubics",
+    "studio",
+    "utils",
+    "functions",
+    "colors"
+  ],
+  "author": {
+    "name": "Ishfaq Ahmed",
+    "email": "ishfaqahmed0837@gmail.com",
+    "url": "https://studio-cubics.vercel.app"
+  },
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./format": {
+      "import": {
+        "types": "./dist/format/index.d.mts",
+        "default": "./dist/format/index.mjs"
+      },
+      "require": {
+        "types": "./dist/format/index.d.cts",
+        "default": "./dist/format/index.cjs"
+      }
+    },
+    "./converters": {
+      "import": {
+        "types": "./dist/converters/index.d.mts",
+        "default": "./dist/converters/index.mjs"
+      },
+      "require": {
+        "types": "./dist/converters/index.d.cts",
+        "default": "./dist/converters/index.cjs"
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint": "biome lint",
+    "format": "biome format --write",
+    "check": "biome check --write",
+    "clean": "rimraf dist node_modules"
+  },
+  "dependencies": {
+    "@cubicsui/types": "workspace:^",
+    "@cubicsui/utils": "workspace:^"
+  },
+  "devDependencies": {
+    "@cubicsui/biome": "workspace:^",
+    "@cubicsui/tsconfig": "workspace:^",
+    "@types/react": "^19",
+    "typescript": "^7",
+    "tsdown": "^0.23.7"
+  }
+}
