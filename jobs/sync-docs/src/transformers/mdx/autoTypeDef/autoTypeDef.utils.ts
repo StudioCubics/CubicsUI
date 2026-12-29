@@ -203,3 +203,14 @@ function findImportForSymbol(
   }
   return undefined;
 }
+
+// getText() keeps the source formatting (newlines/indent), collapse it so it stays on one line,
+// then escape what MDX would parse as JSX/expressions now that it's not inside a code span
+// (`|` would also split a table cell, the rest would be read as markdown formatting)
+export function cleanTypeText(s: string) {
+  return s
+    .replace(RE_WHITESPACE, " ")
+    .replace(/<\s+/g, "<")
+    .replace(/\s+>/g, ">")
+    .replace(/[<>{}|*_`]/g, "\\$&");
+}

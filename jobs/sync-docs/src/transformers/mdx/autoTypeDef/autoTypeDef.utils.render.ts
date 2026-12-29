@@ -2,8 +2,6 @@ import { ts } from "ts-morph";
 import type { Context } from "../../../types.js";
 import {
   block,
-  RE_PIPE,
-  RE_WHITESPACE,
   TS_UTILITY_TYPES,
   wrapWithBold,
   wrapWithLinkTag,
@@ -12,7 +10,7 @@ import type {
   AutoTypeDefResolvedPropEntry,
   AutoTypeDefResolvedTypeProps,
 } from "./autoTypeDef.types.js";
-import { isLocalSymbol } from "./autoTypeDef.utils.js";
+import { cleanTypeText, isLocalSymbol } from "./autoTypeDef.utils.js";
 
 function buildPropsTable(result: AutoTypeDefResolvedPropEntry[]): string[] {
   if (!result.length) return [];
@@ -20,8 +18,7 @@ function buildPropsTable(result: AutoTypeDefResolvedPropEntry[]): string[] {
     "| Prop | Type | Default | Description |",
     "|------|------|---------|-------------|",
     ...result.map((row) => {
-      const type = row.type.replace(RE_PIPE, "\\|");
-      return `| **${row.name}** | \`${type}\` | \`${row.default}\` | ${row.description} |`;
+      return `| **${row.name}** | ${row.type} | \`${row.default}\` | ${row.description} |`;
     }),
   ];
 }
@@ -82,8 +79,9 @@ export function renderInterface(
   return block([heading, extendsLine, props.mainDescription, ...table, "\n"]);
 }
 
-export function renderExpressionWithTypeArgs(
-  node: ts.ExpressionWithTypeArguments,
+/** Renders the source text of a type node, wrapping local type references in `{@link}` */
+export function renderTypeWithLinks(
+  node: ts.Node,
   checker: ts.TypeChecker,
   context: Context,
 ): string {
@@ -99,6 +97,11 @@ export function renderExpressionWithTypeArgs(
       id &&
       ts.isIdentifier(id) &&
       !TS_UTILITY_TYPES.has(id.text) &&
+      // generic params like `T` have no docs page
+      !(
+        (checker.getSymbolAtLocation(id)?.flags ?? 0) &
+        ts.SymbolFlags.TypeParameter
+      ) &&
       isLocalSymbol(id, checker, context)
     ) {
       ids.push(id);
@@ -107,15 +110,6 @@ export function renderExpressionWithTypeArgs(
   };
   visit(node);
 
-  // getText() keeps the source formatting (newlines/indent), collapse it so it stays on one line,
-  // then escape what MDX would parse as JSX/expressions now that it's not inside a code span
-  const clean = (s: string) =>
-    s
-      .replace(RE_WHITESPACE, " ")
-      .replace(/<\s+/g, "<")
-      .replace(/\s+>/g, ">")
-      .replace(/[<>{}]/g, "\\$&");
-
   // Link tags go between the cleaned text: **Omit\<{@link Foo}, "a" | "b"\>**
   const text = node.getText();
   const offset = node.getStart();
@@ -123,9 +117,17 @@ export function renderExpressionWithTypeArgs(
   let last = 0;
   for (const id of ids) {
     out +=
-      clean(text.slice(last, id.getStart() - offset)) +
-      wrapWithLinkTag(id.text);
+      cleanTypeText(text.slice(last, id.getStart() - offset)) +
+      wrapWithLinkTag(id.text, "code");
     last = id.getEnd() - offset;
   }
-  return wrapWithBold(out + clean(text.slice(last)));
+  return out + cleanTypeText(text.slice(last));
+}
+
+export function renderExpressionWithTypeArgs(
+  node: ts.ExpressionWithTypeArguments,
+  checker: ts.TypeChecker,
+  context: Context,
+): string {
+  return wrapWithBold(renderTypeWithLinks(node, checker, context));
 }

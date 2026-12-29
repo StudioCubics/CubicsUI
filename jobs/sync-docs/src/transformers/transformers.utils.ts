@@ -71,8 +71,12 @@ export function wrapWithInlineCode(s: string): string {
 }
 
 /** Wraps a name in a `{@link}` tag with the name rendered as bold. */
-export function wrapWithLinkTag(name: string): string {
-  return `{@link ${name} ${wrapWithBold(name)}}`;
+export function wrapWithLinkTag(
+  link: string,
+  type: "bold" | "code" | "plain" | "italic" = "bold",
+): string {
+  const wrapper = type === "bold" ? wrapWithBold : wrapWithInlineCode;
+  return `{@link ${link} ${wrapper(link)}}`;
 }
 
 /** Wraps a string in `**` to render it as bold. */

@@ -6,7 +6,6 @@ import {
   extractJsDocTags,
   fenceToCodeblock,
   RE_FENCE,
-  RE_GENERIC_TYPE,
   RE_JS_TAG_LINE,
   RE_LEADING_EXPORT,
   RE_NEWLINE,
@@ -18,8 +17,11 @@ import type {
   AutoTypeDefResolvedTarget,
   AutoTypeDefResolvedTypeProps,
 } from "./autoTypeDef.types.js";
-import { getMainDescription } from "./autoTypeDef.utils.js";
-import { renderExpressionWithTypeArgs } from "./autoTypeDef.utils.render.js";
+import { cleanTypeText, getMainDescription } from "./autoTypeDef.utils.js";
+import {
+  renderExpressionWithTypeArgs,
+  renderTypeWithLinks,
+} from "./autoTypeDef.utils.render.js";
 
 function findTarget(
   sourceFile: ts.SourceFile,
@@ -63,19 +65,23 @@ function findTarget(
 }
 
 /** Return the declared source text for a prop type, falling back to resolved. */
-function getPropTypeText(symbol: ts.Symbol, checker: ts.TypeChecker): string {
+function getPropTypeText(
+  symbol: ts.Symbol,
+  checker: ts.TypeChecker,
+  context: Context,
+): string {
   const decl = symbol.valueDeclaration ?? symbol.getDeclarations()?.[0];
-  let raw: string;
   if (decl && ts.isPropertySignature(decl) && decl.type) {
-    raw = decl.type.getText();
-  } else {
-    const t = decl
-      ? checker.getTypeOfSymbolAtLocation(symbol, decl)
-      : checker.getDeclaredTypeOfSymbol(symbol);
-    raw = checker.typeToString(t);
+    // drop the leading `|` of multiline unions
+    return renderTypeWithLinks(decl.type, checker, context)
+      .replace(/^\s*\\\|\s*/, "")
+      .trim();
   }
-  // TODO make this also link to the type if isLocalSymbol
-  return raw.replace(RE_GENERIC_TYPE, "").replace(RE_WHITESPACE, " ").trim();
+  const t = decl
+    ? checker.getTypeOfSymbolAtLocation(symbol, decl)
+    : checker.getDeclaredTypeOfSymbol(symbol);
+  const raw = checker.typeToString(t, decl, ts.TypeFormatFlags.NoTruncation);
+  return cleanTypeText(raw).trim();
 }
 
 /** Extracts and formats the raw JSDoc description of a symbol, stripping block
@@ -110,13 +116,17 @@ function getPropDescription(symbol: ts.Symbol): string {
   );
 }
 /** Resolves a single prop */
-function resolveProp(symbol: ts.Symbol, checker: ts.TypeChecker) {
+function resolveProp(
+  symbol: ts.Symbol,
+  checker: ts.TypeChecker,
+  context: Context,
+) {
   const tags = extractJsDocTags(symbol);
   if ("internal" in tags) return [];
   return [
     {
       name: symbol.getName(),
-      type: getPropTypeText(symbol, checker),
+      type: getPropTypeText(symbol, checker, context),
       required: !(symbol.flags & ts.SymbolFlags.Optional),
       description: getPropDescription(symbol),
       default: tags.default ?? EMPTY_DEF,
@@ -129,6 +139,7 @@ function resolveProp(symbol: ts.Symbol, checker: ts.TypeChecker) {
 function resolveProps(
   members: ts.NodeArray<ts.TypeElement>,
   checker: ts.TypeChecker,
+  context: Context,
 ): AutoTypeDefResolvedPropEntry[] {
   return members
     .map((m) => (m.name ? checker.getSymbolAtLocation(m.name) : undefined))
@@ -139,7 +150,7 @@ function resolveProps(
         .getDeclarations()
         ?.every((d) => !d.getSourceFile().fileName.includes("node_modules")),
     )
-    .flatMap((s) => resolveProp(s, checker));
+    .flatMap((s) => resolveProp(s, checker, context));
 }
 
 /** Resolves the extended types of a interface that is extended, `interface T extends S {}` */
@@ -215,7 +226,7 @@ function resolveInterface(
     extendsTypes: ts.isInterfaceDeclaration(decl)
       ? resolveExtends(decl, target.checker, context)
       : [],
-    result: resolveProps(members, target.checker),
+    result: resolveProps(members, target.checker, context),
   };
 }
 
