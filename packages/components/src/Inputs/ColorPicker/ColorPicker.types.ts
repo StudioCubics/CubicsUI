@@ -23,7 +23,7 @@ export interface ColorPickerValue {
   rgb: Vector3DA;
   /** 0 to 1, always 1 when the `alpha` prop is off */
   alpha: number;
-  /** `#RRGGBB` */
+  /** The hex code for the color */
   hex: string;
 }
 
@@ -43,7 +43,18 @@ export interface ColorPickerBaseProps {
   onChange?: (value: ColorPickerValue) => void;
   /** Runs once when the popover closes, with the final value */
   onClose?: (value: ColorPickerValue) => void;
-
+  /**
+   * The slot props for `<ColorPicker/>` {@link ColorPickerSlotProps}
+   * ```
+   *  root <Popover/>
+   *   ├ surface <Card/>
+   *   ├    ├ content <CardContent/>
+   *   ├    ├    ├ hueSlider <ColorPickerHueSlider/>
+   *   ├    ├    ├ svSlider <ColorPickerSvSlider/>
+   *   ├    ├    ├ alphaSlider <ColorPickerAlphaSlider/>
+   *   ├    ├ result <ColorPickerResult/>
+   * ```
+   */
   slotProps?: ColorPickerSlotProps;
 }
 export interface ColorPickerSlotProps {
