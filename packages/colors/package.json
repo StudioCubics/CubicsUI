@@ -21,6 +21,14 @@
   },
   "license": "MIT",
   "type": "module",
+  "files": [
+    "dist"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/StudioCubics/CubicsUI",
+    "directory": "packages/colors"
+  },
   "exports": {
     ".": {
       "import": {

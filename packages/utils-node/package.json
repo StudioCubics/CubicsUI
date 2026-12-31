@@ -1,6 +1,10 @@
 {
   "name": "@cubicsui/utils-node",
-  "private": true,
+  "description": "Package containing utility functions for node js by Studio Cubics",
+  "publishConfig": {
+    "access": "public"
+  },
+  "private": false,
   "version": "0.0.0",
   "keywords": [
     "@cubicsui",
@@ -17,6 +21,14 @@
   },
   "license": "MIT",
   "type": "module",
+  "files": [
+    "dist"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/StudioCubics/CubicsUI",
+    "directory": "packages/utils-node"
+  },
   "exports": {
     ".": {
       "import": {
