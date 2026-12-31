@@ -57,7 +57,6 @@ jobs:
       - name: Setup toolchain
         uses: ./.github/actions/setup
 
-
       # Bumps versions, updates CHANGELOG.md, and opens/updates the version PR.
       - name: Version packages
         uses: changesets/action/version@v2.1.1

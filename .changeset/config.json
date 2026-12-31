@@ -2,7 +2,8 @@
   "$schema": "https://unpkg.com/@changesets/config@4.1.0/schema.json",
   "baseBranch": "main",
   "access": "public",
-  "format": "auto",
+  "_comment":"// TODO convert format to biome once they fix https://github.com/changesets/format/issues/56",
+  "format": false,
   "changelog": [
     "@changesets/changelog-github",
     {
