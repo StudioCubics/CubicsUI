@@ -1,0 +1,38 @@
+.main {
+  animation: spinning 1.6s linear infinite;
+  animation-delay: -1.6s;
+}
+.trailing {
+  animation-delay: -1s;
+  fill-opacity: 0.5;
+}
+@keyframes spinning {
+  12% {
+    x: 13px;
+    y: 1px;
+  }
+  25% {
+    x: 13px;
+    y: 1px;
+  }
+  37% {
+    x: 13px;
+    y: 13px;
+  }
+  50% {
+    x: 13px;
+    y: 13px;
+  }
+  62% {
+    x: 1px;
+    y: 13px;
+  }
+  75% {
+    x: 1px;
+    y: 13px;
+  }
+  87% {
+    x: 1px;
+    y: 1px;
+  }
+}

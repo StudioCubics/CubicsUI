@@ -1,0 +1,43 @@
+.root {
+  --size: var(--gap-2);
+  --br: var(--br-md);
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+}
+.header:not(:empty) {
+  background: var(--color-surface-highest);
+  padding: var(--size);
+  font-family: var(--font-h);
+  font-size: var(--fs-sm);
+  color: var(--color-on-surface);
+}
+.main {
+  position: relative;
+  flex: 1;
+}
+.editor {
+  border-radius: var(--br);
+}
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  z-index: 2;
+  pointer-events: none;
+  padding: var(--size) calc(var(--size) * var(--gr));
+}
+.overlayActions {
+  pointer-events: all;
+  display: flex;
+  width: fit-content;
+  height: fit-content;
+  gap: var(--size);
+  position: sticky;
+  bottom: var(--size);
+  & > * {
+    color: var(--color-on-background-low);
+  }
+}

@@ -20,7 +20,7 @@ function ChipBase<C extends ElementType = "span">(props: ChipProps<C>) {
     slotProps = {},
     ...restProps
   } = props;
-  const Component: ElementType = as || "span";
+  const Component = (as || "span") as "span";
 
   return (
     <Component

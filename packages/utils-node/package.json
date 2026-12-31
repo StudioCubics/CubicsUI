@@ -1,0 +1,62 @@
+{
+  "name": "@cubicsui/utils-node",
+  "description": "Package containing utility functions for node js by Studio Cubics",
+  "publishConfig": {
+    "access": "public"
+  },
+  "private": false,
+  "version": "0.0.0",
+  "keywords": [
+    "@cubicsui",
+    "@studiocubics",
+    "cubics",
+    "studio",
+    "utils",
+    "node"
+  ],
+  "author": {
+    "name": "Studio Cubics",
+    "email": "studiocubics7@gmail.com",
+    "url": "https://studio-cubics.vercel.app"
+  },
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/StudioCubics/CubicsUI",
+    "directory": "packages/utils-node"
+  },
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint": "biome lint",
+    "format": "biome format --write",
+    "check": "biome check --write",
+    "clean": "rimraf dist node_modules"
+  },
+  "dependencies": {
+    "@cubicsui/types": "workspace:^",
+    "@cubicsui/utils": "workspace:^"
+  },
+  "devDependencies": {
+    "@cubicsui/biome": "workspace:^",
+    "@cubicsui/tsconfig": "workspace:^",
+    "@types/node": "^26.6.2",
+    "typescript": "^7.1.2",
+    "tsdown": "^0.23.13"
+  }
+}

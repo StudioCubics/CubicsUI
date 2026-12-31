@@ -1,7 +1,5 @@
 import type {
-  ChangeEvent,
   CSSProperties,
-  FocusEvent,
   MouseEvent,
   ReactElement,
   TouchEvent,
@@ -25,10 +23,10 @@ export interface UseRippleProps {
   disabled?: boolean;
 }
 
-export type UseRippleReturns<C extends HTMLElement> = {
-  createRipple: (
-    event: TouchEvent<C> | MouseEvent<C> | ChangeEvent<C> | FocusEvent<C>,
-  ) => void;
+export type UseRippleReturn<C extends HTMLElement> = {
+  /** Function to trigger the ripple event */
+  createRipple: (event: TouchEvent<C> | MouseEvent<C>) => void;
+  /** The ripple elements to be rendered inside the relative parent container*/
   rippleElements: ReactElement[];
 };
 export interface Ripple {

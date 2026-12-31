@@ -1,0 +1,31 @@
+.root {
+  display: flex;
+  gap: calc(var(--ColorPicker-size) * 2);
+}
+
+.inputs {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: var(--ColorPicker-size);
+}
+
+.inputFragments {
+  display: flex;
+  gap: var(--ColorPicker-size);
+  align-items: center;
+}
+.colorResultWrapper {
+  --swatch: calc(var(--ColorPicker-size) * 9);
+  position: relative;
+  width: var(--swatch);
+  flex-shrink: 0;
+}
+.colorResult {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--ColorPicker-br);
+}

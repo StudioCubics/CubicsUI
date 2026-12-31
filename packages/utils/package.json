@@ -21,6 +21,14 @@
   },
   "license": "MIT",
   "type": "module",
+    "files": [
+    "dist"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/StudioCubics/CubicsUI",
+    "directory": "packages/utils"
+  },
   "exports": {
     ".": {
       "import": {
@@ -44,11 +52,14 @@
     "react": ">= 19",
     "react-dom": ">= 19"
   },
+  "dependencies": {
+    "@cubicsui/types": "workspace:^"
+  },
   "devDependencies": {
     "@cubicsui/biome": "workspace:^",
     "@cubicsui/tsconfig": "workspace:^",
-    "@cubicsui/types": "workspace:^",
     "@types/react": "^19",
-    "tsdown": "^0.21.9"
+    "typescript": "^7.1.2",
+    "tsdown": "^0.23.13"
   }
 }

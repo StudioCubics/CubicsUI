@@ -2,16 +2,11 @@
   --br: var(--br-md);
   --fs: var(--fs-md);
   --ff: var(--font-p);
-  --size: var(--gap);
+  --size: var(--gap-1);
   max-width: 100%;
   max-height: 100%;
   overflow: hidden;
   border-radius: var(--br);
-  padding: -5px;
-}
-.table {
-  /* display: table; */
-  width: 100%;
   border-collapse: separate; /* required for border-spacing / radius */
   border-spacing: var(--border-width);
   /* border-collapse: collapse; */
@@ -21,15 +16,15 @@
 }
 
 /* round each row's ends so every row looks like its own pill/card */
-.table tr:first-child > :first-child {
+.root tr:first-child > :first-child {
   border-top-left-radius: var(--br);
 }
-.table tr:last-child > :first-child {
+.root tr:last-child > :first-child {
   border-bottom-left-radius: var(--br);
 }
-.table tr:first-child > :last-child {
+.root tr:first-child > :last-child {
   border-top-right-radius: var(--br);
 }
-.table tr:last-child > :last-child {
+.root tr:last-child > :last-child {
   border-bottom-right-radius: var(--br);
 }

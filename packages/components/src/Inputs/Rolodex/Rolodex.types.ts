@@ -15,8 +15,8 @@ export interface RolodexProps {
   gap?: number;
   /** A synthetic ChangeEvent can't be built from a wheel or click, so only the value is passed. */
   onChange?: (value: string) => void;
-  /** Any function that needs to be triggered once the selection is done */
-  onClose?: (value: string) => void;
+  /** Any function that needs to be triggered once the selection is done and the popover is closed, contains the id of the last selected item */
+  onClose?: (id: string) => void;
   /** The number of steps needed for a scroll to change the activeItem */
   wheelStep?: number;
   /** Shows nav buttons to step 1 or -1 in the items list */

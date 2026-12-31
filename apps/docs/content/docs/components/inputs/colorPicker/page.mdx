@@ -1,0 +1,65 @@
+---
+title: ColorPicker
+category: Inputs
+id: colorPicker
+packageVersion: 0.0.0
+toc: true
+breadcrumbs: true
+description: >-
+  A popover that allows users to pick colors from a color pallete with hue,
+  saturation-value and optional alpha sliders
+---
+
+{/* 
+-----------------------------IMPORTANT:-----------------------------
+This was automatically generated, dont modify any code here, as this
+will be replaced whenever sync-docs job runs.
+*/}
+
+
+## Usage
+
+A simple color picker component
+
+
+## API
+
+### ColorPickerProps
+Props for the `<ColorPicker/>` component, it is a popover so it accepts all of its props
+```ts
+type ColorPickerProps = Omit<PopoverProps, "onClose"> &
+  ColorPickerBaseProps;
+```
+
+
+### ColorPickerBaseProps
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| **alpha** | boolean | `false` | Colors will have an alpha value along with it and the color picker will have an alpha slider |
+| **defaultColor** | string | `-` | Any css accepted color string, read once on mount. Falls back to red when missing or invalid |
+| **formats** | [`ColorFormat`](/docs/colors/colorFormat#colorformat)[] | `[rgbFormat, hsvFormat, hexFormat]` | Formats the result inputs can show and edit, the first one is the initial format. Only the formats you import end up in the bundle, a Select is shown when there is more than one |
+| **formatOptions** | [`ColorFormatOptions`](/docs/colors/colorFormat#colorformatoptions) | `-` | Rounding, precision, hex casing and clamping options shared by every format |
+| **onChange** | (value: [`ColorPickerValue`](/docs/components/inputs/colorPicker#colorpickervalue)) =\> void | `-` | Runs on every change while picking |
+| **onClose** | (value: [`ColorPickerValue`](/docs/components/inputs/colorPicker#colorpickervalue)) =\> void | `-` | Runs once when the popover closes, with the final value |
+| **slotProps** | [`ColorPickerSlotProps`](/docs/components/inputs/colorPicker#colorpickerslotprops) | `-` | The slot props for `<ColorPicker/>` [ColorPickerSlotProps](/docs/components/inputs/colorPicker#colorpickerslotprops) <CodeBlock disableLineNumbers><code>{` root <Popover/>\n ├ surface <Card/>\n ├ ├ content <CardContent/>\n ├ ├ ├ hueSlider <ColorPickerHueSlider/>\n ├ ├ ├ svSlider <ColorPickerSvSlider/>\n ├ ├ ├ alphaSlider <ColorPickerAlphaSlider/>\n ├ ├ result <ColorPickerResult/>`}</code></CodeBlock> |
+
+
+### ColorPickerSlotProps
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| **surface** | [`CardProps`](/docs/components/display/card#cardprops) | `-` | The main card acting as the surface of the colorpicker |
+| **content** | [`CardContentProps`](/docs/components/display/card#cardcontentprops) | `-` | - |
+| **hueSlider** | Partial\<[`ColorPickerSliderProps`](/docs/components/inputs/colorPicker#colorpickersliderprops)\> | `-` | - |
+| **svSlider** | Partial\<[`ColorPickerSliderProps`](/docs/components/inputs/colorPicker#colorpickersliderprops)\> | `-` | - |
+| **alphaSlider** | Partial\<[`ColorPickerSliderProps`](/docs/components/inputs/colorPicker#colorpickersliderprops)\> | `-` | - |
+| **result** | [`ColorPickerResultProps`](/docs/components/inputs/colorPicker#colorpickerresultprops) | `-` | - |
+
+
+### ColorPickerValue
+The color reported by the picker through `onChange` and `onClose`
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| **rgb** | [`Vector3DA`](/docs/types/geometry#vector3da) | `-` | sRGB, each channel 0 to 1 |
+| **alpha** | number | `-` | 0 to 1, always 1 when the `alpha` prop is off |
+| **hex** | string | `-` | The hex code for the color |
+

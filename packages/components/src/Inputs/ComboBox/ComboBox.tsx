@@ -1,37 +1,28 @@
 "use client";
 
+import { useId } from "@cubicsui/hooks";
 import { cn, mergeRefs } from "@cubicsui/utils";
-import { type ReactElement, useId } from "react";
+import { type ReactElement } from "react";
 import { Card } from "../../Display/Card/Card";
 import { List } from "../../Display/List/List";
 import type { ListItemProps } from "../../Display/List/List.types";
 import { ListItem } from "../../Display/List/ListItem/ListItem";
 import { Popover } from "../../Layout/Popover/Popover";
 import { InputField } from "../InputField/InputField";
-import type { InputFieldProps } from "../InputField/InputField.types";
+import { extractInputFieldSharedProps } from "../InputField/InputField.utils";
 import styles from "./ComboBox.module.css";
 import type { ComboBoxProps } from "./ComboBox.types";
 import { normalizeOptions } from "./ComboBox.utils";
 import { ComboBoxChips } from "./ComboBoxChips";
 import { useComboBox } from "./useComboBox";
 
-// TODO add overriding chips and options react nodes
-export function ComboBox<T, Multiple extends boolean | undefined = false>(
+// TODO add overriding chips and options react nodes also add prop to handle if the items sorting should change or filtered as it currently is.
+// TODO Cleanup this garbage
+export function ComboBox<T, Multiple extends boolean = false>(
   props: ComboBoxProps<T, Multiple>,
 ): ReactElement {
   const {
-    label,
-    error,
-    helperText,
-    size,
-    beforeSurface,
-    afterSurface,
-    startAdornment,
-    endAdornment,
-    fullWidth,
-    disablePadding,
-    disableRipple,
-    rootClass,
+    inputFieldSharedProps,
     slotProps = {},
 
     id,
@@ -49,9 +40,18 @@ export function ComboBox<T, Multiple extends boolean | undefined = false>(
     name,
     chipSeparator,
     ...inputProps
-  } = props;
-  const fallbackId = useId();
-  const inputId = id ?? fallbackId;
+  } = extractInputFieldSharedProps(props);
+
+  const {
+    error,
+    helperText,
+    beforeSurface,
+    startAdornment,
+    size,
+    disablePadding,
+  } = inputFieldSharedProps;
+
+  const inputId = useId(id);
   const descriptionId =
     error || helperText ? `${inputId}-description` : undefined;
   const options = normalizeOptions(_options);
@@ -113,8 +113,10 @@ export function ComboBox<T, Multiple extends boolean | undefined = false>(
         case undefined: {
           key = `item-${String(getOptionKey(o))}`;
           const selectableIndex = selectableOptions.indexOf(o);
+          // strip option-only fields so they don't leak into the <li/> props
+          const { value: _value, label: _label, ...itemRest } = o;
           props = {
-            ...o,
+            ...itemRest,
             type: "item",
             icon: o.icon,
             disabled: o.disabled,
@@ -138,45 +140,35 @@ export function ComboBox<T, Multiple extends boolean | undefined = false>(
       return props;
     },
   );
-  const inputFieldProps: InputFieldProps = {
-    label,
-    error,
-    helperText,
-    size,
-    beforeSurface: (
-      <>
-        {beforeSurface}
-        {multiple && !!selected.length && (
-          <ComboBoxChips
-            name={name}
-            size={size}
-            selected={selected}
-            options={options}
-            getOptionKey={getOptionKey}
-            removeChip={removeChip}
-          />
-        )}
-      </>
-    ),
-    afterSurface,
-    startAdornment: (
-      <>
-        {startAdornment}
-        {!multiple && selectedIcon}
-      </>
-    ),
-    endAdornment,
-    fullWidth,
-    disablePadding,
-    disableRipple,
-    rootClass,
-    slotProps,
 
-    inputId,
-    descriptionId,
-  };
   return (
-    <InputField {...inputFieldProps}>
+    <InputField
+      {...inputFieldSharedProps}
+      inputId={inputId}
+      descriptionId={descriptionId}
+      slotProps={slotProps}
+      beforeSurface={
+        <>
+          {beforeSurface}
+          {multiple && !!selected.length && (
+            <ComboBoxChips
+              name={name}
+              size={size}
+              selected={selected}
+              options={options}
+              getOptionKey={getOptionKey}
+              removeChip={removeChip}
+            />
+          )}
+        </>
+      }
+      startAdornment={
+        <>
+          {startAdornment}
+          {!multiple && selectedIcon}
+        </>
+      }
+    >
       {({ createRipple }) => {
         return (
           <div
@@ -191,7 +183,7 @@ export function ComboBox<T, Multiple extends boolean | undefined = false>(
                 popoverActive && styles.popoverActive,
               )}
               type="button"
-              popoverTarget={`popover-${inputId}`}
+              // popoverTarget={`popover-${inputId}`}
               disabled={disabled}
               onClick={(e) => {
                 createRipple(e);
@@ -219,10 +211,11 @@ export function ComboBox<T, Multiple extends boolean | undefined = false>(
             <Popover
               anchorWidth
               onClose={() => setPopoverActive(false)}
-              id={`popover-${inputId}`}
+              open={popoverActive}
+              anchorEl={inputRef.current}
             >
-              <Card size="sm">
-                <List size="sm">
+              <Card>
+                <List>
                   {filterOptions(optionsToListItem).map((otli) => (
                     <ListItem
                       {...(otli as ListItemProps)}

@@ -17,18 +17,21 @@
   "type": "module",
   "scripts": {
     "build": "tsx --tsconfig ./tsconfig.json ./src/index.ts",
-    "clean": "rimraf node_modules  ../../apps/docs/content/docs"
-  },
-  "dependencies": {
-    "@cubicsui/utils": "workspace:^"
+    "dev": "tsx watch --tsconfig ./tsconfig.json ./src/index.ts --watch",
+    "clean": "rimraf node_modules"
   },
   "devDependencies": {
+    "@cubicsui/components": "workspace:^",
+    "@cubicsui/types": "workspace:^",
     "@cubicsui/tsconfig": "workspace:^",
+    "@cubicsui/utils": "workspace:^",
+    "@cubicsui/utils-node": "workspace:^",
+    "@parcel/watcher": "^2.6.0",
     "@types/node": "^26.6.2",
-    "glob": "^13.0.6",
+    "glob": "^15.0.0",
     "gray-matter": "^4.0.3",
-    "react-docgen-typescript": "^2.4.0",
+    "ts-morph": "^28.0.0",
     "tsx": "^4.23.13",
-    "typescript": "^5"
+    "typescript": "^7.1.2"
   }
 }

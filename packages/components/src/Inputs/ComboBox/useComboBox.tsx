@@ -10,7 +10,7 @@ function getOptionKey<T>(o: ComboBoxOption<T>): T {
     ? (undefined as T)
     : ((o.value ?? o.label) as T);
 }
-export function useComboBox<T, M extends boolean | undefined>(
+export function useComboBox<T, M extends boolean = false>(
   props: Pick<
     ComboBoxProps<T, M>,
     | "value"

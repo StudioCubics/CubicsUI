@@ -6,4 +6,13 @@ export default defineConfig({
   clean: false,
   sourcemap: true,
   dts: true,
+  unbundle: true,
+  neverBundle: [
+    "react/jsx-runtime",
+    "react",
+    "react-dom",
+    "@types/react",
+    "@types/react-dom",
+    /^@cubicsui\//,
+  ],
 });

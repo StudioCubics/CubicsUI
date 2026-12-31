@@ -21,6 +21,14 @@
   },
   "license": "MIT",
   "type": "module",
+  "files": [
+    "dist"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/StudioCubics/CubicsUI",
+    "directory": "packages/hooks"
+  },
   "exports": {
     ".": {
       "import": {
@@ -31,12 +39,14 @@
   },
   "scripts": {
     "build": "tsdown",
+    "dev": "tsdown --watch",
     "lint": "biome lint",
     "format": "biome format --write",
     "check": "biome check --write",
     "clean": "rimraf dist node_modules"
   },
   "dependencies": {
+    "@cubicsui/types": "workspace:^",
     "@cubicsui/utils": "workspace:^"
   },
   "peerDependencies": {
@@ -46,12 +56,10 @@
   "devDependencies": {
     "@cubicsui/biome": "workspace:^",
     "@cubicsui/tsconfig": "workspace:^",
-    "@cubicsui/types": "workspace:^",
     "@types/node": "24.10.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "globals": "^17.4.0",
-    "tsdown": "^0.21.9",
-    "typescript": "^5"
+    "tsdown": "^0.23.13",
+    "typescript": "^7.1.2"
   }
 }

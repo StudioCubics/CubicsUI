@@ -3,12 +3,14 @@ import path from "node:path";
 import { toCamelCase } from "@cubicsui/utils";
 import matter from "gray-matter";
 import { dfName } from "../constants/global.js";
+import {
+  transformKnownJSDocTags,
+  transformKnownMDXTags,
+} from "../transformers/transformers.js";
 import type { Context } from "../types.js";
 import { finaliseMDX } from "./finaliseMDX.js";
 import { getCategoryFromPath } from "./getCategoryFromPath.js";
 import { shortDestFile, shortMdxPath } from "./pathShorteners.js";
-import { transformKnownJSDocTags } from "./transformKnownJSDocTags.js";
-import { transformKnownMDXTags } from "./transformKnownMDXTags.js";
 
 export interface ComponentFrontmatter {
   [key: string]: unknown;
@@ -34,7 +36,14 @@ export function processComponentMdx(mdxPath: string, context: Context): void {
     packageVersion: context.pkgDetails.version,
     ...existingFrontmatter,
   };
-  const destDir = path.join(context.docBaseUrl, toCamelCase(category), id);
+  // When the file sits in a folder of the same name (e.g. KeyboardEvents/KeyboardEvents.mdx),
+  // the component *is* the category, so don't nest it twice
+  const categoryId = toCamelCase(category);
+  const destDir =
+    categoryId === id
+      ? path.join(context.docBaseUrl, categoryId)
+      : path.join(context.docBaseUrl, categoryId, id);
+
   const destFile = path.join(destDir, `${dfName}.mdx`);
 
   fs.mkdirSync(destDir, {

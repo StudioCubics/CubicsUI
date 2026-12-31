@@ -1,0 +1,10 @@
+---
+toc: true
+breadcrumbs: true
+description: "Calculates safe position of an element within viewport relative to an anchor element"
+---
+
+Works like the CSS `position-area` property, the anchor sits in the center cell of a 3x3 grid and the element is placed in the chosen cell, touching the anchor. 
+
+If the preferred side doesn't fit in the viewport, it flips to the opposite side so the element doesn't cover the anchor. It only clamps (and can overlap the anchor) when neither side fits.
+

@@ -10,12 +10,12 @@ import type {
 
 export type ComboBoxProps<
   T,
-  Multiple extends boolean | undefined = false,
-> = Omit<
-  ComponentProps<"input">,
-  "size" | "type" | "value" | "onChange" | "multiple"
-> &
-  InputFieldSharedProps & {
+  Multiple extends boolean = false,
+> = InputFieldSharedProps &
+  Omit<
+    ComponentProps<"input">,
+    "size" | "type" | "value" | "onChange" | "multiple"
+  > & {
     /** Type anything as selection and it will be added to the selection */
     freeSolo?: boolean;
     /** Dont allow more than these many selections */

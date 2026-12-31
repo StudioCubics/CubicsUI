@@ -1,9 +1,20 @@
-// Wrap segments that should be preserved as-is in double curly braces: {{iOS}}
-// Escape a separator to keep it literally: hello\_world, hello\-world
+/**
+ * Matches segments enclosed in double curly braces that should be preserved.
+ */
 const PRESERVED_RE = /\{\{(.+?)\}\}/g;
+
+/**
+ * Matches escaped separators (underscore, hyphen, or whitespace).
+ */
 const ESCAPED_SEP_RE = /\\([_\-\s])/g;
 
-/** Extract preserved segments, replace with placeholders, restore after transform */
+/**
+ * Preserves marked segments and escaped separators while applying a transformation.
+ *
+ * @param str - Input string.
+ * @param transform - Transformation function.
+ * @example withPreserved("hello_{{prsvd}}", (s) => s.toUpperCase()) // "HELLO_prsvd"
+ */
 function withPreserved(str: string, transform: (s: string) => string): string {
   const preserved: string[] = [];
 
@@ -37,6 +48,12 @@ function withPreserved(str: string, transform: (s: string) => string): string {
   return result;
 }
 
+/**
+ * Splits a string into normalized lowercase words.
+ *
+ * @param str - Input string.
+ * @example toWords("helloWorld_example") // ["hello", "world", "example"]
+ */
 function toWords(str: string): string[] {
   return str
     .replace(/([a-z])([A-Z])/g, "$1 $2") // camelCase → camel Case
@@ -47,6 +64,12 @@ function toWords(str: string): string[] {
     .map((w) => w.toLowerCase());
 }
 
+/**
+ * Converts a string to PascalCase.
+ * Supports preserved segments ({{...}}).
+ * @param str - Input string.
+ * @example toCapitalCase("hello_world {{prsvd}}") // "HelloWorld prsvd"
+ */
 export function toCapitalCase(str: string | undefined): string {
   if (!str) return "";
   return withPreserved(str, (s) => {
@@ -55,6 +78,12 @@ export function toCapitalCase(str: string | undefined): string {
   });
 }
 
+/**
+ * Converts a string to camelCase.
+ * Supports preserved segments ({{...}}).
+ * @param str - Input string.
+ * @example toCamelCase("hello_world {{prsvd}}") // "helloWorld prsvd"
+ */
 export function toCamelCase(str: string | undefined): string {
   if (!str) return "";
   return withPreserved(str, (s) => {
@@ -65,21 +94,45 @@ export function toCamelCase(str: string | undefined): string {
   });
 }
 
+/**
+ * Converts a string to kebab-case.
+ * Supports preserved segments ({{...}}) and escaped separators (\_, \-, \ ).
+ * @param str - Input string.
+ * @example toKebabCase("hello\\_world {{prsvd}}") // "hello_world-prsvd"
+ */
 export function toKebabCase(str: string | undefined): string {
   if (!str) return "";
   return withPreserved(str, (s) => toWords(s).join("-"));
 }
 
+/**
+ * Converts a string to snake_case.
+ * Supports preserved segments ({{...}}) and escaped separators (\_, \-, \ ).
+ * @param str - Input string.
+ * @example toSnakeCase("hello\\-world {{prsvd}}") // "hello-world_prsvd"
+ */
 export function toSnakeCase(str: string | undefined): string {
   if (!str) return "";
   return withPreserved(str, (s) => toWords(s).join("_"));
 }
 
+/**
+ * Converts a string to CONSTANT_CASE.
+ * Supports preserved segments ({{...}}) and escaped separators (\_, \-, \ ).
+ * @param str - Input string.
+ * @example toConstantCase("hello\\_world {{prsvd}}") // "HELLO_WORLD_prsvd"
+ */
 export function toConstantCase(str: string | undefined): string {
   if (!str) return "";
   return withPreserved(str, (s) => toWords(s).join("_").toUpperCase());
 }
 
+/**
+ * Capitalizes each word and separates them with spaces.
+ * Supports preserved segments ({{...}}) and escaped separators (\_, \-, \ ).
+ * @param str - Input string.
+ * @example toCapitalised("hello\\-world {{prsvd}}") // "Hello-world prsvd"
+ */
 export function toCapitalised(str: string | undefined): string {
   if (!str) return "";
   return withPreserved(str, (s) => {

@@ -1,7 +1,21 @@
-import type { ComponentProps, ReactNode } from "react";
+import type { ComponentProps, MouseEvent, ReactNode } from "react";
 
+export interface ThemeValue {
+  /** The text label for the theme  */
+  text?: string;
+  /** The icon for the theme  */
+  icon?: ReactNode;
+  /** Runs when clicked */
+  onClick?: (e: MouseEvent) => void;
+}
+/** Resolved theme can only be light or dark never system */
 export type ResolvedTheme = "light" | "dark";
+/** Theme includes system along with light and dark */
 export type Theme = ResolvedTheme | "system";
+/**
+ * Use to create your own theme ui elements
+ */
+export type ThemeObject = Record<Theme, ThemeValue>;
 export interface ThemeContextProps {
   /** Currently selected theme, will contain `"system"` if `enableSystem` is set to true */
   theme: Theme;
@@ -10,7 +24,7 @@ export interface ThemeContextProps {
   /** When `enableSystem` is true it will resolve to either `light` or `dark` */
   resolvedTheme: ResolvedTheme;
   /** This is so that components inside `<ThemeProvider/>` is aware if `enableSystem` is set to true */
-  systemEnabled?: boolean;
+  systemEnabled: boolean;
 }
 export interface ThemeScriptProps {
   /** The data attribute of the container that will be modified

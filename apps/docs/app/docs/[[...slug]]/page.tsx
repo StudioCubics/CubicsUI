@@ -1,4 +1,4 @@
-import { PageLayoutMD } from "@cubicsui/mdx";
+import { PageLayoutMD } from "@cubicsui/mdx/client";
 import type { Route } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -21,9 +21,12 @@ export default async function Page({ params }: PageProps<"/docs/[[...slug]]">) {
 
   return (
     <PageLayoutMD
+      id={`DOCS_MAIN_${slug?.join("-")}`}
       title={frontmatter.title}
       desc={frontmatter.description}
       tree={toc ? scope.toc : undefined}
+      persistScrollPosition
+      collapseHeaderOnScroll
       breadcrumbs={
         breadcrumbs ? (
           <DocsBreadcrumbs breadcrumbs={scope.breadcrumbs} />

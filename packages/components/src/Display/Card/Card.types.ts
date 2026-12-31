@@ -9,10 +9,8 @@ export type CardProps<C extends ElementType = "div"> =
  * These extend the intrinsic element props of whatever element is passed via `as`.
  */
 export interface CardBaseProps {
-  /** Visual style variant.
-   * @default "contained"
-   */
-  variant?: "contained" | "outlined" | "colored";
+  /** Visual style variants of the Card. */
+  variant?: "outlined" | "colored";
 
   /** Expands width to 100%. */
   fullWidth?: boolean;
@@ -50,7 +48,7 @@ export interface CardBaseProps {
   fixedHeight?: string;
 
   /** Center the content inside the card, this will not center inside `<CardContent/>` only when using like `<Card>{content}</Card>` */
-  centered?: boolean;
+  centerContent?: boolean;
 }
 
 interface CardOverflowProps {

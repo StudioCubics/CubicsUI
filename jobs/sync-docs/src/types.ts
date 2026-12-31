@@ -1,4 +1,4 @@
-import type ts from "typescript";
+import type { Project } from "ts-morph";
 
 /** A leaf sidebar entry for a single component's doc page */
 export interface ComponentMetaItem {
@@ -33,6 +33,8 @@ export type ComponentMetaNode = ComponentMetaItem | ComponentMetaCollapsible;
  * and output path configuration used across MDX processing steps.
  */
 export interface Context {
+  /** Scope of the packages being processed (e.g. "@cubicsui") */
+  pkgScope: string;
   /** Package name being processed (e.g. "components") */
   pkg: string;
 
@@ -51,29 +53,15 @@ export interface Context {
    */
   docBasePath: string;
 
-  /** TypeScript program instance used for type resolution */
-  program: ts.Program;
-
-  /** TypeScript type checker used for symbol/type inspection */
-  checker: ts.TypeChecker;
+  // TODO change this when typescript v7 releases js api
+  /**
+   * ts-morph Project for the package, created once and refreshed in place by the watcher.
+   * Use `tsProject.getProgram()` / `tsProject.getTypeChecker()` at the point of use,
+   * since the underlying program is recreated after source file changes.
+   *
+   */
+  tsProject: Project;
 }
-/**
- * Transforms JSDoc tags to what you want
- */
-export type JSDocTagTransformer = (
-  symbolName: string,
-  label: string,
-  context: Context,
-) => string;
-
-/**
- * Transforms MDX tag to what you want
- */
-export type MDXTagTransformer = (
-  attrs: Record<string, string>,
-  mdxPath: string,
-  context: Context,
-) => string;
 
 /**
  * Resolved metadata for a package inside the monorepo.
@@ -100,3 +88,5 @@ export interface PackageDetails {
   /** Absolute path to the package tsconfig.json */
   tsConfigPath: string;
 }
+
+

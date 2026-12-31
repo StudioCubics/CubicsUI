@@ -2,7 +2,26 @@
   "path": "node_modules/cz-cubics",
   "config": {
     "cz-cubics": {
-      "scopes": []
+      "scopes": [
+        "components",
+        "hooks",
+        "icons",
+        "mdx",
+        "types",
+        "colors",
+        "utils",
+        "utils-node",
+        "docs",
+        "playground",
+        "sync-docs",
+        "configs",
+        "turbo",
+        "globals",
+        "biome",
+        "cz",
+        "github",
+        "vercel"
+      ]
     }
   }
 }

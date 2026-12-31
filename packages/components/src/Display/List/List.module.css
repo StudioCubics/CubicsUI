@@ -1,11 +1,12 @@
 .root {
   --color: var(--color-on-surface);
+  --bg: transparent;
   --bg-hover: color-mix(in srgb, var(--color-on-surface) 10%, transparent);
   --bg-active: var(--color-surface-bright);
   --color-active: var(--color-on-background);
   --glider-color: var(--color-primary);
 
-  --size: var(--gap);
+  --size: var(--gap-1);
   --br: var(--br-md);
   --fs: var(--fs-md);
   list-style-type: none;
@@ -24,7 +25,7 @@
   background: none;
   backdrop-filter: none;
   pointer-events: none;
-  z-index: 2;
+  z-index: -1;
   border-radius: var(--br);
   transition:
     inset var(--transition-time) var(--transition-tf),
@@ -32,26 +33,30 @@
     scale var(--transition-time) var(--transition-tf),
     width var(--transition-time) var(--transition-tf);
 }
-/* Sizes */
 
-.root[data-size="xs"] {
-  --size: calc(var(--gap) / 2);
+/* Sizes */
+.root[data-size="xs"],
+.root > li[data-size="xs"] {
+  --size: calc(var(--gap-1) / 2);
   --br: var(--br-xs);
   --fs: var(--fs-xs);
 }
-.root[data-size="sm"] {
-  --size: var(--gap);
+.root[data-size="sm"],
+.root > li[data-size="sm"] {
+  --size: var(--gap-1);
   --br: var(--br-sm);
   --fs: var(--fs-sm);
 }
 
-.root[data-size="lg"] {
+.root[data-size="lg"],
+.root > li[data-size="lg"] {
   --size: var(--gap-2);
   --br: var(--br-lg);
   --fs: var(--fs-lg);
 }
 
-.root[data-size="xl"] {
+.root[data-size="xl"],
+.root > li[data-size="xl"] {
   --size: var(--gap-3);
   --br: var(--br-xl);
   --fs: var(--fs-xl);
@@ -59,42 +64,42 @@
 /* Colors */
 .root[data-color="primary"] {
   --color: var(--color-primary);
-  --bg-hover: var(--color-primary-container);
+  --bg-hover: var(--color-primary-alpha);
   --bg-active: var(--color-primary-container);
   --color-active: var(--color-on-primary-container);
   --glider-color: var(--color-primary);
 }
 .root[data-color="secondary"] {
   --color: var(--color-secondary);
-  --bg-hover: var(--color-secondary-container);
+  --bg-hover: var(--color-secondary-alpha);
   --bg-active: var(--color-secondary-container);
   --color-active: var(--color-on-secondary-container);
   --glider-color: var(--color-secondary);
 }
 .root[data-color="tertiary"] {
   --color: var(--color-tertiary);
-  --bg-hover: var(--color-tertiary-container);
+  --bg-hover: var(--color-tertiary-alpha);
   --bg-active: var(--color-tertiary-container);
   --color-active: var(--color-on-tertiary-container);
   --glider-color: var(--color-tertiary);
 }
 .root[data-color="error"] {
   --color: var(--color-error);
-  --bg-hover: var(--color-error-container);
+  --bg-hover: var(--color-error-alpha);
   --bg-active: var(--color-error-container);
   --color-active: var(--color-on-error-container);
   --glider-color: var(--color-error);
 }
 .root[data-color="warn"] {
   --color: var(--color-warn);
-  --bg-hover: var(--color-warn-container);
+  --bg-hover: var(--color-warn-alpha);
   --bg-active: var(--color-warn-container);
   --color-active: var(--color-on-warn-container);
   --glider-color: var(--color-warn);
 }
 .root[data-color="success"] {
   --color: var(--color-success);
-  --bg-hover: var(--color-success-container);
+  --bg-hover: var(--color-success-alpha);
   --bg-active: var(--color-success-container);
   --color-active: var(--color-on-success-container);
   --glider-color: var(--color-success);

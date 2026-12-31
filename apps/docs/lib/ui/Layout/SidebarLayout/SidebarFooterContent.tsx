@@ -3,7 +3,6 @@
 import {
   Button,
   Card,
-  GlassCard,
   List,
   ListItem,
   Popover,
@@ -14,7 +13,7 @@ import {
   useSidebarLayout,
 } from "@cubicsui/components";
 import { useMounted } from "@cubicsui/hooks";
-import { PointerLightIcon, SettingsIcon } from "@cubicsui/icons";
+import { ContrastIcon, PointerLightIcon, SettingsIcon } from "@cubicsui/icons";
 
 export function SidebarFooterContent() {
   const { mounted } = useMounted();
@@ -49,13 +48,13 @@ export function SidebarFooterContent() {
         transformOrigin="center left"
       >
         <Card
-          as={GlassCard}
           className="column"
           fixedWidth="min(250px, 80dvw)"
           style={{ margin: "var(--gap-5)" }}
         >
           <List>
             <ListItem
+              icon={<ContrastIcon />}
               actions={
                 <Switch
                   checked={contrast}
@@ -82,7 +81,7 @@ export function SidebarFooterContent() {
 
       {sidebarOpen && (
         <span style={{ textAlign: "center", fontSize: "var(--fs-xs)" }}>
-          © {new Date().getFullYear()} CubicsUI
+          ©CubicsUI {new Date().getFullYear()}
         </span>
       )}
     </>

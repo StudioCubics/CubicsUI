@@ -2,12 +2,17 @@ import type { PolymorphicComponentType } from "@cubicsui/types";
 import { cn } from "@cubicsui/utils";
 import type { ElementType } from "react";
 import { PageHeader } from "../../Typography/PageHeader/PageHeader";
+import { ContentFlow } from "../ContentFlow/ContentFlow";
+import { PageBody } from "../PageBody/PageBody";
 import styles from "./PageLayout.module.css";
 import type { PageLayoutBaseProps, PageLayoutProps } from "./PageLayout.types";
 
-function PageLayoutBase(props: PageLayoutProps) {
+function PageLayoutBase<C extends ElementType = "div">(
+  props: PageLayoutProps<C>,
+) {
   const {
     as,
+    id,
     titleAs = "h1",
     title,
     desc,
@@ -18,44 +23,56 @@ function PageLayoutBase(props: PageLayoutProps) {
     className,
     size,
     disableContentFlow,
-    disableBodyContentFlow,
     disableHeaderContentFlow,
+    disableBodyContentFlow,
+    disableFooterContentFlow,
     disableBodyPadding,
+    disableBodyWrapper,
     beforeHeader,
     afterHeader,
+    persistScrollPosition,
+    collapseHeaderOnScroll,
     slotProps = {},
     ...rest
-  } = props;
+  } = props as PageLayoutProps<"div">;
   const Component = (as || "div") as ElementType;
   const renderHeader = beforeHeader || afterHeader || title || desc || actions;
+  const isHeaderCF = !disableContentFlow && !disableHeaderContentFlow;
+  const isBodyCF = !disableContentFlow && !disableBodyContentFlow;
+  const isFooterCF = !disableContentFlow && !disableFooterContentFlow;
+
   return (
     <Component
-      {...slotProps.root}
-      className={cn(styles.root, slotProps.root?.className)}
+      {...rest}
+      id={id}
+      className={cn(
+        styles.root,
+        collapseHeaderOnScroll && styles.collapseHeaderOnScroll,
+        className,
+      )}
       data-size={size}
     >
       {renderHeader && (
-        <div
-          {...slotProps.header}
+        <ContentFlow
+          {...slotProps?.headerWrapper}
           className={cn(
-            slotProps.header?.className,
-            styles.header,
-            !disableContentFlow &&
-              !disableHeaderContentFlow &&
-              styles.contentFlow,
+            slotProps.headerWrapper?.className,
+            styles.headerWrapper,
           )}
+          disableDefaultStyles={!isHeaderCF}
+          size={size}
         >
           {beforeHeader}
           <PageHeader
-            {...rest}
+            {...slotProps.header}
             as={titleAs}
             title={title}
             desc={desc}
             actions={actions}
-            className={cn(className, "breakout")}
+            className={cn(slotProps.header?.className, "breakout")}
           />
           {afterHeader}
-        </div>
+        </ContentFlow>
       )}
       {titleBar && (
         <div
@@ -65,19 +82,32 @@ function PageLayoutBase(props: PageLayoutProps) {
           {titleBar}
         </div>
       )}
-
-      <div
-        {...slotProps.body}
-        className={cn(
-          slotProps.body?.className,
-          styles.body,
-          !disableBodyPadding && styles.padBodyBlock,
-          !disableContentFlow && !disableBodyContentFlow && styles.contentFlow,
-        )}
-      >
-        {children}
-      </div>
-      {footer}
+      {disableBodyWrapper ? (
+        children
+      ) : (
+        <PageBody
+          {...slotProps.body}
+          id={`PageLayout-PageBody-${id}`}
+          className={cn(slotProps.body?.className)}
+          size={size}
+          disableDefaultStyles={!isBodyCF}
+          disablePadding={disableBodyPadding}
+          scrollTimeline={collapseHeaderOnScroll}
+          persistScrollPosition={persistScrollPosition}
+        >
+          {children}
+        </PageBody>
+      )}
+      {footer && (
+        <ContentFlow
+          {...slotProps?.footer}
+          className={cn(slotProps.footer?.className, styles.footer)}
+          disableDefaultStyles={!isFooterCF}
+          size={size}
+        >
+          {footer}
+        </ContentFlow>
+      )}
     </Component>
   );
 }

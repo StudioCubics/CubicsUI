@@ -1,20 +1,19 @@
-import type { MouseEvent, ReactNode } from "react";
+import type { RequireKeys } from "@cubicsui/types";
 import type { CardProps } from "../../Display/Card/Card.types";
 import type {
   ListItemTypeItemProps,
   ListProps,
 } from "../../Display/List/List.types";
 import type { PopoverProps } from "../../Layout/Popover/Popover.types";
-import type { Theme } from "../../Providers/ThemeProvider/ThemeProvider.types";
+import type {
+  Theme,
+  ThemeObject,
+  ThemeValue,
+} from "../../Providers/ThemeProvider/ThemeProvider.types";
 import type { ButtonProps } from "../Button/Button.types";
 
-export interface ThemeObjectValue {
-  text?: string;
-  icon?: ReactNode;
-  onClick?: (e: MouseEvent) => void;
-}
-
-export type ThemeObject = Record<Theme, ThemeObjectValue>;
+/** Resolved entry: text is always defined, icon always renderable. */
+export type RequiredThemeValue = RequireKeys<ThemeValue, "text" | "icon">;
 
 export interface ThemeToggleProps {
   /** Variant of the ThemeToggle
@@ -31,13 +30,13 @@ export interface ThemeToggleProps {
    * `onClick` handlers you provide via `themeObject`, so it can be
    * used standalone without wrapping in a `<ThemeProvider/>`. */
   currentTheme?: Theme;
-  /** Will skip light when system preference is light and same for dark.
+  /** When the theme is `"system"`, display the resolved theme (light or dark)
+   * instead of "System Mode", and skip the cycle step that would match the
+   * current resolved theme (e.g. system resolving to light goes straight to dark).
    * Only applies when `<ThemeToggle/>` is inside `<ThemeProvider/>` mode.
-   * @default false
-   */
+   * @default false */
   resolveSystem?: boolean;
 
-  // TODO add List and ListItem props and make ThemeToggleSlotProps
   slotProps?: {
     button?: ButtonProps;
     popover?: PopoverProps;

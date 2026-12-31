@@ -5,6 +5,7 @@ import {
   CardFooter,
   CardHeader,
   type CardProps,
+  PageLayout,
   PasswordInput,
   TextInput,
 } from "@cubicsui/components";
@@ -45,10 +46,11 @@ function CardSample(props: CardProps) {
 
 export default function Page() {
   return (
-    <main className="main">
-      <h1>
-        <code>{"<Card/>"}</code>
-      </h1>
+    <PageLayout
+      persistScrollPosition
+      id={"Card"}
+      title={<code>{"<Card/>"}</code>}
+    >
       <h2>Composed example</h2>
       <section>
         <div className="column image_bg">
@@ -58,10 +60,8 @@ export default function Page() {
       <h2>Variants</h2>
       <section>
         <div className="column">
-          <h3>
-            contained {"("}Default{")"}
-          </h3>
-          <CardSample variant="contained" fixedWidth="min(100%, 300px)" />
+          <h3>Default</h3>
+          <CardSample fixedWidth="min(100%, 300px)" />
         </div>
         <div className="column">
           <h3>outlined</h3>
@@ -223,8 +223,8 @@ export default function Page() {
       </h2>
       <section>
         <div className="column">
-          <h3>contained</h3>
-          <Card variant="contained" removeBg fixedWidth="220px">
+          <h3>default</h3>
+          <Card removeBg fixedWidth="220px">
             Solid surface no bg, no border.
           </Card>
         </div>
@@ -251,8 +251,13 @@ export default function Page() {
       <h2>Layout props</h2>
       <section>
         <div className="column">
-          <h3>centered</h3>
-          <Card disablePadding centered fixedWidth="70px" fixedHeight="70px">
+          <h3>centerContent</h3>
+          <Card
+            disablePadding
+            centerContent
+            fixedWidth="70px"
+            fixedHeight="70px"
+          >
             <CubicsUIFavicon />
             Henlo
           </Card>
@@ -270,6 +275,22 @@ export default function Page() {
         <div className="column" style={{ height: "160px" }}>
           <h3>fullHeight (parent height: 160px)</h3>
           <Card fullHeight>Stretches to fill a sized parent.</Card>
+        </div>
+        <div className="column" style={{ width: "100%" }}>
+          <h3>fixedWidth</h3>
+          <Card fixedWidth="30vw">Has a fixed width of 30vw</Card>
+        </div>
+        <div className="column" style={{ height: "160px" }}>
+          <h3>fixedHeight (parent height: 160px)</h3>
+          <Card fixedHeight="20vh">
+            <CardHeader title={"Has a fixed width of 20vh"} />
+            <CardContent>
+              Lorem ipsum dolor sit amet consectetur adipisicing elit. Corrupti
+              odio expedita cupiditate ipsum debitis tempora neque rerum
+              accusantium eligendi totam ratione quibusdam, dolorem
+              necessitatibus sit soluta eius consequuntur vero nihil!
+            </CardContent>
+          </Card>
         </div>
         <div className="column">
           <h3>disablePadding</h3>
@@ -495,6 +516,6 @@ export default function Page() {
           </Card>
         </div>
       </section>
-    </main>
+    </PageLayout>
   );
 }

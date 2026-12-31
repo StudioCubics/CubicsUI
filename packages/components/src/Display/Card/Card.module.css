@@ -8,8 +8,9 @@
   border-radius: var(--br);
   color: var(--color, var(--color-on-background));
   font-size: var(--fs-md);
+  backdrop-filter: blur(var(--blur-light));
 }
-.root.centered {
+.root.centereContent {
   justify-content: center;
   align-items: center;
 }
@@ -23,7 +24,7 @@
   width: 100dvw;
   height: 100dvh;
 }
-.surface {
+.surface:where(:not(:empty)) {
   padding: var(--size);
   background: var(--bg);
   position: relative;
@@ -41,7 +42,7 @@
   padding: 0;
 }
 .variant_outlined {
-  outline: var(--border-width) solid
+  border: var(--border-width) solid
     color-mix(in srgb, currentColor 30%, transparent);
 }
 .variant_colored {
@@ -61,7 +62,7 @@
 }
 /* Sizes */
 .root[data-size="xs"] {
-  --size: var(--gap);
+  --size: var(--gap-1);
   --br: var(--br-sm);
 }
 .root[data-size="sm"] {

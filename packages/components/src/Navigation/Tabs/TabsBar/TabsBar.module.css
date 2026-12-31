@@ -6,7 +6,7 @@
   --color-active: var(--color-on-background);
   --glider-color: var(--color-primary);
 
-  --size: var(--gap);
+  --size: var(--gap-1);
   --br: var(--br-md);
   --fs: var(--fs-md);
 
@@ -14,13 +14,14 @@
   display: flex;
   margin-inline: auto;
   max-width: 100%;
+  flex-shrink: 0;
   border-radius: var(--br);
   backdrop-filter: blur(var(--blur-light));
   isolation: isolate;
   gap: var(--size);
   position: relative;
   padding: var(--size) calc(1.618 * var(--size));
-  background: color-mix(in srgb, var(--bar-bg) 20%, transparent);
+  background: color-mix(in srgb, var(--bar-bg) 40%, transparent);
 }
 .removeBg {
   background: none;
@@ -82,17 +83,17 @@
 }
 
 .root[data-size="xs"] {
-  --size: calc(var(--gap) / 2);
+  --size: calc(var(--gap-1) / 2);
   --fs: var(--fs-xs);
   --br: var(--br-sm);
 }
 .root[data-size="sm"] {
-  --size: calc(var(--gap) / 1.5);
+  --size: calc(var(--gap-1) / 1.5);
   --fs: var(--fs-sm);
   --br: var(--br-sm);
 }
 .root[data-size="lg"] {
-  --size: calc(var(--gap) * 1.5);
+  --size: calc(var(--gap-1) * 1.5);
   --fs: var(--fs-lg);
   --br: var(--br-lg);
 }

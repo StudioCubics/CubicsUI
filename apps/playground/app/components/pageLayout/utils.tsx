@@ -1,5 +1,6 @@
 import { Button, PageLayout, type PageLayoutProps } from "@cubicsui/components";
 import { CubicsUIFavicon } from "@cubicsui/icons";
+import type { DistributiveOmit } from "@cubicsui/types";
 import { Fragment } from "react/jsx-runtime";
 
 export const lorem = `Lorem ipsum dolor sit amet consectetur, adipisicing elit. Placeat,
@@ -7,7 +8,9 @@ deserunt facere cumque error ducimus eum repellat aspernatur saepe rerum
 nam. Cupiditate, possimus. Adipisci architecto repellendus veniam
 eligendi. Porro, deserunt!`;
 
-export function SamplePageLayout(props: Omit<PageLayoutProps, "children">) {
+export function SamplePageLayout(
+  props: DistributiveOmit<PageLayoutProps, "children">,
+) {
   return (
     <PageLayout
       title={
@@ -51,10 +54,8 @@ export function SamplePageLayout(props: Omit<PageLayoutProps, "children">) {
       }
       {...props}
     >
-      <p>{lorem}</p>
-      <p>{lorem + lorem}</p>
-      <hr />
-      <p>{lorem}</p>
+      {" "}
+      <h2 id="SomeTitle">Some title</h2>
       <p className={"breakout secondary_bg"}>
         With <code>className="breakout"</code>
         <br />
@@ -65,8 +66,31 @@ export function SamplePageLayout(props: Omit<PageLayoutProps, "children">) {
         <br />
         {lorem}
       </p>
-
+      <p>{lorem}</p>
+      <h2>Some other title</h2>
+      <p>{lorem + lorem}</p>
+      <hr />
+      <h2>Some other other title</h2>
+      <h3>Some other other title 1</h3>
+      <p>{lorem}</p>
+      <h3>Some other other title 2</h3>
+      <p>{lorem}</p>
+      <div>
+        <h2>Inside title</h2>
+        <p>{lorem}</p>
+      </div>
+      <p className={"breakout secondary_bg"}>
+        With <code>className="breakout"</code>
+        <br />
+        {lorem}
+      </p>
+      <p className={"pageWidth primary_bg"}>
+        With <code>className="pageWidth"</code>
+        <br />
+        {lorem}
+      </p>
       <div className="column">
+        <h3>Inside title 2</h3>
         <p>
           A row with vertical <code>{"<hr/>"}</code>
         </p>

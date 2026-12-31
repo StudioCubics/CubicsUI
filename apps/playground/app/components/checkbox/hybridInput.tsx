@@ -39,7 +39,7 @@ export function HybridInput() {
         <Checkbox
           label="The checked status of the checkbox is shown below"
           checked={value}
-          onChange={(e, v) => setValue(v)}
+          onChange={(_, v) => setValue(v)}
         />
         <p>
           Result : <b>{JSON.stringify(value)}</b>

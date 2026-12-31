@@ -9,6 +9,9 @@ export * from "./Checkbox/CheckboxProvider";
 export * from "./CloseButton/CloseButton";
 export * from "./CloseButton/CloseButton.types";
 
+export * from "./ColorPicker/ColorPicker";
+export * from "./ColorPicker/ColorPicker.types";
+
 export * from "./ComboBox/ComboBox";
 export * from "./ComboBox/ComboBox.types";
 
@@ -21,8 +24,14 @@ export * from "./PasswordInput/PasswordInput";
 export * from "./PasswordInput/PasswordInput.types";
 export * from "./PasswordInput/PasswordStrengthMeter/PasswordStrengthMeter";
 
+export * from "./Pressable/Pressable";
+export * from "./Pressable/Pressable.types";
+
 export * from "./Rolodex/Rolodex";
 export * from "./Rolodex/Rolodex.types";
+
+export * from "./SearchCenter/SearchCenter";
+export * from "./SearchCenter/SearchCenter.types";
 
 export * from "./Select/Select";
 export * from "./Select/Select.types";

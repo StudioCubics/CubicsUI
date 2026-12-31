@@ -2,6 +2,7 @@ import type {
   UseDisclosureGroupProps,
   UseDisclosureGroupReturn,
 } from "@cubicsui/hooks";
+import type { DefaultHref, PolymorphicComponentProps } from "@cubicsui/types";
 import type {
   ComponentProps,
   CSSProperties,
@@ -11,18 +12,21 @@ import type {
 } from "react";
 import type { GlassCardProps } from "../GlassCard/GlassCard";
 
+export type ListElementType = "ul" | "ol";
+
 export interface ListScriptProps extends ComponentProps<"script"> {
+  /** The key used to store the collapsed state of the listitems */
   storageKey: string;
 }
 
-export type ListDefaultHrefType = ComponentProps<"a">["href"];
-
-export type ListSharedProps = {
+type ListSharedProps = {
   /** The component to use for the href passed, something like the NextJS Link can be passed
    * @default "a"
    */
   LinkComponent?: ElementType;
+  /** The color theme of the list items */
   color?: "primary" | "secondary" | "tertiary" | "error" | "warn" | "success";
+  /** The spacing and font size of the list items */
   size?: "xs" | "sm" | "md" | "lg" | "xl";
 };
 
@@ -36,121 +40,105 @@ export type ListContextSharedProps = ListSharedProps & {
 export type ListContextProps = ListContextSharedProps &
   UseDisclosureGroupReturn;
 
-export interface ListUnorderedProps extends ComponentProps<"ul"> {
-  ordered?: false;
+export interface ListBaseProps extends Omit<
+  UseDisclosureGroupProps,
+  "fallbackCollapsed" | "save-only"
+> {
+  /** If ordered is set to true list uses ol instead of ul */
+  ordered?: boolean;
+  /** The list items or any ReactNode */
+  children: ReactNode;
+  id?: string;
+  renderGlider?: boolean;
+  persist?: boolean;
+  GliderComponent?: ElementType;
+  nonce?: string;
+  scriptProps?: ComponentProps<"script">;
+  slotProps?: {
+    glider?: GlassCardProps;
+  };
 }
-export interface ListOrderedProps extends ComponentProps<"ol"> {
-  ordered: true;
-}
-export type ListProps = ListContextSharedProps &
-  Omit<UseDisclosureGroupProps, "fallbackCollapsed" | "save-only"> & {
-    children: ReactNode;
-    /** Unique id for this list, used as the localStorage key for collapsed state
-     * Providing an id enables persisting unless `persist` is set to false.
-     * If omitted, one is generated with React's useId()
-     */
-    id?: string;
-    /** Toggles rendering of indicator not yet implemented */
-    renderGlider?: boolean;
-    /** Persist collapsed state to localStorage.
-     * Defaults to true when an `id` is provided, false otherwise.
-     * Setting `persist` without an `id` falls back to a useId() key, which is
-     * not stable across client-side navigations, so pass an `id` as well.
-     */
-    persist?: boolean;
-    /** Component to use for the glider not yet implemented */
-    GliderComponent?: ElementType;
-    /** Pass nonce to save yourself from CORS issues */
-    nonce?: string;
-    /** Props of the script tag */
-    scriptProps?: ComponentProps<"script">;
-    slotProps?: {
-      glider?: GlassCardProps;
-    };
-  } & (ListOrderedProps | ListUnorderedProps);
+export type ListProps<C extends ListElementType = "ul"> =
+  PolymorphicComponentProps<C, ListContextSharedProps & ListBaseProps>;
 
 // ListItemProps --------------------------------
 
 export type ListItemTypeSeparatorProps = ComponentProps<"hr"> & {
   type: "separator";
 };
-export type ListItemTypeHeaderProps = ComponentProps<"hr"> & {
+export type ListItemTypeHeaderProps = ComponentProps<"span"> & {
   type: "header";
   children?: ReactNode;
+  /** Wether to render a line as separator or not */
   renderLine?: boolean;
 };
-export type ListItemTypeItemProps<
-  H extends ListDefaultHrefType = string,
-  C extends ElementType = "div",
-> = ListSharedProps &
-  ComponentProps<C> & {
-    type?: "item";
-    /** Classname of the surface of the input */
-    className?: string;
-    /**Icon at the start of the list item */
-    icon?: ReactNode;
-    /** Actions at the end of the list item for type collapsible the action is the drop down button */
-    actions?: ReactNode;
-    /** If the list item should be styled to look disabled */
-    disabled?: boolean;
-    /** If the list item should be styled to look selected */
-    selected?: boolean;
-    /** An href can be passed and along with the LinkComponent prop a list item can be made to work like a link */
-    href?: H;
-    /** Renders only the icon in a square, useful for sidebar shortened */
-    onlyIcon?: boolean;
-    children: ReactNode;
-    onClick?: (e: MouseEvent) => void;
-    slotProps?: {
-      root?: ComponentProps<"li">;
-      icon?: ComponentProps<"span">;
-      content?: ComponentProps<"span">;
-      action?: ComponentProps<"span">;
+export type ListItemTypeItemProps<H extends DefaultHref = DefaultHref> =
+  ListSharedProps &
+    ComponentProps<"li"> & {
+      type?: "item";
+      /**Icon at the start of the list item */
+      icon?: ReactNode;
+      /** Actions at the end of the list item for type collapsible the action is the drop down button */
+      actions?: ReactNode;
+      /** If the list item should be styled to look disabled */
+      disabled?: boolean;
+      /** If the list item should be styled to look selected */
+      selected?: boolean;
+      /** An href can be passed and along with the LinkComponent prop a list item can be made to work like a link */
+      href?: H;
+      /** Renders only the icon in a square, useful for sidebar shortened */
+      onlyIcon?: boolean;
+      /** The `onClick` for the root is `onRootClick` as this wont be used as much as `onClick` and that is the actual clickable element */
+      onRootClick?: ComponentProps<"li">["onClick"];
+      /** The `onClick` is actually put into surface as that is meant to be the main clickable element, to access root's `onClick` use `onRootClick` */
+      onClick?: (
+        e: MouseEvent<HTMLAnchorElement> | MouseEvent<HTMLDivElement>,
+      ) => void;
+      /** The node in this renders before the surface */
+      beforeSurface?: ReactNode;
+      /** The node in this renders after the surface */
+      afterSurface?: ReactNode;
+      /** Slots available to ListItemTypeItem */
+      slotProps?: {
+        /** The polymorphic component which can be a `<div/>` or `<a/>` */
+        surface?: ComponentProps<"a"> | ComponentProps<"div">;
+        /** The `<span/>` containing the icon of the <ListItem/> */
+        icon?: ComponentProps<"span">;
+        /** The `<span/>` containing the content of the <ListItem/> */
+        content?: ComponentProps<"span">;
+        /** The `<span/>` containing the dropdownToggle */
+        action?: ComponentProps<"span">;
+      };
+    };
+export type ListItemTypeCollapsibleProps<H extends DefaultHref = DefaultHref> =
+  Omit<ListItemTypeItemProps<H>, "action" | "type" | "slotProps"> & {
+    type: "collapsible";
+    /** A unique id in the whole list; used as the Set entry the parent List
+     * persists to localStorage, and as the DOM id the expanded script targets */
+    id: string;
+    /** If the sublist should be expanded initially or not */
+    defaultCollapsed?: boolean;
+    /** When the sublist is expanded this will fire */
+    onCollapsed?: () => void;
+    /** Custom drop down icon */
+    dropdownIcon?: ReactNode;
+    /** The sublist will be ordered `<ol/>` or unordered `<ul/>` */
+    ordered?: boolean;
+    /** the nested listitems */
+    nodes?: ListItemProps<H>[];
+    /** Type of list to be used for the sublist */
+    listType?: CSSProperties["listStyleType"];
+    /** Slots available to ListItemTypeCollapsible */
+    slotProps?: ListItemTypeItemProps["slotProps"] & {
+      /** The dropdown toggle button */
+      dropdownToggle?: ComponentProps<"button">;
+      /** The list rendering the nodes its an `<ol/>` because `<ol/>` has more attributes than `<ul/>` */
+      sublist?: ComponentProps<"ol">;
     };
   };
-export type ListItemTypeCollapsibleProps<
-  H extends ListDefaultHrefType = string,
-  C extends ElementType = "div",
-> = Omit<ListItemTypeItemProps<H, C>, "action" | "type" | "slotProps"> & {
-  type: "collapsible";
-  /** A unique id in the whole list; used as the Set entry the parent List
-   * persists to localStorage, and as the DOM id the expanded script targets */
-  id: string;
-  /** If the sublist should be expanded initially or not */
-  defaultCollapsed?: boolean;
-  /** When the sublist is expanded this will fire */
-  onCollapsed?: () => void;
-  /** Custom drop down icon */
-  dropdownIcon?: ReactNode;
-  /** The sublist will be ordered `<ol/>` or unordered `<ul/>` */
-  ordered?: boolean;
-  /** the nested listitems */
-  nodes?: ListItemProps<H>[];
-  /** Type of list to be used for the sublist */
-  listType?: CSSProperties["listStyleType"];
-
-  slotProps?: {
-    /** The li element of the ListItem */
-    root?: ComponentProps<"li">;
-    /** The span containing the icon of the ListItem */
-    icon?: ComponentProps<"span">;
-    /** The span containing the content of the ListItem */
-    content?: ComponentProps<"span">;
-    /** The span containing the dropdownToggle */
-    action?: ComponentProps<"span">;
-    /** The dropdown toggle button */
-    dropdownToggle?: ComponentProps<"button">;
-    /** The list rendering the nodes its an `<ol/>` because `<ol/>` has more attributes than `<ul/>` */
-    sublist?: ComponentProps<"ol">;
-  };
-};
-export type ListItemProps<
-  // This is for passing Route from next js to get autocomplete while building the ListItems
-  H extends ListDefaultHrefType = string,
-  // This is the default element type to be used for autocomplete
-  C extends ElementType = "div",
-> =
+/** @template H - This is for making the href types so pathnames can be autocompleted if the types are passed. */
+export type ListItemProps<H extends DefaultHref = DefaultHref> =
+  | ListItemTypeItemProps<H>
+  | ListItemTypeCollapsibleProps<H>
   | ListItemTypeSeparatorProps
-  | ListItemTypeHeaderProps
-  | ListItemTypeItemProps<H, C>
-  | ListItemTypeCollapsibleProps<H, C>;
+  | ListItemTypeHeaderProps;

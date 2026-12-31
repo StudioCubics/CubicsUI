@@ -1,0 +1,138 @@
+---
+toc: true
+breadcrumbs: true
+description: "A Box component with spacing properties as props"
+---
+
+> [!WARNING]
+> Use `Box` for simple, one-off layouts only. Every style prop is applied through the `style` attribute, so each instance adds inline styles to the DOM. Avoid it inside `.map()` or other repeated elements; use a CSS class for those instead.
+>
+> ```tsx
+> const items = ["foo", "bar", ...];
+> {items.map((item) => (
+>   <Box key={item} m={4} p={2}>
+>     {item}
+>   </Box>
+> ))}
+> ``` 
+> turns to 
+> ```html 
+> <div style="margin: var(--gap-4); padding: var(--gap-2)">foo</div>
+> <div style="margin: var(--gap-4); padding: var(--gap-2)">bar</div>
+> <div style="margin: var(--gap-4); padding: var(--gap-2)">...</div>
+> ```
+
+## Usage
+
+Props are applied as inline styles. 
+
+<auto-sandcube src="./examples/usage" title="Usage"/>
+
+## Tokens
+
+Some props accept a token name instead of a CSS value. The name is converted to the matching CSS variable. Any other value passes through as written.
+
+| Props                              | Token names                                          | Output                      |
+| ---- | ---- | ---- |
+| `color`, `background` / `bg`       | Any key of `ColorTokens`, e.g. `primaryContainer`    | `var(--color-primary-container)` |
+| `borderRadius` / `br` and corners  | `xs`, `sm`, `md`, `lg`, `xl`, `pill`                 | `var(--br-md)`              |
+| `fontSize` / `fs`                  | Static (`xs` to `xl9`) and responsive (`body`, `h1`, `hero`, ...) | `var(--fs-h1)` |
+| `fontFamily` / `ff`                | `h`, `p`, `c`                                        | `var(--font-h)`             |
+
+> [!NOTE]
+> Numbers that match a declared gap step become `var(--gap-n)` for spacing props like margin padding and gap and their aliases, any other number becomes `px`. 
+
+
+## Shorthands
+
+Every property has a full name and an alias. The full name wins if both are set.
+
+```tsx
+{/* Full name takes priority over the alias: padding is used */}
+<Box bg={"secondary"} padding={4} p={8}>
+  Content
+</Box>
+```
+
+
+## Negative values
+
+Negative numbers that match a gap step are negated.
+
+<auto-sandcube src="./examples/negativeValues" title="Negative Values"/>
+
+
+## Gap
+
+Use `gap`, `gx` and `gy` when the box is a flex or grid container.
+
+<auto-sandcube src="./examples/gap" title="Gap"/>
+
+
+## Color and background
+
+`color` sets the text color and `background` (alias `bg`) sets the background. Both accept a color token name or any CSS value.
+
+A token is only mapped when it is the whole value. `bg="surface"` becomes `var(--color-surface)`, but `bg="surface url(...)"` is passed through unchanged.
+
+<auto-sandcube src="./examples/colors" title="Color and background"/>
+
+## Border radius
+
+`borderRadius` (alias `br`) sets all corners. `borderRadiusTopLeft` (`brtl`), `borderRadiusTopRight` (`brtr`), `borderRadiusBottomRight` (`brbr`) and `borderRadiusBottomLeft` (`brbl`) set a single corner.
+
+- A token name becomes `var(--br-name)`.
+- A number becomes `px`. Radius values do not use gap steps.
+- Strings are split per value, so tokens, numbers and CSS values can be mixed: `br="md 0"`, `br="md / 50%"`.
+
+<auto-sandcube src="./examples/borderRadius" title="Border radius"/>
+
+## Size
+
+`width` (`w`), `minWidth` (`minw`), `maxWidth` (`maxw`), `height` (`h`), `minHeight` (`minh`) and `maxHeight` (`maxh`).
+
+- A number becomes `px`.
+- Strings pass through: `50%`, `auto`, `fit-content`, `calc(...)`.
+- `full` represents `100%`.
+
+<auto-sandcube src="./examples/size" title="Size"/>
+
+## Font
+
+`fontSize` (`fs`), `fontFamily` (`ff`) and `fontWeight` (`fw`).
+
+- **fontSize** : a token name becomes `var(--fs-name)`, a number becomes `px`, other values pass through (`1.25rem`, `large`, `clamp(...)`).
+- **fontFamily** : `h`, `p` and `c` become `var(--font-name)`. Other values pass through (`"Inter, sans-serif"`).
+- **fontWeight** : no tokens. Keywords (`bold`) and numbers (`600`) are applied as written.
+
+<auto-sandcube src="./examples/font" title="Font"/>
+
+## Polymorphic
+
+Use `as` to change the rendered element. Element props are typed accordingly.
+
+```tsx
+<Box as="section" p={4}>
+  Content
+</Box>
+
+<Box as="a" href="/home" px={2}>
+  Home
+</Box>
+```
+
+## Overriding styles
+
+`style` is applied last, so it overrides the spacing props.
+
+```tsx
+{/* padding is 24px */}
+<Box p={4} style={{ padding: 24 }}>
+  Content
+</Box>
+```
+
+## API
+
+<auto-type-def path="./Box.types.ts" name="BoxProps"/>
+<auto-type-def path="./Box.types.ts" name="BoxBaseProps"/>

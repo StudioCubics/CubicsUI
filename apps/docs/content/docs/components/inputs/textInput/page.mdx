@@ -1,0 +1,222 @@
+---
+title: TextInput
+category: Inputs
+id: textInput
+packageVersion: 0.0.0
+toc: true
+breadcrumbs: true
+description: 'A text input that accepts text, email, search, tel, url types'
+---
+
+{/* 
+-----------------------------IMPORTANT:-----------------------------
+This was automatically generated, dont modify any code here, as this
+will be replaced whenever sync-docs job runs.
+*/}
+
+
+> [!NOTE]
+> This component is built on top of [`<InputField/>`](/docs/components/inputs/inputField), so it inherits styles and props from `<InputField/>`
+> See [Inherited by consumer](/docs/components/inputs/inputField#inherited-by-consumer) in [`<InputField/>`](/docs/components/inputs/inputField)
+
+## Usage
+
+A simple text input for users to input their first name and last name
+<Sandcube title="Usage">
+  <SandcubeFile path="/App.tsx">
+    ```tsx
+      import { Flex, TextInput } from "@cubicsui/components";
+
+      export default function App() {
+        return (
+          <Flex gap={2} p={3}>
+            <TextInput label={"First Name"} name={"firstName"} fullWidth />
+            <TextInput label={"Last Name"} name={"lastName"} fullWidth />
+          </Flex>
+        );
+      }
+
+    ```
+  </SandcubeFile>
+</Sandcube>
+
+## Label
+
+Labels need to passed through the `label` prop,The string passed to `label` will always be the width of the `inputSurface`
+<Sandcube title="Label">
+  <SandcubeFile path="/App.tsx">
+    ```tsx
+      import { Flex, TextInput } from "@cubicsui/components";
+
+      export default function App() {
+        return (
+          <Flex column gap={2} p={3}>
+            <TextInput label="This is a really long label, a really really long label" />
+            <hr />
+            <TextInput placeholder="This is a really long label, how long you say? Really long." />
+          </Flex>
+        );
+      }
+
+    ```
+  </SandcubeFile>
+</Sandcube>
+
+## Required
+
+A `*` is rendered in the beginning if the `required` prop is set to true
+<Sandcube title="Required">
+  <SandcubeFile path="/App.tsx">
+    ```tsx
+      import { Flex, TextInput } from "@cubicsui/components";
+
+      export default function App() {
+        return (
+          <Flex column gap={2} p={3}>
+            <TextInput label="This textinput is required" required />
+            <hr />
+            <TextInput label="This is not required" />
+          </Flex>
+        );
+      }
+
+    ```
+  </SandcubeFile>
+</Sandcube>
+
+## Sizes
+
+The default size of the `<TextInput/>` and anything using `<InputField/>` is always `"md"`
+<Sandcube title="Sizes">
+  <SandcubeFile path="/App.tsx">
+    ```tsx
+      import { Flex, TextInput, type TextInputProps } from "@cubicsui/components";
+
+      const sizes: TextInputProps["size"][] = ["xs", "sm", "md", "lg", "xl"];
+
+      export default function App() {
+        return (
+          <Flex column gap={2} p={3}>
+            {sizes.map((s) => (
+              <TextInput
+                label={`${s}${s == "md" ? "(Default)" : ""}`}
+                key={s}
+                size={s}
+              />
+            ))}
+          </Flex>
+        );
+      }
+
+    ```
+  </SandcubeFile>
+</Sandcube>
+
+## Helper Text
+### Normal
+
+`helperText` prop can be used to pass a single line or a list of instructions to the `<TextInput/>`
+<Sandcube title="Helper Text">
+  <SandcubeFile path="/App.tsx">
+    ```tsx
+      import { Flex, TextInput } from "@cubicsui/components";
+
+      export default function App() {
+        return (
+          <Flex column gap={2} p={3}>
+            <TextInput
+              label="Enter address"
+              helperText="Make sure to use the format [city, state, country]"
+            />
+            <hr />
+            <TextInput
+              label="TextInput with multiple helper texts"
+              helperText={["Make sure to use the format", "city, state, country"]}
+            />
+          </Flex>
+        );
+      }
+
+    ```
+  </SandcubeFile>
+</Sandcube>
+
+### Error
+
+Passing a value to `error` will automatically style the `<TextInput/>` to show errored state and replace any `helperText` passed to it previously.
+<Sandcube title="Error">
+  <SandcubeFile path="/App.tsx">
+    ```tsx
+      import { Flex, TextInput } from "@cubicsui/components";
+
+      export default function App() {
+        return (
+          <Flex column gap={2} p={3}>
+            <TextInput
+              label="Errored TextInput"
+              error="Something is wrong with what you input"
+            />
+            <hr />
+            <TextInput
+              label="Errored TextInput with multiple errors"
+              error={[
+                "Should not contain any numbers or symbols",
+                "Should be longer than 8 characters",
+              ]}
+            />
+          </Flex>
+        );
+      }
+
+    ```
+  </SandcubeFile>
+</Sandcube>
+
+## Disabled
+
+Use the `disabled` prop to disable a `<TextInput/>`
+<Sandcube title="Disabled">
+  <SandcubeFile path="/App.tsx">
+    ```tsx
+      import { Flex, TextInput } from "@cubicsui/components";
+
+      export default function App() {
+        return (
+          <Flex column gap={2} p={3}>
+            <TextInput label="Disabled TextInput" disabled />
+            <hr />
+            <TextInput
+              label="Disabled TextInput with default value"
+              defaultValue={"This is disabled"}
+              disabled
+            />
+          </Flex>
+        );
+      }
+
+    ```
+  </SandcubeFile>
+</Sandcube>
+
+
+
+## API
+
+### TextInputProps
+*extends*
+ - **[`InputFieldSharedProps`](/docs/components/inputs/inputField#inputfieldsharedprops)**
+ - **Omit\<ComponentProps\<"input"\>, "size" \| "type"\>**
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| **type** | "text" \| "email" \| "search" \| "tel" \| "url" | `-` | Only text type inputs are allowed here |
+| **htmlSize** | ComponentProps\<"input"\>["size"] | `-` | size attribute of the html `<input size=""/>` element |
+| **slotProps** | [`TextInputSlotProps`](/docs/components/inputs/textInput#textinputslotprops) | `-` | The slot props for the `<TextInput/>` [TextInputSlotProps](/docs/components/inputs/textInput#textinputslotprops) <CodeBlock disableLineNumbers><code>{` root <div/>\n ├ label <label/>\n ├ {beforeSurface}\n ├ inputSurface <div/>\n ├ ├ startAdornment <span/>\n ├ ├ ├ {startAdornment}\n ├ ├ input <input/>\n ├ ├ endAdornment <span/>\n ├ ├ ├ {endAdornment}\n ├ ├ {ripple}\n ├ {afterSurface}\n ├ helperText <TextOrString/>`}</code></CodeBlock> |
+
+
+### TextInputSlotProps
+```ts
+type TextInputSlotProps = InputFieldSlotProps;
+```
+
+

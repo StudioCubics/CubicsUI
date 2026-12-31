@@ -1,3 +1,4 @@
+/** biome-ignore-all lint/suspicious/noArrayIndexKey: dajklfskf */
 "use client";
 
 import { Button, Card, PasswordInput, TextInput } from "@cubicsui/components";
@@ -31,7 +32,7 @@ export function StrengthMeter() {
             <Button
               key={s}
               size="sm"
-              variant={score == s ? "contained" : "outlined"}
+              variant={score === s ? "contained" : "outlined"}
               onClick={() => setScore(s)}
             >
               {s}
@@ -63,7 +64,7 @@ export function StrengthMeter() {
               <Button
                 key={k}
                 size="sm"
-                variant={selected == k ? "contained" : "outlined"}
+                variant={selected === k ? "contained" : "outlined"}
                 onClick={() => setSelected(k)}
               >
                 {k}

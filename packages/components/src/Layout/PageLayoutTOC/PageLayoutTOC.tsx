@@ -4,8 +4,11 @@ import { useId } from "@cubicsui/hooks";
 import { FormIcon } from "@cubicsui/icons";
 import { cn, mergeRefs } from "@cubicsui/utils";
 import { type ReactElement, useRef, useState } from "react";
+import { RefractiveGlass } from "../../Display/RefractiveGlass/RefractiveGlass";
 import { Button } from "../../Inputs/Button/Button";
 import { TableOfContents } from "../../Navigation/TableOfContents/TableOfContents";
+import { Fab } from "../Fab/Fab";
+import { PageBody } from "../PageBody/PageBody";
 import { PageLayout } from "../PageLayout/PageLayout";
 import { Sidebar } from "../SidebarLayout/Sidebar/Sidebar";
 import { SidebarBody } from "../SidebarLayout/SidebarBody/SidebarBody";
@@ -20,47 +23,28 @@ export function PageLayoutTOC(props: PageLayoutTOCProps): ReactElement {
     tree = [],
     id: _id,
     children,
-    actions,
     size = "md",
     disableViewportContentFlow,
-    disableBodyContentFlow = true,
-    disableBodyPadding = true,
+    persistScrollPosition,
     LinkComponent,
     slotProps = {},
     ...rest
   } = props;
   const id = useId(_id);
-  const scrollContainerRef = useRef<HTMLDivElement>(null);
   const [sidebarOpen, setSidebarOpen] = useState(true);
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
+
   return (
     <PageLayout
       {...rest}
-      actions={
-        <>
-          {actions}
-          {!!tree.length && (
-            <Button
-              onClick={() => {
-                setSidebarOpen((o) => {
-                  console.log(o, "sidebarOpen");
-
-                  return !o;
-                });
-              }}
-              icon
-            >
-              <FormIcon />
-            </Button>
-          )}
-        </>
-      }
-      disableBodyContentFlow={disableBodyContentFlow}
-      disableBodyPadding={disableBodyPadding}
+      id={`PageLayoutTOC-${id}`}
+      disableBodyWrapper
       size={size}
     >
       <SidebarLayout
         {...slotProps.sidebarLayout}
-        id={`SidebarLayoutTOC-${id}`}
+        id={`PageLayoutTOC-SidebarLayout-${id}`}
+        className={cn(slotProps.sidebarLayout?.className, styles.sidebarLayout)}
         side="right"
         closesTo="full"
         size={size}
@@ -69,11 +53,16 @@ export function PageLayoutTOC(props: PageLayoutTOCProps): ReactElement {
       >
         <SidebarViewport
           {...slotProps.sidebarViewport}
+          as={PageBody}
+          id={`PageLayoutTOC-SidebarViewport-${id}`}
+          size={size}
+          persistScrollPosition={persistScrollPosition}
+          disableDefaultStyles={disableViewportContentFlow}
+          scrollTimeline={rest.collapseHeaderOnScroll}
           removeBg
           className={cn(
             slotProps.sidebarViewport?.className,
             styles.sidebarViewport,
-            !disableViewportContentFlow && styles.contentFlow,
           )}
           ref={mergeRefs(slotProps.sidebarViewport?.ref, scrollContainerRef)}
         >
@@ -93,6 +82,22 @@ export function PageLayoutTOC(props: PageLayoutTOCProps): ReactElement {
           </Sidebar>
         )}
       </SidebarLayout>
+      {!!tree.length && (
+        <Fab
+          containerId={`PageLayoutTOC-SidebarLayout-${id}`}
+          position="top right"
+        >
+          <RefractiveGlass
+            as={Button}
+            onClick={() => {
+              setSidebarOpen((o) => !o);
+            }}
+            icon
+          >
+            <FormIcon />
+          </RefractiveGlass>
+        </Fab>
+      )}
     </PageLayout>
   );
 }

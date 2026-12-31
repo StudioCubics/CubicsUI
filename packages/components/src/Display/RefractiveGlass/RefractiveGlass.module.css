@@ -1,0 +1,135 @@
+.root {
+  --tint: var(
+    --color,
+    var(--color-primary)
+  ); /* base color for all light/reflection effects */
+
+  /* Updated every frame by JS (pointer tracking) */
+  --mouse-x: -9999px; /* pointer position, card-local (offscreen until first move) */
+  --mouse-y: -9999px;
+  --near-light: 1; /* 1 → 0.2 strength of near/pointer light as pointer moves away */
+  --far-light: 0.8; /* strength of far bounce, fades out faster with distance */
+  --sheen-scale: 1; /* 1 → 0.3 radius scale of the interior sheen with distance */
+
+  /* Derived: intensity multipliers shared by every gradient below */
+  --ri-near: calc(var(--reflection-intensity) * var(--near-light));
+  --ri-far: calc(var(--reflection-intensity) * var(--far-light));
+
+  position: relative;
+  isolation: isolate; /* keeps the pseudo-element z-indexes inside the card */
+  border-radius: var(--br);
+  user-select: none;
+  touch-action: none;
+  overflow: hidden;
+  backdrop-filter: blur(var(--frost-blur));
+  -webkit-backdrop-filter: blur(var(--frost-blur));
+
+  /* Subtle interior light scatter (near + far), then the base tint as the bottom layer */
+  background:
+    radial-gradient(
+      var(--sheen-near-r) circle at var(--near-x) var(--near-y),
+      color-mix(
+        in srgb,
+        var(--tint) min(100%, calc(30% * var(--ri-near))),
+        transparent
+      ),
+      transparent 70%
+    ),
+    radial-gradient(
+      var(--sheen-far-r) circle at var(--far-x) var(--far-y),
+      color-mix(
+        in srgb,
+        var(--tint) min(100%, calc(20% * var(--ri-far))),
+        transparent
+      ),
+      transparent 70%
+    ),
+    color-mix(in srgb, var(--tint) 3%, transparent);
+
+  /* External depth only */
+  box-shadow: 0 var(--gap-5) var(--blur-gradient) var(--color-shadow);
+  /* Border ring: pointer hotspot + near edge (capped by distance) + far bounce (fades faster) */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    padding: clamp(1.5px, calc(var(--bevel-width) * 0.14), 5px);
+    background:
+      radial-gradient(
+        calc(var(--bevel-width) * 30) circle at var(--mouse-x) var(--mouse-y),
+        color-mix(
+          in srgb,
+          var(--tint) min(100%, calc(70% * var(--ri-near))),
+          transparent
+        ),
+        transparent 40%
+      ),
+      radial-gradient(
+        calc(var(--bevel-width) * 9) circle at var(--near-x) var(--near-y),
+        color-mix(
+          in srgb,
+          var(--tint) min(100%, calc(40% * var(--ri-near))),
+          transparent
+        ),
+        transparent 80%
+      ),
+      radial-gradient(
+        calc(var(--bevel-width) * 7.5) circle at var(--far-x) var(--far-y),
+        color-mix(
+          in srgb,
+          var(--tint) min(100%, calc(35% * var(--ri-far))),
+          transparent
+        ),
+        transparent 80%
+      );
+    /* Mask out the content box so only the padding ring is visible */
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+
+  /* Directional internal bevel shadows, painted below the content */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    box-shadow:
+      /* sharp highlight on the side facing the pointer */
+      inset calc(var(--nx) * 2px) calc(var(--ny) * 2px) 3px
+      color-mix(
+        in srgb,
+        var(--tint) min(100%, calc(75% * var(--reflection-intensity))),
+        transparent
+      ),
+      /* softer shadow on the opposite side */ inset calc(var(--nx) * -2px)
+      calc(var(--ny) * -2px) 5px
+      color-mix(
+        in srgb,
+        var(--tint) min(100%, calc(35% * var(--reflection-intensity))),
+        transparent
+      ),
+      /* even glow around the whole bevel */ inset 0 0
+      calc(var(--bevel-width) * 0.9)
+      color-mix(
+        in srgb,
+        var(--tint) min(100%, calc(14% * var(--reflection-intensity))),
+        transparent
+      );
+  }
+}
+
+.svgFilterDefs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}

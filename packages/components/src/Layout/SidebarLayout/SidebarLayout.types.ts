@@ -1,4 +1,6 @@
-import type { ComponentProps, ReactNode } from "react";
+import type { PersistScrollPositionWithId } from "@cubicsui/hooks";
+import type { PolymorphicComponentProps } from "@cubicsui/types";
+import type { ComponentProps, ElementType, ReactNode } from "react";
 
 export interface SidebarLayoutSharedProps {
   /** If it should be closed by default
@@ -31,18 +33,17 @@ export interface SidebarLayoutContextProps extends SidebarLayoutSharedProps {
   sidebarOpen: boolean;
   toggleSidebar: () => void;
 }
-export interface SidebarLayoutProps extends SidebarLayoutSharedProps {
+export interface SidebarLayoutBaseProps extends SidebarLayoutSharedProps {
   children: ReactNode;
+  /** Pass nonce to save yourself from CORS issues */
+  nonce?: string;
   slotProps?: {
     /** Props of the script tag */
     script?: ComponentProps<"script">;
-    /** Props of the root container */
-    root?: ComponentProps<"div">;
   };
-
-  /** Pass nonce to save yourself from CORS issues */
-  nonce?: string;
 }
+export type SidebarLayoutProps<C extends ElementType = "div"> =
+  PolymorphicComponentProps<C, SidebarLayoutBaseProps>;
 
 export interface SidebarScriptProps extends ComponentProps<"script"> {
   storageKey: string;
@@ -54,12 +55,6 @@ export interface SidebarScriptProps extends ComponentProps<"script"> {
   containerId?: string;
 }
 
-export interface SidebarOverflowProps {
-  /** Enables effect for persisting scroll position in localStorage cause chromium cant remember the scroll position of the viewport
-   * @default false
-   */
-  persistScrollPosition?: boolean;
-}
 export interface SidebarBgProps {
   /** Removes the background surface */
   removeBg?: boolean;
@@ -76,8 +71,7 @@ export type SidebarProps = ComponentProps<"aside"> & {
 } & SidebarBgProps;
 
 export interface SidebarHeaderProps
-  extends Omit<ComponentProps<"div">, "title"> {
-  children?: ReactNode;
+  extends Omit<ComponentProps<"div">, "title" | "children"> {
   /** Brand logo or title of the sidebar */
   title?: ReactNode;
   /** Custom sidebar toggle */
@@ -86,7 +80,9 @@ export interface SidebarHeaderProps
 
 export type SidebarBodyProps = ComponentProps<"div"> &
   SidebarShowProps &
-  SidebarOverflowProps;
-export type SidebarViewportProps = ComponentProps<"div"> &
-  SidebarOverflowProps &
+  PersistScrollPositionWithId;
+
+export type SidebarViewportBaseProps = PersistScrollPositionWithId &
   SidebarBgProps;
+export type SidebarViewportProps<C extends ElementType = "div"> =
+  PolymorphicComponentProps<C, SidebarViewportBaseProps>;

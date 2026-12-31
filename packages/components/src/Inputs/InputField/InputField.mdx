@@ -1,0 +1,34 @@
+---
+toc: true
+breadcrumbs: true
+description: "A Input base for all sorts of input"
+---
+
+> [!NOTE]
+> This component is not supposed to be used by itself, it's supposed to be used only to make other input fields
+
+## Breakdown
+
+The `<InputField/>` component consists of slots that can be used to compose a new input field. See [`InputFieldSlotProps`](#inputfieldslotprops) to know about what each of the slot does.
+<auto-sandcube src="./examples/breakdown" title="Breakdown" height="600px" />
+
+## Inherited by consumer
+
+Use the `fullWidth` prop to make the width of the component span the whole container.
+
+When using a `<Button/>` or anything that has its own padding in the `startAdornment` or `endAdornment`, use the `disablePadding` prop to remove the padding inside the inputSurface.
+
+> [!NOTE]
+> In this example [`<TextInput/>`](/docs/components/inputs/textInput) which is built using the `<InputField/>` is used to show the inherited props usage.
+
+<auto-sandcube src="./examples/inherited" title="Inherited"/>
+
+
+
+## API
+
+<auto-type-def path="./InputField.types.ts" name="InputFieldSharedProps" />
+<auto-type-def path="./InputField.types.ts" name="InputFieldChildren" />
+<auto-type-def path="./InputField.types.ts" name="InputFieldOwnProps" />
+<auto-type-def path="./InputField.types.ts" name="InputFieldProps" />
+<auto-type-def path="./InputField.types.ts" name="InputFieldSlotProps" />

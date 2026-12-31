@@ -1,12 +1,12 @@
-.transitionRoot:has(:checked) {
-  & .transitionBox {
-    animation-play-state: running;
-  }
-}
 .transitionBox {
   position: absolute;
   animation: slide var(--transition-tf) infinite;
   animation-play-state: paused;
+}
+.transitionRoot:has(:checked) {
+  & .transitionBox {
+    animation-play-state: running;
+  }
 }
 .transition {
   animation-duration: var(--transition-time);

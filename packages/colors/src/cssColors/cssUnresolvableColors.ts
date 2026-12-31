@@ -1,0 +1,23 @@
+/** Valid colors that depend on the context, they can't be converted so they stay as is */
+export const CSS_UNRESOLVABLE_COLORS: Set<string> = new Set([
+  "currentcolor",
+  "canvas",
+  "canvastext",
+  "linktext",
+  "visitedtext",
+  "activetext",
+  "buttonface",
+  "buttontext",
+  "buttonborder",
+  "field",
+  "fieldtext",
+  "highlight",
+  "highlighttext",
+  "selecteditem",
+  "selecteditemtext",
+  "mark",
+  "marktext",
+  "graytext",
+  "accentcolor",
+  "accentcolortext",
+]);

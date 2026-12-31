@@ -15,21 +15,22 @@
     "@cubicsui/components": "workspace:^",
     "@cubicsui/hooks": "workspace:^",
     "@cubicsui/icons": "workspace:^",
-    "@cubicsui/utils": "workspace:^",
     "@cubicsui/mdx": "workspace:^",
-    "next": "16.3.5",
-    "react": "19.2.8",
-    "react-dom": "19.2.8"
+    "@cubicsui/utils": "workspace:^",
+    "@huggingface/transformers": "^4.3.2",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@cubicsui/types": "workspace:^",
-    "@cubicsui/tsconfig": "workspace:^",
     "@cubicsui/biome": "workspace:^",
     "@cubicsui/sync-docs": "workspace:^",
+    "@cubicsui/tsconfig": "workspace:^",
+    "@cubicsui/types": "workspace:^",
     "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
     "babel-plugin-react-compiler": "1.0.0",
-    "typescript": "^5"
+    "typescript": "^7"
   }
 }

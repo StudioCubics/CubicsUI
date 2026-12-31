@@ -33,9 +33,9 @@ export const apiRes = {
     payload,
   }),
   /**
-   * "You are not authenticated to access this resource."
+   * "You are not authorised to access this resource."
    */
-  unauthorised: "You are not authenticated to access this resource.",
+  unauthorised: "You are not authorised to access this resource.",
   /**
    * "You do not have the necessary permissions to access this resource."
    */

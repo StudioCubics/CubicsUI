@@ -5,21 +5,22 @@ import { cn } from "@cubicsui/utils";
 import { Children, type ElementType, isValidElement } from "react";
 import styles from "./Card.module.css";
 import type { CardBaseProps, CardProps } from "./Card.types";
+import { CardFooter } from "./CardFooter/CardFooter";
 
 // CardBase.tsx
 function CardBase<C extends ElementType = "div">(props: CardProps<C>) {
   const {
     as,
     className,
-    variant = "contained",
-    size = "md",
-    fullWidth = false,
-    fullHeight = false,
-    fullScreen = false,
-    square = false,
-    removeBg = false,
-    disablePadding = false,
-    centered = false,
+    variant,
+    size,
+    fullWidth,
+    fullHeight,
+    fullScreen,
+    square,
+    removeBg,
+    disablePadding,
+    centerContent,
     fixedWidth,
     fixedHeight,
     elevation,
@@ -28,7 +29,7 @@ function CardBase<C extends ElementType = "div">(props: CardProps<C>) {
     children,
     ...restProps
   } = props;
-  const Component: ElementType = as || "div";
+  const Component = (as || "div") as "div";
 
   // Split out the footer so it can render outside the opaque surface,
   // letting its backdrop-filter see through to whatever is behind the card.
@@ -36,7 +37,9 @@ function CardBase<C extends ElementType = "div">(props: CardProps<C>) {
   const footer = childArray.find(
     (child) =>
       isValidElement(child) &&
-      (child.props as { "data-slot"?: string })["data-slot"] === "card_footer",
+      (child.type === CardFooter ||
+        (child.props as { "data-slot"?: string })["data-slot"] ===
+          "card_footer"),
   );
   const rest = childArray.filter((child) => child !== footer);
 
@@ -49,7 +52,7 @@ function CardBase<C extends ElementType = "div">(props: CardProps<C>) {
       fullScreen && styles.fullScreen,
       variant && styles[`variant_${variant}`],
       removeBg && styles.removeBg,
-      centered && styles.centered,
+      centerContent && styles.centered,
     ),
     "data-color": color,
     "data-size": size,

@@ -30,6 +30,7 @@ export function useList(): ListContextProps {
 export function List(props: ListProps): ReactElement {
   const {
     id,
+    as,
     ref,
     children,
     className,
@@ -62,6 +63,7 @@ export function List(props: ListProps): ReactElement {
   const { gliderRef, rootRef } = useActiveNodeGlider({
     observeAttributes: LIST_OBSERVED_ATTRIBUTES,
     resolveActiveNode: resolveCollapsedAncestor,
+    offset: 2,
   });
   // Default to decimal list if ordered is true
   const listType = (_listType ?? ordered) ? "decimal" : undefined;
@@ -72,7 +74,7 @@ export function List(props: ListProps): ReactElement {
       className={cn(styles.glider, slotProps.glider?.className)}
     />
   ) : null;
-  const Component: "ul" | "ol" = ordered ? "ol" : "ul";
+  const Component: "ul" | "ol" = as || ordered ? "ol" : "ul";
 
   return (
     <ListContext.Provider

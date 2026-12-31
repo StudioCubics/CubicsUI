@@ -103,6 +103,7 @@ function renderWord(word: string, cellSize: number, startX = 0) {
         if (bit === "1") {
           rects.push(
             <rect
+              // biome-ignore lint/suspicious/noArrayIndexKey: fskljklfkfs
               key={`${offsetX}-${rowIndex}-${colIndex}`}
               x={offsetX + colIndex * cellSize}
               y={rowIndex * cellSize}

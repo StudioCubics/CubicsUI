@@ -1,9 +1,8 @@
 ---
 toc: true
 breadcrumbs: true
-description: "A flexible button with multiple variants."
+description: "A flexible button with multiple variants, colors and sizes."
 ---
-
 
 ## Variants
 
@@ -13,15 +12,57 @@ Buttons come with multiple variants, `contained` should be used when the user sh
 ## Colors
 
 There are multiple colors for you to chose from the main default color should be used wherever possible, for brand based theming the `primary`, `secondary` and `tertiary` colors can be used. The other color that will be used in a lot of cases is the `error` color, this can be used to potray danger or a higher level of seriousness and caution, to also allow the other states there is `success` and `warn`, which are present for design systems that have different colors associated with different states.
-<auto-sandcube src="./examples/colors" title="Button Colors" />
+<auto-sandcube src="./examples/colors" title="Button Colors" height="400px" />
 
+## Sizes
+
+The button comes in five sizes: `xs`, `sm`, `md`, `lg` and `xl`. The size scales the font size, border radius and padding together, so the button always stays proportional. `md` is the default and should be used in most cases.
+
+<auto-sandcube src="./examples/sizes" title="Button Sizes" height="400px" />
+
+## Icons
+
+Use `startIcon` and `endIcon` to render an icon before or after the label. Each icon is wrapped in a span which can be customized through `slotProps.startIcon` and `slotProps.endIcon`.
+You can also set the `icon` prop to render a square icon only button. Make sure to pass a square icon, otherwise the button's size will be affected. Since there is no visible label, always provide an `aria-label` for accessibility.
+<auto-sandcube src="./examples/icons" title="Button Icons" />
+
+
+
+## Alignment
+
+By default the content is centered. Use the `align` prop to justify it to the `left` or `right`. This is mostly useful together with `fullWidth`, where the button is wider than its content.
+<auto-sandcube src="./examples/align" title="Button Alignment" />
+
+{/*
+## Full Width
+
+Use `fullWidth` to expand the button to 100% of its container's width, useful in forms, cards and mobile layouts.
+<auto-sandcube src="./examples/full-width" title="Full Width Button" />
+
+## Disabled
+
+Use `disabled` to prevent interaction. The button gets reduced opacity and a `not-allowed` cursor, and hover styles are not applied. The `disabled` prop is also what lets a polymorphic button, like a Next.js `<Link/>`, look disabled even though the native attribute doesn't apply to it.
+<auto-sandcube src="./examples/disabled" title="Disabled Button" />
+
+## Polymorphic
+
+By default the button renders a `<button>`. Use the `as` prop to render any other element or component, like an anchor or a router link, while keeping all the button styles and behavior.
+<auto-sandcube src="./examples/polymorphic" title="Polymorphic Button" />
+
+## Ripple
+
+Every button has a ripple effect on click. It can be configured through `slotProps.ripple`, see the `useRipple` hook for the available options.
+<auto-sandcube src="./examples/ripple" title="Button Ripple" /> */}
+
+## Accessibility
+
+- Renders a native `<button>` by default, which gives keyboard focus and `Enter`/`Space` activation for free.
+- When using `as` to render a non-button element, make sure it keeps the right semantics (e.g. use `as="a"` with an `href` for navigation, not for actions).
+- Icon only buttons must have an `aria-label`.
+- In high contrast mode (`data-contrast="true"`), the `outlined` variant uses the full text color for its border.
 
 ## API
 
-### Props
-
-<auto-type-table path="./Button.types.ts" name="ButtonBaseProps" />
-
-### SlotProps
-
-<auto-type-table path="./Button.types.ts" name="ButtonSlotProps" />
+<auto-type-def path="./Button.types.ts" name="ButtonProps" />
+<auto-type-def path="./Button.types.ts" name="ButtonBaseProps" />
+<auto-type-def path="./Button.types.ts" name="ButtonSlotProps" />

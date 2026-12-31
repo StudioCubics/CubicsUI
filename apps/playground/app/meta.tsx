@@ -32,12 +32,14 @@ export const componentsMeta: ListItemProps<Route>[] = [
       { children: "Card", href: "/components/card" },
       { children: "Chip", href: "/components/chip" },
       { children: "GlassCard", href: "/components/glassCard" },
+      { children: "Kbd", href: "/components/kbd" },
       {
         children: "LabeledValue",
         href: "/components/labeledValue",
       },
       { children: "List", href: "/components/list" },
-      { children: "Tooltip", disabled: true, icon: "🚧" },
+      { children: "RefractiveGlass", href: "/components/refractiveGlass" },
+      { children: "Tooltip", href: "/components/tooltip" },
     ],
   },
   // Inputs
@@ -51,6 +53,16 @@ export const componentsMeta: ListItemProps<Route>[] = [
       { children: "CloseButton", href: "/components/closeButton" },
       { children: "ComboBox", href: "/components/comboBox" },
       {
+        children: "ColorInput",
+        icon: "🚧",
+        disabled: true,
+      },
+      {
+        children: "ColorPicker",
+        icon: "🚧",
+        href: "/components/colorPicker",
+      },
+      {
         children: "CopyButton",
         disabled: true,
         icon: "🚧",
@@ -61,7 +73,9 @@ export const componentsMeta: ListItemProps<Route>[] = [
         icon: "🚧",
       },
       { children: "PasswordInput", href: "/components/passwordInput" },
+      { children: "Pressable", href: "/components/pressable" },
       { children: "Rolodex", href: "/components/rolodex", icon: "🚧" },
+      { children: "SearchCenter", href: "/components/searchCenter" },
       { children: "Select", href: "/components/select" },
       { children: "Switch", href: "/components/switch" },
       { children: "TextAreaInput", href: "/components/textAreaInput" },
@@ -75,6 +89,24 @@ export const componentsMeta: ListItemProps<Route>[] = [
     id: "layout",
     children: "Layout",
     nodes: [
+      {
+        children: "ContentFlow",
+        disabled: true,
+        icon: "🚧",
+      },
+      {
+        children: "Dialog",
+        href: "/components/dialog",
+      },
+      {
+        children: "Fab",
+        href: "/components/fab",
+      },
+      {
+        children: "PageBody",
+        disabled: true,
+        icon: "🚧",
+      },
       {
         children: "PageLayout",
         href: "/components/pageLayout",
@@ -93,7 +125,8 @@ export const componentsMeta: ListItemProps<Route>[] = [
         children: "SidebarLayout",
         href: "/components/sidebarLayout",
       },
-      { children: "Table", href: "/components/table", icon: "🚧" },
+      { children: "SplitPanels", href: "/components/splitPanels" },
+      { children: "Table", disabled: true, icon: "🚧" },
     ],
   },
   // Navigation
@@ -134,6 +167,7 @@ export const componentsMeta: ListItemProps<Route>[] = [
     nodes: [
       { children: "PageHeader", href: "/components/pageHeader" },
       { children: "TextOrList", href: "/components/textOrList" },
+      { children: "VoidText", href: "/components/voidText" },
     ],
   },
   // Misc

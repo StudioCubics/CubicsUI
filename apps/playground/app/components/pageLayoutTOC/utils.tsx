@@ -32,7 +32,7 @@ export function SamplePageLayoutTOC(props: Omit<PageLayoutProps, "children">) {
       titleBar={
         <>
           <p>
-            This is a <code>titleBar</code>
+            This is a <code>titleBar</code> itll fit its contents
           </p>
           <Button variant="contained" size="sm">
             Copy
@@ -62,6 +62,16 @@ export function SamplePageLayoutTOC(props: Omit<PageLayoutProps, "children">) {
       {...props}
     >
       <h2 id="SomeTitle">Some title</h2>
+      <p className={"breakout secondary_bg"}>
+        With <code>className="breakout"</code>
+        <br />
+        {lorem}
+      </p>
+      <p className={"pageWidth primary_bg"}>
+        With <code>className="pageWidth"</code>
+        <br />
+        {lorem}
+      </p>
       <p>{lorem}</p>
       <h2>Some other title</h2>
       <p>{lorem + lorem}</p>

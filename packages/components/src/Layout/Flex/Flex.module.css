@@ -1,0 +1,13 @@
+.root {
+  display: flex;
+}
+.root.inline {
+  display: inline-flex;
+}
+.root.centerContent {
+  justify-content: center;
+  align-items: center;
+}
+.root.column {
+  flex-direction: column;
+}

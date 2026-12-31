@@ -1,0 +1,20 @@
+.root {
+  --PageBody-size: var(--gap-4);
+  flex: 1;
+  overflow: hidden auto;
+}
+.root:where(:not(.disablePadding)) {
+  padding-block: calc(var(--PageLayout-size, var(--PageBody-size)) * 2.5);
+}
+:where(.root > *:not(:global(.escapeGap)) + :not(:global(.escapeGap))) {
+  margin-top: var(--PageLayout-size, var(--PageBody-size));
+}
+.root.disableGap {
+  & > :where(:not(:global(.escapeGap)) + :not(:global(.escapeGap))) {
+    margin-top: unset;
+  }
+}
+.scrollTimeline {
+  scroll-timeline-name: --page-scroll;
+  scroll-timeline-axis: y;
+}

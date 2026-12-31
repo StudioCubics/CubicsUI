@@ -2,20 +2,17 @@
   display: flow-root list-item;
   border-radius: var(--br);
 }
-.surface {
+.root > :where(.surface) {
   display: flex;
   align-items: center;
   gap: calc(var(--size) / var(--gr));
   transition: all var(--transition-time) var(--transition-tf);
   padding: calc(var(--size) / 2) calc(var(--size) * var(--gr));
   border-radius: var(--br);
-  background: transparent;
+  background: var(--bg);
   color: var(--color);
-}
-.surface:not(.disabled) {
-  cursor: pointer;
-  &:hover:not(:has(.dropdownToggle:hover)) {
-    background: color-mix(in srgb, var(--bg-hover) 50%, transparent);
+  &:focus-visible {
+    outline: var(--focus-ring);
   }
 }
 .content {
@@ -29,14 +26,16 @@
   border-radius: var(--br);
 }
 .dropdownToggle {
-  width: fit-content;
-  height: min-content;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   cursor: pointer;
+  padding-inline: 0;
   border-radius: inherit;
   color: var(--color);
   font-size: var(--fs);
   &:hover {
-    background: color-mix(in srgb, var(--bg-hover) 50%, transparent);
+    background: var(--bg-hover);
   }
   & > svg {
     width: 1.5em;
@@ -97,6 +96,14 @@
     height: 1em;
   }
 }
+/* Hover styles */
+.isClickable:where(:not(.disabled)) {
+  cursor: pointer;
+  &:hover:not(:has(.dropdownToggle:hover)) {
+    background: var(--bg-hover);
+  }
+}
+
 /* Disabled Styles */
 .disabled {
   opacity: 0.5;

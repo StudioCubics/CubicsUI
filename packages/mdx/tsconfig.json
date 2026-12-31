@@ -1,5 +1,5 @@
 {
-  "extends": ["@cubicsui/tsconfig/tsconfig.next.json"],
+  "extends": ["@cubicsui/tsconfig/tsconfig.pkg.json"],
   "compilerOptions": {
     "types": ["node"],
     "incremental": true,

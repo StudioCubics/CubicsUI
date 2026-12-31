@@ -1,9 +1,9 @@
 .root {
   flex: 1 1 0%;
   overflow: auto;
-  contain: layout paint;
   border-radius: var(--br);
   background: var(--bg);
+  will-change: width;
 }
 .removeBg {
   background: none;

@@ -19,6 +19,7 @@ export function InputField(props: InputFieldProps): ReactElement {
     endAdornment,
     fullWidth,
     disablePadding,
+    disableInputWidth,
     disableRipple,
     slotProps = {},
 
@@ -44,6 +45,7 @@ export function InputField(props: InputFieldProps): ReactElement {
         styles.root,
         fullWidth && styles.fullWidth,
         disablePadding && styles.disablePadding,
+          disableInputWidth && styles.disableInputWidth,
       )}
       data-size={size}
       data-error={!!error}

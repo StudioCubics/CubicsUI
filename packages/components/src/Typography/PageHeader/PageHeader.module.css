@@ -13,7 +13,6 @@
   grid-area: title;
   text-wrap: balance;
   font-family: var(--ff);
-  place-self: center flex-start;
   & > svg {
     width: 1em;
     height: 1em;
@@ -55,5 +54,5 @@ h5.title ~ .desc {
   font-size: var(--fs-body2);
 }
 h6.title ~ .desc {
-  font-size: var(--fs-code);
+  font-size: var(--fs-caption);
 }

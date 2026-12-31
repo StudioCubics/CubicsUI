@@ -1,0 +1,46 @@
+.root {
+  --ContentFlow-scale: 1;
+  /* distance from each screen edge, per side */
+  --ContentFlow-pageWidth: calc(
+    var(--ContentFlow-scale) *
+    var(--gr) *
+    3 *
+    1cqi
+  );
+  /* extra distance from pageWidth edge to content, per side */
+  --ContentFlow-breakout: calc(var(--ContentFlow-scale) * var(--gr) * 3 * 1cqi);
+  --ContentFlow-maxWidth: max(750px, 100%);
+
+  display: grid;
+  align-content: start;
+  grid-auto-rows: max-content;
+  grid-template-columns:
+    [pageWidth-start] var(--ContentFlow-pageWidth)
+    [breakout-start] var(--ContentFlow-breakout)
+    [content-start] minmax(0, 1fr) [content-end]
+    var(--ContentFlow-breakout) [breakout-end]
+    var(--ContentFlow-pageWidth) [pageWidth-end];
+  max-width: var(--ContentFlow-maxWidth);
+}
+.root > :not(:global(.breakout), :global(.pageWidth)),
+:global(.pageWidth) > :not(:global(.breakout), :global(.pageWidth)) {
+  grid-column: content;
+}
+.root > :global(.breakout) {
+  grid-column: breakout;
+}
+.root > :global(.pageWidth) {
+  grid-column: pageWidth;
+}
+.root[data-size="xs"] {
+  --ContentFlow-scale: 0.35;
+}
+.root[data-size="sm"] {
+  --ContentFlow-scale: 0.65;
+}
+.root[data-size="lg"] {
+  --ContentFlow-scale: 1.5;
+}
+.root[data-size="xl"] {
+  --ContentFlow-scale: 2;
+}

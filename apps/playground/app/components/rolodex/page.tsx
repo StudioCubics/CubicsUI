@@ -15,7 +15,7 @@ export default function Page() {
               {
                 id: "value0",
                 node: (
-                  <Card fullWidth variant="contained">
+                  <Card fullWidth>
                     Value 0
                     <br />
                     with a br
@@ -24,67 +24,35 @@ export default function Page() {
               },
               {
                 id: "value1",
-                node: (
-                  <Card fullWidth variant="contained">
-                    Value 1
-                  </Card>
-                ),
+                node: <Card fullWidth>Value 1</Card>,
               },
               {
                 id: "value2",
-                node: (
-                  <Card fullWidth variant="contained">
-                    Value 2
-                  </Card>
-                ),
+                node: <Card fullWidth>Value 2</Card>,
               },
               {
                 id: "value3",
-                node: (
-                  <Card fullWidth variant="contained">
-                    Value 3
-                  </Card>
-                ),
+                node: <Card fullWidth>Value 3</Card>,
               },
               {
                 id: "value4",
-                node: (
-                  <Card fullWidth variant="contained">
-                    Value 4
-                  </Card>
-                ),
+                node: <Card fullWidth>Value 4</Card>,
               },
               {
                 id: "value5",
-                node: (
-                  <Card fullWidth variant="contained">
-                    Value 5
-                  </Card>
-                ),
+                node: <Card fullWidth>Value 5</Card>,
               },
               {
                 id: "value6",
-                node: (
-                  <Card fullWidth variant="contained">
-                    Value 6
-                  </Card>
-                ),
+                node: <Card fullWidth>Value 6</Card>,
               },
               {
                 id: "value7",
-                node: (
-                  <Card fullWidth variant="contained">
-                    Value 7
-                  </Card>
-                ),
+                node: <Card fullWidth>Value 7</Card>,
               },
               {
                 id: "value8",
-                node: (
-                  <Card fullWidth variant="contained">
-                    Value 8
-                  </Card>
-                ),
+                node: <Card fullWidth>Value 8</Card>,
               },
             ]}
           />

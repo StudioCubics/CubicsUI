@@ -5,7 +5,7 @@ id: button
 packageVersion: 0.0.0
 toc: true
 breadcrumbs: true
-description: A flexible button with multiple variants.
+description: 'A flexible button with multiple variants, colors and sizes.'
 ---
 
 {/* 
@@ -15,90 +15,251 @@ will be replaced whenever sync-docs job runs.
 */}
 
 
-
 ## Variants
 
 Buttons come with multiple variants, `contained` should be used when the user should focus on a particular button like confirm button in a confirmation form etc., `outlined` variant should be used when the button needs to present itself as a button but not supposed to be the main focus, rest all use cases the default button can be used
 <Sandcube title="Button Variants">
-    <SandcubeFile path="/App.tsx">
-      ```tsx
-      import { Button } from "@cubicsui/components";
+  <SandcubeFile path="/App.tsx">
+    ```tsx
+      import { Button, type ButtonProps, Flex } from "@cubicsui/components";
+      import { toCapitalised } from "@cubicsui/utils";
+
+      const variants: ButtonProps["variant"][] = [
+        undefined, // This is the default
+        "outlined",
+        "contained",
+      ];
       export default function App() {
         return (
-          <div>
-            <Button>Default</Button>
-            <Button variant="contained">Contained</Button>
-            <Button variant="outlined">Outlined</Button>
-          </div>
+          <Flex gap={3} p={3}>
+            {variants.map((v) => (
+              <Button key={v ?? "default"} variant={v}>
+                {toCapitalised(v ?? "default")}
+              </Button>
+            ))}
+          </Flex>
         );
       }
 
-      ```
-    </SandcubeFile>
+    ```
+  </SandcubeFile>
 </Sandcube>
 
 ## Colors
 
 There are multiple colors for you to chose from the main default color should be used wherever possible, for brand based theming the `primary`, `secondary` and `tertiary` colors can be used. The other color that will be used in a lot of cases is the `error` color, this can be used to potray danger or a higher level of seriousness and caution, to also allow the other states there is `success` and `warn`, which are present for design systems that have different colors associated with different states.
-<Sandcube title="Button Colors">
-    <SandcubeFile path="/App.tsx">
-      ```tsx
-      import { Button } from "@cubicsui/components";
+<Sandcube title="Button Colors" height="400px">
+  <SandcubeFile path="/App.tsx">
+    ```tsx
+      import { Button, type ButtonProps, Flex } from "@cubicsui/components";
+      import { toCapitalised } from "@cubicsui/utils";
+      export default function App() {
+        const variants: ButtonProps["variant"][] = [
+          undefined, // This is the default
+          "outlined",
+          "contained",
+        ];
+        const colors: ButtonProps["color"][] = [
+          undefined, // This is the default
+          "primary",
+          "secondary",
+          "tertiary",
+          "error",
+          "warn",
+          "success",
+        ];
+        return (
+          <Flex justify="space-between" p={3} gap={2}>
+            {variants.map((v) => (
+              <Flex direction="column" gap={1} key={v ?? "default"}>
+                <h5>{toCapitalised(v ?? "default")} variant</h5>
+                {colors.map((c) => (
+                  <Flex key={c ?? "default"} gap={1}>
+                    <Button variant={v} color={c}>
+                      {c ?? "default"}
+                    </Button>
+                  </Flex>
+                ))}
+              </Flex>
+            ))}
+          </Flex>
+        );
+      }
+
+    ```
+  </SandcubeFile>
+</Sandcube>
+
+## Sizes
+
+The button comes in five sizes: `xs`, `sm`, `md`, `lg` and `xl`. The size scales the font size, border radius and padding together, so the button always stays proportional. `md` is the default and should be used in most cases.
+
+<Sandcube title="Button Sizes" height="400px">
+  <SandcubeFile path="/App.tsx">
+    ```tsx
+      import { Button, type ButtonProps } from "@cubicsui/components";
+
+      const variants: ButtonProps["variant"][] = [
+        undefined, // This is the default
+        "outlined",
+        "contained",
+      ];
       export default function App() {
         return (
           <div>
-            <Button>Default</Button>
-            <Button color="primary">primary</Button>
-            <Button color="secondary">secondary</Button>
-            <Button color="tertiary">tertiary</Button>
-            <Button color="error">error</Button>
-            <Button color="warn">warn</Button>
-            <Button color="success">success</Button>
+            {variants.map((v) => (
+              <div key={v ?? "default"}>
+                <h5>{v ?? "default"}</h5>
+                <Button variant={v} size="xs">
+                  Extra small
+                </Button>
+                <Button variant={v} size="sm">
+                  Small
+                </Button>
+                <Button variant={v} size="md">
+                  Medium
+                </Button>
+                <Button variant={v} size="lg">
+                  Large
+                </Button>
+                <Button variant={v} size="xl">
+                  Extra Large
+                </Button>
+              </div>
+            ))}
           </div>
         );
       }
 
-      ```
-    </SandcubeFile>
+    ```
+  </SandcubeFile>
+</Sandcube>
+
+## Icons
+
+Use `startIcon` and `endIcon` to render an icon before or after the label. Each icon is wrapped in a span which can be customized through `slotProps.startIcon` and `slotProps.endIcon`.
+You can also set the `icon` prop to render a square icon only button. Make sure to pass a square icon, otherwise the button's size will be affected. Since there is no visible label, always provide an `aria-label` for accessibility.
+<Sandcube title="Button Icons">
+  <SandcubeFile path="/App.tsx">
+    ```tsx
+      import { Button } from "@cubicsui/components";
+      export default function App() {
+        return (
+          <div>
+            <h5>Start Icon</h5>
+            <Button startIcon={"🌈"}>Button with StartIcon</Button>
+            <h5>End Icon</h5>
+            <Button endIcon={"🌙"}>Button with EndIcon</Button>
+            <h5>Both</h5>
+            <Button startIcon={"🌈"} endIcon={"🌙"}>
+              Button with both icons
+            </Button>
+            <h5>Button as an icon button</h5>
+            <Button icon>🌈</Button>
+          </div>
+        );
+      }
+
+    ```
+  </SandcubeFile>
 </Sandcube>
 
 
+
+## Alignment
+
+By default the content is centered. Use the `align` prop to justify it to the `left` or `right`. This is mostly useful together with `fullWidth`, where the button is wider than its content.
+<Sandcube title="Button Alignment">
+  <SandcubeFile path="/App.tsx">
+    ```tsx
+      import { Button, type ButtonProps, Flex } from "@cubicsui/components";
+      import { toCapitalised } from "@cubicsui/utils";
+
+      const align: ButtonProps["align"][] = [
+        undefined, // center is the default
+        "left",
+        "right",
+      ];
+      export default function App() {
+        return (
+          <Flex column gap={3} p={3}>
+            {align.map((a) => (
+              <Button
+                fullWidth
+                variant="outlined"
+                key={a ?? "center (default)"}
+                align={a}
+              >
+                {toCapitalised(a ?? "center (default)")}
+              </Button>
+            ))}
+          </Flex>
+        );
+      }
+
+    ```
+  </SandcubeFile>
+</Sandcube>
+
+{/*
+## Full Width
+
+Use `fullWidth` to expand the button to 100% of its container's width, useful in forms, cards and mobile layouts.
+<auto-sandcube src="./examples/full-width" title="Full Width Button" />
+
+## Disabled
+
+Use `disabled` to prevent interaction. The button gets reduced opacity and a `not-allowed` cursor, and hover styles are not applied. The `disabled` prop is also what lets a polymorphic button, like a Next.js `<Link/>`, look disabled even though the native attribute doesn't apply to it.
+<auto-sandcube src="./examples/disabled" title="Disabled Button" />
+
+## Polymorphic
+
+By default the button renders a `<button>`. Use the `as` prop to render any other element or component, like an anchor or a router link, while keeping all the button styles and behavior.
+<auto-sandcube src="./examples/polymorphic" title="Polymorphic Button" />
+
+## Ripple
+
+Every button has a ripple effect on click. It can be configured through `slotProps.ripple`, see the `useRipple` hook for the available options.
+<auto-sandcube src="./examples/ripple" title="Button Ripple" /> */}
+
+## Accessibility
+
+- Renders a native `<button>` by default, which gives keyboard focus and `Enter`/`Space` activation for free.
+- When using `as` to render a non-button element, make sure it keeps the right semantics (e.g. use `as="a"` with an `href` for navigation, not for actions).
+- Icon only buttons must have an `aria-label`.
+- In high contrast mode (`data-contrast="true"`), the `outlined` variant uses the full text color for its border.
+
 ## API
 
-### Props
+### ButtonProps
+```ts
+type ButtonProps<C extends ElementType = "button"> =
+  PolymorphicComponentProps<C, ButtonBaseProps>;
+```
 
+
+### ButtonBaseProps
 Props specific to the Button component.
-
-
-<section id="buttonbaseprops">
-
-
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| **startIcon** | `ReactNode` | `—` | Renders an icon at the beginning of the button. |
-| **align** | `"left" \| "center" \| "right"` | `"center"` | Justifies the content of the button |
-| **endIcon** | `ReactNode` | `—` | Renders an icon at the end of the button. |
-| **selected** | `boolean` | `—` | Marks the button as selected. |
-| **variant** | `"contained" \| "outlined"` | `"text"` | Visual style variant. |
-| **fullWidth** | `boolean` | `false` | Expands width to 100%. |
-| **icon** | `boolean` | `false` | When button is supposed to be an icon button, make sure to pass a square icon to not mess up the button's size |
-| **size** | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"` | Button size. |
-| **disabled** | `boolean` | `false` | Adds disabled styles to the button. Added this to make `<Link/>` have disabled style in Next.js. |
-| **color** | `"primary" \| "secondary" \| "tertiary" \| "error" \| "warn" \| "success"` | `—` | Color theme of the button. |
-| **slotProps** | `ButtonSlotProps` | `—` | Slot props for customizing internal elements.  [ButtonSlotProps](docs/components/inputs/button#buttonslotprops) |
-</section>
+| **startIcon** | ReactNode | `-` | Renders an icon at the beginning of the button. |
+| **align** | "left" \| "center" \| "right" | `"center"` | Justifies the content of the button |
+| **endIcon** | ReactNode | `-` | Renders an icon at the end of the button. |
+| **selected** | boolean | `-` | Marks the button as selected. |
+| **variant** | "contained" \| "outlined" | `-` | Visual style variants of the Button. |
+| **fullWidth** | boolean | `false` | Expands width to 100%. |
+| **icon** | boolean | `false` | When button is supposed to be an icon button, make sure to pass a square icon to not mess up the button's size |
+| **size** | "xs" \| "sm" \| "md" \| "lg" \| "xl" | `"md"` | Button size. |
+| **disabled** | boolean | `false` | Adds disabled styles to the button. Added this to make `<Link/>` have disabled style in Next.js. |
+| **color** | "primary" \| "secondary" \| "tertiary" \| "error" \| "warn" \| "success" | `-` | Color theme of the button. |
+| **slotProps** | [`ButtonSlotProps`](/docs/components/inputs/button#buttonslotprops) | `-` | Slot props for customizing internal elements. [ButtonSlotProps](/docs/components/inputs/button#buttonslotprops) |
 
-### SlotProps
 
+### ButtonSlotProps
 The slot props for the button
-
-
-<section id="buttonslotprops">
-
-
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| **ripple** | `UseRippleProps` | `—` | Props for the useRipple component  [UseRippleProps](docs/components/misc/ripple#userippleprops) |
-| **startIcon** | `ComponentProps` | `—` | Wrapper span for the start icon. |
-| **endIcon** | `ComponentProps` | `—` | Wrapper span for the end icon. |
-</section>
+| **ripple** | [`UseRippleProps`](/docs/components/misc/ripple#userippleprops) | `-` | Props for the useRipple component [UseRippleProps](/docs/components/misc/ripple#userippleprops) |
+| **startIcon** | ComponentProps\<"span"\> | `-` | Wrapper span for the start icon. |
+| **endIcon** | ComponentProps\<"span"\> | `-` | Wrapper span for the end icon. |
+
