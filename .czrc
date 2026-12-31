@@ -15,6 +15,7 @@
         "playground",
         "sync-docs",
         "configs",
+        "changesets",
         "turbo",
         "globals",
         "biome",
