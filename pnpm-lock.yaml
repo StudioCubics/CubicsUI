@@ -18,8 +18,8 @@ importers:
         specifier: ^6.1.1
         version: 6.1.1(@types/node@26.6.11)
       cz-cubics:
-        specifier: ^0.0.17
-        version: 0.0.17(@types/node@26.6.11)(commitizen@6.1.1(@types/node@26.6.11))(inquirer@8.2.7(@types/node@26.6.11))
+        specifier: ^0.0.19
+        version: 0.0.19(@types/node@26.6.11)(commitizen@6.1.1(@types/node@26.6.11))(inquirer@8.2.7(@types/node@26.6.11))
       husky:
         specifier: ^9.1.7
         version: 9.1.7
@@ -2342,8 +2342,8 @@ packages:
   csstype@3.2.3:
     resolution: {integrity: sha512-z1HGKcYy2xA8AGQfwrn0PAy+PB7X/GSj3UVJW9qKyn43xWa+gl5nXmU4qqLMRzWVLFC8KusUX8T/0kCiOYpAIQ==}
 
-  cz-cubics@0.0.17:
-    resolution: {integrity: sha512-kcN0SEDaa0/FCCVDVGjOduRDzvoi6XYvCh/Pm6EgmApcPn5qCC9pWk5MWuEfqnR6RgDb4dXLb1Ns2Y5lGN64Hw==}
+  cz-cubics@0.0.19:
+    resolution: {integrity: sha512-u5BeRvesz5UtONbTLrcDz05Gxp8YpzJVi1np6wA9TH5mV6wUDUuTSEdnWYl3ghqSlhIRcoSeMMZ8nxfl9ImvXw==}
     engines: {node: '>=22'}
     peerDependencies:
       commitizen: ^6
@@ -5120,7 +5120,7 @@ snapshots:
 
   csstype@3.2.3: {}
 
-  cz-cubics@0.0.17(@types/node@26.6.11)(commitizen@6.1.1(@types/node@26.6.11))(inquirer@8.2.7(@types/node@26.6.11)):
+  cz-cubics@0.0.19(@types/node@26.6.11)(commitizen@6.1.1(@types/node@26.6.11))(inquirer@8.2.7(@types/node@26.6.11)):
     dependencies:
       '@commitlint/ensure': 21.3.0
       '@commitlint/types': 21.3.0

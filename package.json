@@ -22,7 +22,7 @@
     "@biomejs/biome": "2.6.3",
     "@commitlint/cli": "^21.3.0",
     "commitizen": "^6.1.1",
-    "cz-cubics": "^0.0.17",
+    "cz-cubics": "^0.0.19",
     "husky": "^9.1.7",
     "rimraf": "6.1.6",
     "turbo": "2.10.8"
