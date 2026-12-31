@@ -53,14 +53,14 @@ You can use the ripple on any surface that should convey a **pressed** or **touc
 ### UseRippleProps
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| **duration** | `number` | `750` | duration of the ripple in miliseconds |
-| **color** | `CSSProperties["color"]` | `"currentColor"` | color of the ripple |
-| **disabled** | `boolean` | `false` | disabled ripple effect |
+| **duration** | number | `750` | duration of the ripple in miliseconds |
+| **color** | CSSProperties["color"] | `"currentColor"` | color of the ripple |
+| **disabled** | boolean | `false` | disabled ripple effect |
 
 
 ### UseRippleReturn
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| **createRipple** | `(event: TouchEvent \| MouseEvent) => void` | `-` | Function to trigger the ripple event |
-| **rippleElements** | `ReactElement[]` | `-` | The ripple elements to be rendered inside the relative parent container |
+| **createRipple** | (event: TouchEvent\<C\> \| MouseEvent\<C\>) =\> void | `-` | Function to trigger the ripple event |
+| **rippleElements** | ReactElement[] | `-` | The ripple elements to be rendered inside the relative parent container |
 

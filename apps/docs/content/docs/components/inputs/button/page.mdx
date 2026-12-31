@@ -242,24 +242,24 @@ type ButtonProps<C extends ElementType = "button"> =
 Props specific to the Button component.
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| **startIcon** | `ReactNode` | `-` | Renders an icon at the beginning of the button. |
-| **align** | `"left" \| "center" \| "right"` | `"center"` | Justifies the content of the button |
-| **endIcon** | `ReactNode` | `-` | Renders an icon at the end of the button. |
-| **selected** | `boolean` | `-` | Marks the button as selected. |
-| **variant** | `"contained" \| "outlined"` | `-` | Visual style variants of the Button. |
-| **fullWidth** | `boolean` | `false` | Expands width to 100%. |
-| **icon** | `boolean` | `false` | When button is supposed to be an icon button, make sure to pass a square icon to not mess up the button's size |
-| **size** | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"` | Button size. |
-| **disabled** | `boolean` | `false` | Adds disabled styles to the button. Added this to make `<Link/>` have disabled style in Next.js. |
-| **color** | `"primary" \| "secondary" \| "tertiary" \| "error" \| "warn" \| "success"` | `-` | Color theme of the button. |
-| **slotProps** | `ButtonSlotProps` | `-` | Slot props for customizing internal elements. [ButtonSlotProps](/docs/components/inputs/button#buttonslotprops) |
+| **startIcon** | ReactNode | `-` | Renders an icon at the beginning of the button. |
+| **align** | "left" \| "center" \| "right" | `"center"` | Justifies the content of the button |
+| **endIcon** | ReactNode | `-` | Renders an icon at the end of the button. |
+| **selected** | boolean | `-` | Marks the button as selected. |
+| **variant** | "contained" \| "outlined" | `-` | Visual style variants of the Button. |
+| **fullWidth** | boolean | `false` | Expands width to 100%. |
+| **icon** | boolean | `false` | When button is supposed to be an icon button, make sure to pass a square icon to not mess up the button's size |
+| **size** | "xs" \| "sm" \| "md" \| "lg" \| "xl" | `"md"` | Button size. |
+| **disabled** | boolean | `false` | Adds disabled styles to the button. Added this to make `<Link/>` have disabled style in Next.js. |
+| **color** | "primary" \| "secondary" \| "tertiary" \| "error" \| "warn" \| "success" | `-` | Color theme of the button. |
+| **slotProps** | [`ButtonSlotProps`](/docs/components/inputs/button#buttonslotprops) | `-` | Slot props for customizing internal elements. [ButtonSlotProps](/docs/components/inputs/button#buttonslotprops) |
 
 
 ### ButtonSlotProps
 The slot props for the button
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| **ripple** | `UseRippleProps` | `-` | Props for the useRipple component [UseRippleProps](/docs/components/misc/ripple#userippleprops) |
-| **startIcon** | `ComponentProps` | `-` | Wrapper span for the start icon. |
-| **endIcon** | `ComponentProps` | `-` | Wrapper span for the end icon. |
+| **ripple** | [`UseRippleProps`](/docs/components/misc/ripple#userippleprops) | `-` | Props for the useRipple component [UseRippleProps](/docs/components/misc/ripple#userippleprops) |
+| **startIcon** | ComponentProps\<"span"\> | `-` | Wrapper span for the start icon. |
+| **endIcon** | ComponentProps\<"span"\> | `-` | Wrapper span for the end icon. |
 

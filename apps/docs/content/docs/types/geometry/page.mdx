@@ -19,51 +19,51 @@ will be replaced whenever sync-docs job runs.
 Width and height
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| **width** | `T` | `-` | - |
-| **height** | `T` | `-` | - |
+| **width** | T | `-` | - |
+| **height** | T | `-` | - |
 
 
 ### Size3D
 Width, height and depth
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| **width** | `T` | `-` | - |
-| **height** | `T` | `-` | - |
-| **depth** | `T` | `-` | - |
+| **width** | T | `-` | - |
+| **height** | T | `-` | - |
+| **depth** | T | `-` | - |
 
 
 ### Vector2D
 Direction/magnitude in 2D space
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| **i** | `T` | `-` | - |
-| **j** | `T` | `-` | - |
+| **i** | T | `-` | - |
+| **j** | T | `-` | - |
 
 
 ### Vector3D
 Direction/magnitude in 3D space
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| **i** | `T` | `-` | - |
-| **j** | `T` | `-` | - |
-| **k** | `T` | `-` | - |
+| **i** | T | `-` | - |
+| **j** | T | `-` | - |
+| **k** | T | `-` | - |
 
 
 ### Point2D
 Position in 2D space
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| **x** | `T` | `-` | - |
-| **y** | `T` | `-` | - |
+| **x** | T | `-` | - |
+| **y** | T | `-` | - |
 
 
 ### Point3D
 Position in 3D space
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| **x** | `T` | `-` | - |
-| **y** | `T` | `-` | - |
-| **z** | `T` | `-` | - |
+| **x** | T | `-` | - |
+| **y** | T | `-` | - |
+| **z** | T | `-` | - |
 
 
 ### Rect
@@ -77,17 +77,17 @@ type Rect<T = number> = Point2D<T> & Size2D<T>;
 Circle defined by its center and radius
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| **center** | `Point2D` | `-` | - |
-| **radius** | `T` | `-` | - |
+| **center** | [`Point2D`](/docs/types/geometry#point2d)\<T\> | `-` | - |
+| **radius** | T | `-` | - |
 
 
 ### Triangle
 Triangle defined by its three vertices
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| **a** | `Point2D` | `-` | - |
-| **b** | `Point2D` | `-` | - |
-| **c** | `Point2D` | `-` | - |
+| **a** | [`Point2D`](/docs/types/geometry#point2d)\<T\> | `-` | - |
+| **b** | [`Point2D`](/docs/types/geometry#point2d)\<T\> | `-` | - |
+| **c** | [`Point2D`](/docs/types/geometry#point2d)\<T\> | `-` | - |
 
 
 ### Vector2DA
@@ -141,7 +141,7 @@ type Matrix4x4<T = number> = [
 Cylinder defined by the center of its base, radius and height (axis along +z)
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| **base** | `Point3D` | `-` | - |
-| **radius** | `T` | `-` | - |
-| **height** | `T` | `-` | - |
+| **base** | [`Point3D`](/docs/types/geometry#point3d)\<T\> | `-` | - |
+| **radius** | T | `-` | - |
+| **height** | T | `-` | - |
 

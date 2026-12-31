@@ -266,38 +266,38 @@ type PopoverProps<C extends ElementType = "div"> =
 
 ### PopoverBaseProps
 *extends*
- - **[**SafePositionOptions**](/docs/utils/math/calculateSafePosition#safepositionoptions)**
+ - **[`SafePositionOptions`](/docs/utils/math/calculateSafePosition#safepositionoptions)**
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| **onClose** | `() => void` | `-` | Runs when popover closes |
-| **transformOrigin** | `PositionString` | `"top center"` | Origin of where the popover should animate out from |
-| **anchorWidth** | `boolean` | `-` | Makes the popover be the width of the anchor instead of getting its width set by the content |
-| **disablePortal** | `boolean` | `-` | Doesnt use a portal to render but renders in place instead |
-| **unmountOnExit** | `boolean` | `-` | Removes the node from the dom when `open={false}` |
-| **open** | `boolean` | `-` | Controls the open state, required for `unmountOnExit` to work, you can pass `open` from `useAnchorElement` here |
-| **anchorEl** | `AnchorLike \| null` | `-` | The element or virtual anchor the popover is positioned against |
-| **id** | `string` | `-` | Pass the id that was set in the triggers `popoverTarget` attribute |
+| **onClose** | () =\> void | `-` | Runs when popover closes |
+| **transformOrigin** | [`PositionString`](/docs/types/positionString#positionstring) | `"top center"` | Origin of where the popover should animate out from |
+| **anchorWidth** | boolean | `-` | Makes the popover be the width of the anchor instead of getting its width set by the content |
+| **disablePortal** | boolean | `-` | Doesnt use a portal to render but renders in place instead |
+| **unmountOnExit** | boolean | `-` | Removes the node from the dom when `open={false}` |
+| **open** | boolean | `-` | Controls the open state, required for `unmountOnExit` to work, you can pass `open` from `useAnchorElement` here |
+| **anchorEl** | [`AnchorLike`](/docs/types/anchorLike#anchorlike) \| null | `-` | The element or virtual anchor the popover is positioned against |
+| **id** | string | `-` | Pass the id that was set in the triggers `popoverTarget` attribute |
 
 
 
 ### PopoverControlledProps
 *extends*
- - **[**PopoverBaseProps**](/docs/components/layout/popover#popoverbaseprops)**
+ - **[`PopoverBaseProps`](/docs/components/layout/popover#popoverbaseprops)**
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| **open** | `boolean` | `-` | - |
-| **anchorEl** | `AnchorLike \| null` | `-` | - |
+| **open** | boolean | `-` | - |
+| **anchorEl** | [`AnchorLike`](/docs/types/anchorLike#anchorlike) \| null | `-` | - |
 
 
 ### PopoverUncontrolledProps
 *extends*
- - **[**PopoverBaseProps**](/docs/components/layout/popover#popoverbaseprops)**
+ - **[`PopoverBaseProps`](/docs/components/layout/popover#popoverbaseprops)**
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| **id** | `string` | `-` | - |
-| **open** | `never` | `-` | - |
-| **anchorEl** | `never` | `-` | - |
+| **id** | string | `-` | - |
+| **open** | never | `-` | - |
+| **anchorEl** | never | `-` | - |
 

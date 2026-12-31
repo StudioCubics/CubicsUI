@@ -191,19 +191,19 @@ When using a `<Button/>` or anything that has its own padding in the `startAdorn
 These props are extended by anything using InputField
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| **label** | `string` | `-` | Label for the input containing helpful info |
-| **error** | `TextOrListProps["text"]` | `-` | Text or array of text containing error info about the input if the input is errored |
-| **helperText** | `TextOrListProps["text"]` | `-` | Text or array of text containing info about the input |
-| **size** | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"` | Size of the input and its label, to use the html attribute `size` use `htmlSize` if the component allows it |
-| **beforeSurface** | `ReactNode` | `-` | Place to add anything that should go above the inputSurface and below the label |
-| **afterSurface** | `ReactNode` | `-` | Place to add anything that should go under the inputSurface and above the helperText |
-| **startAdornment** | `ReactNode` | `-` | Adornment at the start of the inputSurface |
-| **endAdornment** | `ReactNode` | `-` | Adornment at the end of the inputSurface |
-| **fullWidth** | `boolean` | `-` | Expands width to 100% of container. |
-| **disablePadding** | `boolean` | `-` | Removes padding around inputSurface, use when using a button for start or end icon. |
-| **disableInputWidth** | `boolean` | `-` | Sizes the field from its label or helper text instead of the input's own width (`size`, `htmlSize`, content). The input stretches to fill that width |
-| **disableRipple** | `boolean` | `-` | Removes ripple effect when clicking on the input |
-| **rootClass** | `string` | `-` | Additional classNames that get passed to the root |
+| **label** | string | `-` | Label for the input containing helpful info |
+| **error** | [`TextOrListProps`](/docs/components/typography/textOrList#textorlistprops)["text"] | `-` | Text or array of text containing error info about the input if the input is errored |
+| **helperText** | [`TextOrListProps`](/docs/components/typography/textOrList#textorlistprops)["text"] | `-` | Text or array of text containing info about the input |
+| **size** | "xs" \| "sm" \| "md" \| "lg" \| "xl" | `"md"` | Size of the input and its label, to use the html attribute `size` use `htmlSize` if the component allows it |
+| **beforeSurface** | ReactNode | `-` | Place to add anything that should go above the inputSurface and below the label |
+| **afterSurface** | ReactNode | `-` | Place to add anything that should go under the inputSurface and above the helperText |
+| **startAdornment** | ReactNode | `-` | Adornment at the start of the inputSurface |
+| **endAdornment** | ReactNode | `-` | Adornment at the end of the inputSurface |
+| **fullWidth** | boolean | `-` | Expands width to 100% of container. |
+| **disablePadding** | boolean | `-` | Removes padding around inputSurface, use when using a button for start or end icon. |
+| **disableInputWidth** | boolean | `-` | Sizes the field from its label or helper text instead of the input's own width (`size`, `htmlSize`, content). The input stretches to fill that width |
+| **disableRipple** | boolean | `-` | Removes ripple effect when clicking on the input |
+| **rootClass** | string | `-` | Additional classNames that get passed to the root |
 
 
 ### InputFieldChildren
@@ -219,10 +219,10 @@ type InputFieldChildren = (props: {
 These are InputField's own props that needs to be passed a value when building a new component using `<InputField/>`
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| **inputId** | `string` | `-` | id of the input element |
-| **descriptionId** | `string` | `-` | Id of the helperText or error |
-| **children** | `InputFieldChildren` | `-` | The input element that will be wrapped by `inputSurface` |
-| **slotProps** | `InputFieldSlotProps` | `-` | The slotProps for the InputField these will also be inherited by components using InputField [InputFieldSlotProps](/docs/components/inputs/inputField#inputfieldslotprops) <CodeBlock disableLineNumbers><code>{` root <div/>\n ├ label <label/>\n ├ {beforeSurface}\n ├ inputSurface <div/>\n ├ ├ startAdornment <span/>\n ├ ├ ├ {startAdornment}\n ├ ├ {children}\n ├ ├ endAdornment <span/>\n ├ ├ ├ {endAdornment}\n ├ ├ {ripple}\n ├ {afterSurface}\n ├ helperText <TextOrString/>`}</code></CodeBlock> |
+| **inputId** | string | `-` | id of the input element |
+| **descriptionId** | string | `-` | Id of the helperText or error |
+| **children** | [`InputFieldChildren`](/docs/components/inputs/inputField#inputfieldchildren) | `-` | The input element that will be wrapped by `inputSurface` |
+| **slotProps** | [`InputFieldSlotProps`](/docs/components/inputs/inputField#inputfieldslotprops) | `-` | The slotProps for the InputField these will also be inherited by components using InputField [InputFieldSlotProps](/docs/components/inputs/inputField#inputfieldslotprops) <CodeBlock disableLineNumbers><code>{` root <div/>\n ├ label <label/>\n ├ {beforeSurface}\n ├ inputSurface <div/>\n ├ ├ startAdornment <span/>\n ├ ├ ├ {startAdornment}\n ├ ├ {children}\n ├ ├ endAdornment <span/>\n ├ ├ ├ {endAdornment}\n ├ ├ {ripple}\n ├ {afterSurface}\n ├ helperText <TextOrString/>`}</code></CodeBlock> |
 
 
 ### InputFieldProps
@@ -234,12 +234,12 @@ type InputFieldProps = InputFieldOwnProps & InputFieldSharedProps;
 ### InputFieldSlotProps
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| **root** | `Omit, "className">` | `-` | This is the root div of the InputField component, to pass a className to the root use `rootClass` prop |
-| **label** | `ComponentProps` | `-` | Contains the label text in a `<label/>`, The `<label/>` is styled to `overflowWrap: "break-word"` to be able to render long labels, It also gets a `*` rendered in the beginning if a required input exists inside the `inputSurface` |
-| **inputSurface** | `ComponentProps` | `-` | This is the visual surface of the input, when a ripple is triggered using this |
-| **startAdornment** | `ComponentProps` | `-` | Contains the startAdornment in a `<span/>` |
-| **endAdornment** | `ComponentProps` | `-` | Contains the endAdornment in a `<span/>` |
-| **ripple** | `UseRippleProps` | `-` | Props for the useRipple component. See [UseRippleProps](/docs/components/misc/ripple#userippleprops) |
-| **helperText** | `TextOrListProps` | `-` | Contains a `<p/>` or `<ul/>` tag with the helper text, this is used when error is passed and also when helperText is passed, error always takes precedence over helperText if both are passed. See [TextOrListProps](/docs/components/typography/textOrList#textorlistprops) |
+| **root** | Omit\<ComponentProps\<"div"\>, "className"\> | `-` | This is the root div of the InputField component, to pass a className to the root use `rootClass` prop |
+| **label** | ComponentProps\<"label"\> | `-` | Contains the label text in a `<label/>`, The `<label/>` is styled to `overflowWrap: "break-word"` to be able to render long labels, It also gets a `*` rendered in the beginning if a required input exists inside the `inputSurface` |
+| **inputSurface** | ComponentProps\<"div"\> | `-` | This is the visual surface of the input, when a ripple is triggered using this |
+| **startAdornment** | ComponentProps\<"span"\> | `-` | Contains the startAdornment in a `<span/>` |
+| **endAdornment** | ComponentProps\<"span"\> | `-` | Contains the endAdornment in a `<span/>` |
+| **ripple** | [`UseRippleProps`](/docs/components/misc/ripple#userippleprops) | `-` | Props for the useRipple component. See [UseRippleProps](/docs/components/misc/ripple#userippleprops) |
+| **helperText** | [`TextOrListProps`](/docs/components/typography/textOrList#textorlistprops) | `-` | Contains a `<p/>` or `<ul/>` tag with the helper text, this is used when error is passed and also when helperText is passed, error always takes precedence over helperText if both are passed. See [TextOrListProps](/docs/components/typography/textOrList#textorlistprops) |
 
 

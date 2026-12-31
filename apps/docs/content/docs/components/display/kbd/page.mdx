@@ -23,9 +23,9 @@ will be replaced whenever sync-docs job runs.
 ### KbdKeyProps
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| **content** | `string` | `-` | The content of the key in string |
-| **sizeX** | `number` | `1` | The width of the key |
-| **sizeY** | `number` | `1` | The height of the key |
+| **content** | string | `-` | The content of the key in string |
+| **sizeX** | number | `1` | The width of the key |
+| **sizeY** | number | `1` | The height of the key |
 
 
 ### KbdKey
@@ -47,11 +47,11 @@ type KbdKeys = KeyboardInput<KbdKey>;
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| **keys** | `KbdKeys` | `-` | The keys to render based on [KeyboardEventKeyValue](/docs/types/keyboardEventKey#keyboardeventkeyvalue) |
-| **size** | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `-` | The size of the font and overall spacing |
-| **color** | `"primary" \| "secondary" \| "tertiary" \| "error" \| "warn" \| "success"` | `-` | Color theme of the Kbd. |
-| **realistic** | `boolean` | `-` | Renders a realistic keyboard key designed after one of my favourite logitech keyboards, See [**Logitech-MK215**](https://www.logitech.com/assets/50765/2/mk215-setup-guide.pdf) |
-| **fitContent** | `boolean` | `-` | When true the key grows to fit its text, otherwise the text shrinks to fit the key |
-| **grouped** | `boolean` | `-` | Renders each key combination inside a single kbd element. |
+| **keys** | [`KbdKeys`](/docs/components/display/kbd#kbdkeys) | `-` | The keys to render based on [KeyboardEventKeyValue](/docs/types/keyboardEventKey#keyboardeventkeyvalue) |
+| **size** | "xs" \| "sm" \| "md" \| "lg" \| "xl" | `-` | The size of the font and overall spacing |
+| **color** | "primary" \| "secondary" \| "tertiary" \| "error" \| "warn" \| "success" | `-` | Color theme of the Kbd. |
+| **realistic** | boolean | `-` | Renders a realistic keyboard key designed after one of my favourite logitech keyboards, See [**Logitech-MK215**](https://www.logitech.com/assets/50765/2/mk215-setup-guide.pdf) |
+| **fitContent** | boolean | `-` | When true the key grows to fit its text, otherwise the text shrinks to fit the key |
+| **grouped** | boolean | `-` | Renders each key combination inside a single kbd element. |
 
 

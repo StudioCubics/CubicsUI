@@ -26,19 +26,19 @@ will be replaced whenever sync-docs job runs.
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| **children** | `never` | `-` | - |
-| **title** | `ReactNode` | `-` | Anything that can be placed inside a heading tag |
-| **as** | `HeadingElementType` | `"h1"` | The tag of the title |
-| **desc** | `ReactNode` | `-` | A description for the Page rendered inside a `<p/>` |
-| **actions** | `ReactNode` | `-` | Action components that will be rendered to the top-right of the header in a `<div/>` @example <CodeBlock disableLineNumbers><code className="language-tsx">{`actions={<CloseButton relative />} `}</code></CodeBlock> |
-| **slotProps** | `PageHeaderSlotProps` | `-` | The slotProps for the `<PageHeader/>` component [PageHeaderSlotProps](/docs/components/typography/pageHeader#pageheaderslotprops) <CodeBlock disableLineNumbers><code>{`root <header/>\n ├ title <h1/>\n ├ ├ {title}\n ├ desc <div/>\n ├ ├ {desc}\n ├ action <div/>\n ├ ├ {action}`}</code></CodeBlock> |
+| **children** | never | `-` | - |
+| **title** | ReactNode | `-` | Anything that can be placed inside a heading tag |
+| **as** | [`HeadingElementType`](/docs/types/htmlTypes#headingelementtype) | `"h1"` | The tag of the title |
+| **desc** | ReactNode | `-` | A description for the Page rendered inside a `<p/>` |
+| **actions** | ReactNode | `-` | Action components that will be rendered to the top-right of the header in a `<div/>` @example <CodeBlock disableLineNumbers><code className="language-tsx">{`actions={<CloseButton relative />} `}</code></CodeBlock> |
+| **slotProps** | [`PageHeaderSlotProps`](/docs/components/typography/pageHeader#pageheaderslotprops) | `-` | The slotProps for the `<PageHeader/>` component [PageHeaderSlotProps](/docs/components/typography/pageHeader#pageheaderslotprops) <CodeBlock disableLineNumbers><code>{`root <header/>\n ├ title <h1/>\n ├ ├ {title}\n ├ desc <div/>\n ├ ├ {desc}\n ├ action <div/>\n ├ ├ {action}`}</code></CodeBlock> |
 
 
 ### PageHeaderSlotProps
 The slotProps for the `<PageHeader/>` component
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| **title** | `ComponentProps` | `-` | The [HeadingElementType](/docs/types/htmlTypes#headingelementtype) wrapping the title |
-| **actions** | `ComponentProps` | `-` | A flexbox `<div>` containing any action button, datetime etc. you want to have on the right side of the `<PageHeader/>` |
-| **desc** | `ComponentProps` | `-` | A `<div>` containing the desc or subtitle |
+| **title** | ComponentProps\<[`HeadingElementType`](/docs/types/htmlTypes#headingelementtype)\> | `-` | The [HeadingElementType](/docs/types/htmlTypes#headingelementtype) wrapping the title |
+| **actions** | ComponentProps\<"div"\> | `-` | A flexbox `<div>` containing any action button, datetime etc. you want to have on the right side of the `<PageHeader/>` |
+| **desc** | ComponentProps\<"div"\> | `-` | A `<div>` containing the desc or subtitle |
 

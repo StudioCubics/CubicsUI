@@ -16,7 +16,8 @@ will be replaced whenever sync-docs job runs.
 
 
 > [!NOTE]
-> This component is built on top of [`<InputField/>`](/docs/components/inputs/inputField), so it inherits styles and logic from `<InputField/>`
+> This component is built on top of [`<InputField/>`](/docs/components/inputs/inputField), so it inherits styles and props from `<InputField/>`
+> See [Inherited by consumer](/docs/components/inputs/inputField#inherited-by-consumer) in [`<InputField/>`](/docs/components/inputs/inputField)
 
 ## Usage
 
@@ -38,10 +39,6 @@ A simple text input for users to input their first name and last name
     ```
   </SandcubeFile>
 </Sandcube>
-
-## Inherited Props from `<InputField/>`
-
-See [Inherited by consumer](/docs/components/inputs/inputField#inherited-by-consumer) in [`<InputField/>`](/docs/components/inputs/inputField)
 
 ## Label
 
@@ -207,14 +204,14 @@ Use the `disabled` prop to disable a `<TextInput/>`
 
 ### TextInputProps
 *extends*
- - **[**InputFieldSharedProps**](/docs/components/inputs/inputField#inputfieldsharedprops)**
- - **Omit\<ComponentProps\<"input"\>, "size" | "type"\>**
+ - **[`InputFieldSharedProps`](/docs/components/inputs/inputField#inputfieldsharedprops)**
+ - **Omit\<ComponentProps\<"input"\>, "size" \| "type"\>**
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| **type** | `"text" \| "email" \| "search" \| "tel" \| "url"` | `-` | Only text type inputs are allowed here |
-| **htmlSize** | `ComponentProps["size"]` | `-` | size attribute of the html `<input size=""/>` element |
-| **slotProps** | `TextInputSlotProps` | `-` | The slot props for the `<TextInput/>` [TextInputSlotProps](/docs/components/inputs/textInput#textinputslotprops) <CodeBlock disableLineNumbers><code>{` root <div/>\n ├ label <label/>\n ├ {beforeSurface}\n ├ inputSurface <div/>\n ├ ├ startAdornment <span/>\n ├ ├ ├ {startAdornment}\n ├ ├ input <input/>\n ├ ├ endAdornment <span/>\n ├ ├ ├ {endAdornment}\n ├ ├ {ripple}\n ├ {afterSurface}\n ├ helperText <TextOrString/>`}</code></CodeBlock> |
+| **type** | "text" \| "email" \| "search" \| "tel" \| "url" | `-` | Only text type inputs are allowed here |
+| **htmlSize** | ComponentProps\<"input"\>["size"] | `-` | size attribute of the html `<input size=""/>` element |
+| **slotProps** | [`TextInputSlotProps`](/docs/components/inputs/textInput#textinputslotprops) | `-` | The slot props for the `<TextInput/>` [TextInputSlotProps](/docs/components/inputs/textInput#textinputslotprops) <CodeBlock disableLineNumbers><code>{` root <div/>\n ├ label <label/>\n ├ {beforeSurface}\n ├ inputSurface <div/>\n ├ ├ startAdornment <span/>\n ├ ├ ├ {startAdornment}\n ├ ├ input <input/>\n ├ ├ endAdornment <span/>\n ├ ├ ├ {endAdornment}\n ├ ├ {ripple}\n ├ {afterSurface}\n ├ helperText <TextOrString/>`}</code></CodeBlock> |
 
 
 ### TextInputSlotProps
