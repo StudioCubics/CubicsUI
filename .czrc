@@ -17,6 +17,7 @@
         "configs",
         "changesets",
         "turbo",
+        "release",
         "globals",
         "biome",
         "cz",
